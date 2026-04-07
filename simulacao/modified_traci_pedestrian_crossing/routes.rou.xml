@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-03-25 18:33:37.907238 by Eclipse SUMO runner.py v1.26.0
+<!-- generated on 2026-03-25 18:39:58.388563 by Eclipse SUMO runner.py v1.26.0
 <configuration>
     <net-file value="pedcrossing.net.xml"/>
     <output-trip-file value="pedestrians.trip.xml"/>
@@ -13,7 +13,7 @@
 </configuration>
 -->
 
-<!-- generated on 2026-03-25T18:33:37.900691-03:00 by Eclipse SUMO duarouter 1.26.0
+<!-- generated on 2026-03-25T18:39:58.382067-03:00 by Eclipse SUMO duarouter 1.26.0
 <duarouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/duarouterConfiguration.xsd">
 
     <input>

@@ -10,12 +10,6 @@ Fetch the dataset (requires ~3 GB):
 bash pa100k/setup.sh
 ```
 
-Install dependencies from the repo root:
-
-```bash
-pip install -r requirements.txt
-```
-
 ## Training
 
 All scripts run from this directory (`classificacao/`).
@@ -28,7 +22,8 @@ python train.py --sanity                 # smoke test: overfits on 1% of train d
 
 Checkpoints are saved to `checkpoints/model.pt` by default. Run `python train.py --help` for all options.
 
-**On Colab:** open `train.ipynb`, switch the runtime to GPU, and run the cells top to bottom. The setup cell clones the repo and fetches the dataset automatically.
+**On Colab:** open `train.ipynb`, configure github PAT key in the "Secrets" tab
+on colab side panel, naming it `github_pat`
 
 ## Evaluation
 

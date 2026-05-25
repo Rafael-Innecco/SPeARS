@@ -8,8 +8,6 @@ SPLITS_FILES = {
     "val": "data/val-00000-of-00001.parquet",
 }
 
-DATA_FOLDER = "./PA-100K/"
-
 
 def load_pa100k(data_folder):
     splits = ["train", "test", "val"]

@@ -6,9 +6,15 @@ import cv2 as cv
 import numpy as np
 import pandas as pd
 import torch
+import torch.multiprocessing as mp
 from torch.utils.data import DataLoader, Dataset
 
 from pa100k.util import load_pa100k
+
+# Worker→main tensor IPC via file_descriptor fails on Python 3.14 + PyTorch 2.11
+# (forkserver start method): _new_shared_fd_cpu hits EINVAL on ftruncate. Use
+# file_system instead.
+mp.set_sharing_strategy("file_system")
 
 
 def get_image_crops(image):

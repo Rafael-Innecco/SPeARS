@@ -14,6 +14,7 @@ import random
 import numpy as np
 import torch
 import torch.nn as nn
+from torchvision.transforms import v2
 from tqdm import tqdm
 
 from data import make_balanced_splits, make_loaders
@@ -137,12 +138,19 @@ def main():
 
     model, preprocess = build_model(args.num_classes, device)
 
+    transforms = v2.Compose([
+        preprocess,
+        v2.RandomHorizontalFlip(0.5),
+        v2.RandomRotation(10),
+        v2.ColorJitter()
+    ])
+
     if args.sanity:
         train_df = train_df.sample(frac=0.01, random_state=args.seed).reset_index(drop=True)
         print(f"sanity mode: overfitting on {len(train_df)} samples")
 
     train_loader, val_loader, test_loader = make_loaders(
-        train_df, val_df, test_df, preprocess,
+        train_df, val_df, test_df, transforms,
         args.batch_size, args.num_workers, args.seed,
     )
 

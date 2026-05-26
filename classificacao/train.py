@@ -142,7 +142,9 @@ def main():
         preprocess,
         v2.RandomHorizontalFlip(0.5),
         v2.RandomRotation(10),
-        v2.ColorJitter()
+        v2.ColorJitter(),
+        v2.GaussianBlur(kernel_size=(5,5)),
+        v2.GaussianNoise(),
     ])
 
     if args.sanity:

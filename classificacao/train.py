@@ -11,6 +11,9 @@ import argparse
 import os
 import random
 
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 import numpy as np
 import torch
 import torch.nn as nn
@@ -107,6 +110,19 @@ def fmt_metrics(m, label):
     )
 
 
+def save_loss_plot(train_losses, val_losses, path):
+    epochs_range = range(1, len(train_losses) + 1)
+    fig, ax = plt.subplots()
+    ax.plot(epochs_range, train_losses, marker="o", label="train")
+    ax.plot(epochs_range, val_losses, marker="o", label="val")
+    ax.set_xlabel("epoch")
+    ax.set_ylabel("loss")
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+
+
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--data-root", default="pa100k/")
@@ -153,12 +169,16 @@ def main():
 
     best_val_acc = 0.0
     best_val_metrics = None
+    train_losses = []
+    val_losses = []
     for epoch in range(1, args.epochs + 1):
         train_loss, train_acc = train_one_epoch(train_loader, model, optimizer, criterion, device)
         if args.sanity:
             print(f"epoch {epoch:02d} | train loss {train_loss:.4f} acc {train_acc:.4f}")
             continue
         val_m = evaluate(val_loader, model, criterion, device)
+        train_losses.append(train_loss)
+        val_losses.append(val_m["loss"])
         print(
             f"epoch {epoch:02d}/{args.epochs} | "
             f"train loss {train_loss:.4f} acc {train_acc:.4f} | "
@@ -182,6 +202,10 @@ def main():
         "metrics": {"best_val": best_val_metrics, "test": test_m},
     }, args.output)
     print(f"saved checkpoint -> {args.output}")
+
+    plot_path = os.path.splitext(args.output)[0] + "_losses.png"
+    save_loss_plot(train_losses, val_losses, plot_path)
+    print(f"saved loss plot -> {plot_path}")
 
 
 if __name__ == "__main__":

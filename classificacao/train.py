@@ -171,6 +171,7 @@ def main():
     best_val_metrics = None
     train_losses = []
     val_losses = []
+    plot_path = os.path.splitext(args.output)[0] + "_losses.png"
     for epoch in range(1, args.epochs + 1):
         train_loss, train_acc = train_one_epoch(train_loader, model, optimizer, criterion, device)
         if args.sanity:
@@ -187,6 +188,10 @@ def main():
         if val_m["acc"] > best_val_acc:
             best_val_acc = val_m["acc"]
             best_val_metrics = val_m
+        if epoch % 10 == 0:
+            os.makedirs(os.path.dirname(plot_path) or ".", exist_ok=True)
+            save_loss_plot(train_losses, val_losses, plot_path)
+            print(f"saved loss plot -> {plot_path}")
 
     if args.sanity:
         return
@@ -203,9 +208,9 @@ def main():
     }, args.output)
     print(f"saved checkpoint -> {args.output}")
 
-    plot_path = os.path.splitext(args.output)[0] + "_losses.png"
-    save_loss_plot(train_losses, val_losses, plot_path)
-    print(f"saved loss plot -> {plot_path}")
+    if args.epochs % 10 != 0:
+        save_loss_plot(train_losses, val_losses, plot_path)
+        print(f"saved loss plot -> {plot_path}")
 
 
 if __name__ == "__main__":

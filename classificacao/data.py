@@ -51,7 +51,8 @@ class PA100KDataset(Dataset):
         if self.augment:
             if torch.rand(1, generator=self.rng).item() > 0.5:
                 image = torch.flip(image, dims=[2])
-            crop_idx = math.floor(torch.rand(1, generator=self.rng).item() * 3)
+            # crop_idx = math.floor(torch.rand(1, generator=self.rng).item() * 3)
+            crop_idx = 0
             image = get_image_crops(image)[crop_idx]
             if self.transform is not None:
                 image = self.transform(image)

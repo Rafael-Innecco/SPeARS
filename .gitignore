@@ -126,3 +126,6 @@ Thumbs.db
 .env.*.local
 secrets.yaml
 *.pem
+
+# Others
+*.pyc

@@ -10,6 +10,7 @@ Run from the classificacao/ directory:
 import argparse
 import os
 import random
+import math
 
 import numpy as np
 import torch
@@ -19,6 +20,7 @@ from tqdm import tqdm
 
 from data import make_balanced_splits, make_loaders
 from model import build_model
+from imutils import *
 
 
 def set_seed(seed):
@@ -126,6 +128,18 @@ def parse_args():
                    help="Overfit on 1%% of the train set to verify the pipeline.")
     return p.parse_args()
 
+def show_dataset(data, n_samples, offset=0, path = None):
+    images = []
+    feat, _ = next(iter(data))
+    for i in range(n_samples):
+        if i >= len(feat):
+            break
+        images.append(feat[i + offset].squeeze().permute(1,2,0))
+    
+    grid_dim = math.ceil(math.sqrt(n_samples))
+
+    show_grid(images, grid_dim, grid_dim, path=path)
+
 
 def main():
     args = parse_args()
@@ -155,6 +169,8 @@ def main():
         train_df, val_df, test_df, transforms,
         args.batch_size, args.num_workers, args.seed,
     )
+
+    show_dataset(train_loader, 25, path="train_set_sample.png")
 
     optimizer = torch.optim.Adam(
         model.fc.parameters(), lr=args.lr, weight_decay=args.weight_decay,

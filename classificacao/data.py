@@ -90,10 +90,10 @@ def make_balanced_splits(data_root, seed):
     )
 
 
-def make_loaders(train_df, val_df, test_df, transform, batch_size, num_workers, seed):
+def make_loaders(train_df, val_df, test_df, transform, preprocess, batch_size, num_workers, seed):
     train_dataset = PA100KDataset(train_df, augment=True, transform=transform, seed=seed)
-    val_dataset = PA100KDataset(val_df, augment=False, transform=transform, seed=seed)
-    test_dataset = PA100KDataset(test_df, augment=False, transform=transform, seed=seed)
+    val_dataset = PA100KDataset(val_df, augment=False, transform=preprocess, seed=seed)
+    test_dataset = PA100KDataset(test_df, augment=False, transform=preprocess, seed=seed)
 
     train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True, num_workers=num_workers)
     val_loader = DataLoader(val_dataset, batch_size=batch_size, shuffle=False, num_workers=num_workers)

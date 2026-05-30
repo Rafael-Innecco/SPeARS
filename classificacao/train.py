@@ -166,7 +166,7 @@ def main():
         print(f"sanity mode: overfitting on {len(train_df)} samples")
 
     train_loader, val_loader, test_loader = make_loaders(
-        train_df, val_df, test_df, transforms,
+        train_df, val_df, test_df, transforms, preprocess,
         args.batch_size, args.num_workers, args.seed,
     )
 

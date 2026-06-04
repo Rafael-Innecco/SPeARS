@@ -4,7 +4,6 @@ import math
 
 import cv2 as cv
 import numpy as np
-import pandas as pd
 import torch
 import torch.multiprocessing as mp
 from torch.utils.data import DataLoader, Dataset
@@ -62,31 +61,30 @@ class PA100KDataset(Dataset):
         return np.array(crops), label
 
 
-def make_balanced_splits(data_root, seed):
-    """Re-split PA-100K with equal AgeOver60 0/1 counts, preserving the original split ratios."""
+def make_splits(data_root, seed):
+    """Load PA-100K's original train/val/test splits as-is (class-imbalanced).
+
+    `seed` is accepted for signature parity with the loaders but unused — the
+    splits come straight from the dataset, so there's nothing random to seed.
+    """
     splits = load_pa100k(data_root)
-    train_set, val_set, test_set = splits["train"], splits["val"], splits["test"]
-
-    all_splits = pd.concat([train_set, val_set, test_set], ignore_index=True)
-    over60 = all_splits[all_splits["AgeOver60"] == 1]
-    under60 = all_splits[all_splits["AgeOver60"] == 0].sample(
-        n=len(over60), random_state=seed
-    )
-
-    balanced = pd.concat([over60, under60], ignore_index=True)
-    balanced = balanced.sample(frac=1, random_state=seed).reset_index(drop=True)
-
-    train_frac = len(train_set) / len(all_splits)
-    val_frac = len(val_set) / len(all_splits)
-    n = len(balanced)
-    n_train = int(round(n * train_frac))
-    n_val = int(round(n * val_frac))
-
     return (
-        balanced.iloc[:n_train].reset_index(drop=True),
-        balanced.iloc[n_train:n_train + n_val].reset_index(drop=True),
-        balanced.iloc[n_train + n_val:].reset_index(drop=True),
+        splits["train"].reset_index(drop=True),
+        splits["val"].reset_index(drop=True),
+        splits["test"].reset_index(drop=True),
     )
+
+
+def class_weights(train_df, num_classes):
+    """Inverse-frequency weights for a weighted CrossEntropyLoss.
+
+    weight[c] = N / (num_classes * count[c]), so rarer classes get up-weighted
+    and the weights average to 1.
+    """
+    counts = train_df["AgeOver60"].value_counts()
+    total = len(train_df)
+    weights = [total / (num_classes * counts.get(c, 1)) for c in range(num_classes)]
+    return torch.tensor(weights, dtype=torch.float32)
 
 
 def make_loaders(train_df, val_df, test_df, transform, batch_size, num_workers, seed):

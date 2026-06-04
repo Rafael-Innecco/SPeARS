@@ -12,7 +12,7 @@ import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
 
-from data import PA100KDataset, make_balanced_splits
+from data import PA100KDataset, class_weights, make_splits
 from model import build_model
 from train import evaluate, fmt_metrics, pick_device, set_seed
 
@@ -44,14 +44,16 @@ def main():
     model.load_state_dict(ckpt["state_dict"])
     print(f"loaded {args.checkpoint} (arch={ckpt.get('arch')})")
 
-    train_df, val_df, test_df = make_balanced_splits(args.data_root, args.seed)
+    train_df, val_df, test_df = make_splits(args.data_root, args.seed)
     df = {"val": val_df, "test": test_df}[args.split]
     dataset = PA100KDataset(df, augment=False, transform=preprocess, seed=args.seed)
     loader = DataLoader(
         dataset, batch_size=args.batch_size, shuffle=False, num_workers=args.num_workers,
     )
 
-    m = evaluate(loader, model, nn.CrossEntropyLoss(), device)
+    # Match training's weighted loss so reported loss is comparable.
+    weights = class_weights(train_df, num_classes).to(device)
+    m = evaluate(loader, model, nn.CrossEntropyLoss(weight=weights), device)
     print(fmt_metrics(m, args.split))
     cm = m["confusion"]
     print(f"  n={m['n']} tp={cm['tp']} fp={cm['fp']} fn={cm['fn']} tn={cm['tn']}")

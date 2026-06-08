@@ -32,9 +32,16 @@ def decode_full_image(row):
 
 def save_error_examples(df, probs, preds, labels, path, n=10):
     """Save a grid: top row(s) false negatives, bottom row(s) false positives.
-    FN = AgeOver60 but predicted under; FP = under but predicted AgeOver60."""
-    fn_idx = np.where((labels == 1) & (preds == 0))[0][:n]
-    fp_idx = np.where((labels == 0) & (preds == 1))[0][:n]
+    FN = AgeOver60 but predicted under; FP = under but predicted AgeOver60.
+    Samples a fresh random subset of the error pool on each run."""
+    # Unseeded RNG so the choice of examples differs every run.
+    rng = np.random.default_rng()
+
+    def sample(pool):
+        return rng.choice(pool, size=min(n, len(pool)), replace=False)
+
+    fn_idx = sample(np.where((labels == 1) & (preds == 0))[0])
+    fp_idx = sample(np.where((labels == 0) & (preds == 1))[0])
 
     fig, axes = plt.subplots(2, n, figsize=(2 * n, 6))
     for row_axes, indices, title in (

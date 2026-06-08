@@ -7,7 +7,13 @@ Run from the classificacao/ directory:
 """
 
 import argparse
+import os
 
+import cv2 as cv
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
@@ -15,6 +21,42 @@ from torch.utils.data import DataLoader
 from data import PA100KDataset, make_balanced_splits
 from model import build_model
 from train import collect_scores, fmt_metrics, metrics_from_scores, pick_device, set_seed
+
+
+def decode_full_image(row):
+    """Decode the full (uncropped) pedestrian image from a dataframe row as RGB uint8."""
+    arr = np.frombuffer(row["image"]["bytes"], dtype=np.uint8)
+    image = cv.imdecode(arr, cv.IMREAD_COLOR)
+    return cv.cvtColor(image, cv.COLOR_BGR2RGB)
+
+
+def save_error_examples(df, probs, preds, labels, path, n=10):
+    """Save a grid: top row(s) false negatives, bottom row(s) false positives.
+    FN = AgeOver60 but predicted under; FP = under but predicted AgeOver60."""
+    fn_idx = np.where((labels == 1) & (preds == 0))[0][:n]
+    fp_idx = np.where((labels == 0) & (preds == 1))[0][:n]
+
+    fig, axes = plt.subplots(2, n, figsize=(2 * n, 6))
+    for row_axes, indices, title in (
+        (axes[0], fn_idx, "false negatives (true: 60+)"),
+        (axes[1], fp_idx, "false positives (true: <60)"),
+    ):
+        for col, ax in enumerate(row_axes):
+            ax.axis("off")
+            if col < len(indices):
+                i = indices[col]
+                ax.imshow(decode_full_image(df.iloc[i]))
+                ax.set_title(f"p={probs[i]:.2f}", fontsize=8)
+        row_axes[0].set_ylabel(title, fontsize=10)
+        # set_ylabel needs the axis visible; re-show just the label, keep ticks off.
+        row_axes[0].axis("on")
+        row_axes[0].set_xticks([])
+        row_axes[0].set_yticks([])
+
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+    print(f"saved error examples ({len(fn_idx)} FN, {len(fp_idx)} FP) -> {path}")
 
 
 def parse_args():
@@ -27,6 +69,9 @@ def parse_args():
     p.add_argument("--num-classes", type=int, default=2)
     p.add_argument("--threshold", type=float, default=0.5,
                    help="Class-1 (AgeOver60) probability cutoff for a positive prediction.")
+    p.add_argument("--errors-output", default=None,
+                   help="PNG path for a grid of 10 false negatives + 10 false positives. "
+                        "Default: <checkpoint>_errors_<split>.png.")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--device", default=None, choices=[None, "cuda", "mps", "cpu"])
     return p.parse_args()
@@ -59,6 +104,13 @@ def main():
     print(fmt_metrics(m, args.split))
     cm = m["confusion"]
     print(f"  n={m['n']} tp={cm['tp']} fp={cm['fp']} fn={cm['fn']} tn={cm['tn']}")
+
+    preds = (probs >= args.threshold).astype(int)
+    errors_output = args.errors_output or (
+        os.path.splitext(args.checkpoint)[0] + f"_errors_{args.split}.png"
+    )
+    # collect_scores keeps dataloader order (shuffle=False), so index i maps to df.iloc[i].
+    save_error_examples(df, probs, preds, labels, errors_output)
 
 
 if __name__ == "__main__":

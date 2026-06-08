@@ -57,6 +57,58 @@ def train_one_epoch(loader, model, optimizer, criterion, device):
 
 
 @torch.no_grad()
+def collect_scores(loader, model, criterion, device):
+    """Run the multi-crop model over a loader without thresholding.
+    Returns (probs, labels, loss) where probs[i] is the softmax probability of
+    class 1 (AgeOver60), averaged over the 3 crops."""
+    model.train(False)
+    all_probs = []
+    all_labels = []
+    total_loss = 0.0
+    total_samples = 0
+    for crops, labels in tqdm(loader):
+        crops, labels = crops.to(device), labels.to(device)
+        batch_size = crops.shape[0]
+        # (B, 3, C, H, W) -> (B*3, C, H, W) -> (B, 3, NUM_CLASSES) -> mean over crops
+        flat = crops.reshape(batch_size * 3, *crops.shape[2:])
+        outputs = model(flat).reshape(batch_size, 3, -1).mean(dim=1)
+        total_loss += criterion(outputs, labels).item() * labels.size(0)
+        total_samples += labels.size(0)
+        all_probs.append(torch.softmax(outputs, dim=1)[:, 1].cpu())
+        all_labels.append(labels.cpu())
+    return (
+        torch.cat(all_probs).numpy(),
+        torch.cat(all_labels).numpy(),
+        total_loss / total_samples,
+    )
+
+
+def metrics_from_scores(probs, labels, loss, threshold=0.5, positive_class=1):
+    """Threshold class-1 probabilities into the same metric dict evaluate() returns."""
+    preds = (probs >= threshold).astype(int)
+    pos = labels == positive_class
+    pred_pos = preds == positive_class
+    tp = int((pred_pos & pos).sum())
+    fp = int((pred_pos & ~pos).sum())
+    fn = int((~pred_pos & pos).sum())
+    tn = int((~pred_pos & ~pos).sum())
+
+    precision = tp / (tp + fp) if (tp + fp) else 0.0
+    recall = tp / (tp + fn) if (tp + fn) else 0.0
+    f1 = 2 * precision * recall / (precision + recall) if (precision + recall) else 0.0
+
+    return {
+        "loss": loss,
+        "acc": (preds == labels).mean().item(),
+        "precision": precision,
+        "recall": recall,
+        "f1": f1,
+        "n": len(labels),
+        "confusion": {"tp": tp, "fp": fp, "fn": fn, "tn": tn},
+    }
+
+
+@torch.no_grad()
 def evaluate(loader, model, criterion, device, positive_class=1):
     """Multi-crop validation. Returns a dict with loss, acc, and precision/recall/f1
     for `positive_class` (default AgeOver60 == 1)."""

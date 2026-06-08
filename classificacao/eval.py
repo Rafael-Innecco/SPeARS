@@ -14,7 +14,7 @@ from torch.utils.data import DataLoader
 
 from data import PA100KDataset, make_balanced_splits
 from model import build_model
-from train import evaluate, fmt_metrics, pick_device, set_seed
+from train import collect_scores, fmt_metrics, metrics_from_scores, pick_device, set_seed
 
 
 def parse_args():
@@ -25,6 +25,8 @@ def parse_args():
     p.add_argument("--batch-size", type=int, default=32)
     p.add_argument("--num-workers", type=int, default=2)
     p.add_argument("--num-classes", type=int, default=2)
+    p.add_argument("--threshold", type=float, default=0.5,
+                   help="Class-1 (AgeOver60) probability cutoff for a positive prediction.")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--device", default=None, choices=[None, "cuda", "mps", "cpu"])
     return p.parse_args()
@@ -51,7 +53,9 @@ def main():
         dataset, batch_size=args.batch_size, shuffle=False, num_workers=args.num_workers,
     )
 
-    m = evaluate(loader, model, nn.CrossEntropyLoss(), device)
+    probs, labels, loss = collect_scores(loader, model, nn.CrossEntropyLoss(), device)
+    m = metrics_from_scores(probs, labels, loss, threshold=args.threshold)
+    print(f"threshold={args.threshold}")
     print(fmt_metrics(m, args.split))
     cm = m["confusion"]
     print(f"  n={m['n']} tp={cm['tp']} fp={cm['fp']} fn={cm['fn']} tn={cm['tn']}")

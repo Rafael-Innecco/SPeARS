@@ -56,13 +56,27 @@ def main():
     )
 
     probs, labels, _ = collect_scores(loader, model, nn.CrossEntropyLoss(), device)
-    precision, recall, _ = precision_recall_curve(labels, probs)
+    precision, recall, thresholds = precision_recall_curve(labels, probs)
     ap = average_precision_score(labels, probs)
     print(f"average precision (val) = {ap:.4f}")
+
+    # precision_recall_curve returns one fewer threshold than precision/recall
+    # (the last point is recall=0/precision=1 with no threshold). Align and pick best F1.
+    f1 = 2 * precision[:-1] * recall[:-1] / (precision[:-1] + recall[:-1] + 1e-12)
+    best = f1.argmax()
+    best_threshold = thresholds[best]
+    print(
+        f"best F1 (val) = {f1[best]:.4f} at threshold {best_threshold:.4f} "
+        f"(precision {precision[best]:.4f}, recall {recall[best]:.4f})"
+    )
 
     out = args.output or os.path.splitext(args.checkpoint)[0] + "_pr.png"
     fig, ax = plt.subplots()
     ax.plot(recall, precision, label=f"AP = {ap:.4f}")
+    ax.scatter(
+        recall[best], precision[best], color="red", zorder=3,
+        label=f"best F1 = {f1[best]:.4f} @ thr {best_threshold:.4f}",
+    )
     ax.set_xlabel("recall")
     ax.set_ylabel("precision")
     ax.set_xlim(0, 1)

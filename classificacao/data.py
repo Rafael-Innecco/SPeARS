@@ -1,7 +1,5 @@
 """PA-100K dataset, augmentation, and DataLoader construction."""
 
-import math
-
 import cv2 as cv
 import numpy as np
 import pandas as pd
@@ -15,15 +13,6 @@ from pa100k.util import load_pa100k
 # (forkserver start method): _new_shared_fd_cpu hits EINVAL on ftruncate. Use
 # file_system instead.
 mp.set_sharing_strategy("file_system")
-
-
-def get_image_crops(image):
-    crop_size = image.shape[2]
-    crop_spacing = (image.shape[1] - crop_size) // 2
-    return [
-        image[:, s * crop_spacing:(s * crop_spacing + crop_size), :]
-        for s in range(3)
-    ]
 
 
 class PA100KDataset(Dataset):
@@ -46,20 +35,15 @@ class PA100KDataset(Dataset):
         image = torch.from_numpy(image).permute(2, 0, 1).float() / 255.0
 
         label = int(row["AgeOver60"])
-        crops = get_image_crops(image)
 
-        if self.augment:
-            if torch.rand(1, generator=self.rng).item() > 0.5:
-                image = torch.flip(image, dims=[2])
-            crop_idx = math.floor(torch.rand(1, generator=self.rng).item() * 3)
-            image = get_image_crops(image)[crop_idx]
-            if self.transform is not None:
-                image = self.transform(image)
-            return image, label
+        # Horizontal flip is the only train-time augmentation; the transform then
+        # resizes to 256x128 and normalizes (same for train and eval).
+        if self.augment and torch.rand(1, generator=self.rng).item() > 0.5:
+            image = torch.flip(image, dims=[2])
 
         if self.transform is not None:
-            crops = [self.transform(crop) for crop in crops]
-        return np.array(crops), label
+            image = self.transform(image)
+        return image, label
 
 
 def make_balanced_splits(data_root, seed):

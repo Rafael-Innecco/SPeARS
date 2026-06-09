@@ -166,6 +166,8 @@ def parse_args():
                    choices=[None, "cuda", "mps", "cpu"],
                    help="Force a device. Default: cuda > mps > cpu, auto-detected.")
     p.add_argument("--output", default="checkpoints/model.pt")
+    p.add_argument("--resume", default=None,
+                   help="Path to a saved checkpoint to use as starting weights.")
     p.add_argument("--sanity", action="store_true",
                    help="Overfit on 1%% of the train set to verify the pipeline.")
     return p.parse_args()
@@ -182,6 +184,12 @@ def main():
 
     model, preprocess = build_model(args.num_classes, device)
 
+    resume_ckpt = None
+    if args.resume:
+        resume_ckpt = torch.load(args.resume, map_location=device, weights_only=False)
+        model.load_state_dict(resume_ckpt["state_dict"])
+        print(f"resuming from {args.resume} (arch={resume_ckpt.get('arch')})")
+
     if args.sanity:
         train_df = train_df.sample(frac=0.01, random_state=args.seed).reset_index(drop=True)
         print(f"sanity mode: overfitting on {len(train_df)} samples")
@@ -194,6 +202,9 @@ def main():
     optimizer = torch.optim.Adam(
         model.fc.parameters(), lr=args.lr, weight_decay=args.weight_decay,
     )
+    if resume_ckpt is not None and resume_ckpt.get("optimizer") is not None:
+        optimizer.load_state_dict(resume_ckpt["optimizer"])
+        print("restored optimizer state")
     criterion = nn.CrossEntropyLoss()
 
     best_val_acc = 0.0
@@ -222,6 +233,7 @@ def main():
     os.makedirs(os.path.dirname(args.output) or ".", exist_ok=True)
     torch.save({
         "state_dict": model.state_dict(),
+        "optimizer": optimizer.state_dict(),
         "arch": "resnet50_fc2",
         "hyperparams": vars(args),
         "metrics": {"best_val": best_val_metrics, "test": test_m},

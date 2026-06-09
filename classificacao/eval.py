@@ -30,7 +30,7 @@ def decode_full_image(row):
     return cv.cvtColor(image, cv.COLOR_BGR2RGB)
 
 
-def save_error_examples(df, probs, preds, labels, path, n=10):
+def save_error_examples(df, probs, preds, labels, crop_probs, path, n=10):
     """Save a grid: top row(s) false negatives, bottom row(s) false positives.
     FN = AgeOver60 but predicted under; FP = under but predicted AgeOver60.
     Samples a fresh random subset of the error pool on each run."""
@@ -53,7 +53,10 @@ def save_error_examples(df, probs, preds, labels, path, n=10):
             if col < len(indices):
                 i = indices[col]
                 ax.imshow(decode_full_image(df.iloc[i]))
-                ax.set_title(f"p={probs[i]:.2f}", fontsize=8)
+                t, m, b = crop_probs[i]
+                ax.set_title(
+                    f"avg={probs[i]:.2f}\nt={t:.2f} m={m:.2f} b={b:.2f}", fontsize=8,
+                )
         row_axes[0].set_ylabel(title, fontsize=10)
         # set_ylabel needs the axis visible; re-show just the label, keep ticks off.
         row_axes[0].axis("on")
@@ -105,7 +108,7 @@ def main():
         dataset, batch_size=args.batch_size, shuffle=False, num_workers=args.num_workers,
     )
 
-    probs, labels, loss = collect_scores(loader, model, nn.CrossEntropyLoss(), device)
+    probs, labels, loss, crop_probs = collect_scores(loader, model, nn.CrossEntropyLoss(), device)
     m = metrics_from_scores(probs, labels, loss, threshold=args.threshold)
     print(f"threshold={args.threshold}")
     print(fmt_metrics(m, args.split))
@@ -117,7 +120,7 @@ def main():
         os.path.splitext(args.checkpoint)[0] + f"_errors_{args.split}.png"
     )
     # collect_scores keeps dataloader order (shuffle=False), so index i maps to df.iloc[i].
-    save_error_examples(df, probs, preds, labels, errors_output)
+    save_error_examples(df, probs, preds, labels, crop_probs, errors_output)
 
 
 if __name__ == "__main__":

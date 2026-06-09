@@ -79,6 +79,9 @@ def parse_args():
     p.add_argument("--num-classes", type=int, default=2)
     p.add_argument("--threshold", type=float, default=0.5,
                    help="Class-1 (AgeOver60) probability cutoff for a positive prediction.")
+    p.add_argument("--crop-weights", type=float, nargs=3, default=[1.0, 1.0, 1.0],
+                   metavar=("TOP", "MIDDLE", "BOTTOM"),
+                   help="Relative weight of each crop in the averaged score, e.g. 2 1 1.")
     p.add_argument("--errors-output", default=None,
                    help="PNG path for a grid of 10 false negatives + 10 false positives. "
                         "Default: <checkpoint>_errors_<split>.png.")
@@ -108,9 +111,14 @@ def main():
         dataset, batch_size=args.batch_size, shuffle=False, num_workers=args.num_workers,
     )
 
-    probs, labels, loss, crop_probs = collect_scores(loader, model, nn.CrossEntropyLoss(), device)
+    _, labels, loss, crop_probs = collect_scores(loader, model, nn.CrossEntropyLoss(), device)
+
+    # Combine the per-crop scores with the requested weights (default: equal).
+    weights = np.array(args.crop_weights, dtype=np.float64)
+    probs = (crop_probs * weights).sum(axis=1) / weights.sum()
+
     m = metrics_from_scores(probs, labels, loss, threshold=args.threshold)
-    print(f"threshold={args.threshold}")
+    print(f"threshold={args.threshold} crop_weights={args.crop_weights}")
     print(fmt_metrics(m, args.split))
     cm = m["confusion"]
     print(f"  n={m['n']} tp={cm['tp']} fp={cm['fp']} fn={cm['fn']} tn={cm['tn']}")

@@ -9,7 +9,7 @@ SPLITS_FILES = {
 }
 
 
-def load_pa100k(data_folder):
+def load_pa100k(data_folder, debug=False):
     splits = ["train", "test", "val"]
 
     res = {}
@@ -18,8 +18,14 @@ def load_pa100k(data_folder):
         df = df[["image_name", "split", "image", "AgeOver60"]]
         res[split] = df
 
+    if debug:
+        sample = res['train']["image"][1]
+        print(sample)
+        with open("sample.png", "wb") as file:
+            file.write(sample["bytes"])
+
     return res
 
 
 if __name__ == "__main__":
-    load_pa100k("./")
+    load_pa100k("./", debug=True)

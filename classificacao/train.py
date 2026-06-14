@@ -18,6 +18,7 @@ from tqdm import tqdm
 
 from data import make_balanced_splits, make_loaders
 from model import build_model
+from mobilevit import build_mobilevit
 
 
 def set_seed(seed):
@@ -45,7 +46,7 @@ def train_one_epoch(loader, model, optimizer, criterion, device):
     total_samples = 0
     for images, labels in tqdm(loader):
         images, labels = images.to(device), labels.to(device)
-        outputs = model(images)
+        outputs = model(images).logits
         loss = criterion(outputs, labels)
         optimizer.zero_grad()
         loss.backward()
@@ -67,7 +68,7 @@ def collect_scores(loader, model, criterion, device):
     total_samples = 0
     for images, labels in tqdm(loader):
         images, labels = images.to(device), labels.to(device)
-        outputs = model(images)
+        outputs = model(images).logits
         total_loss += criterion(outputs, labels).item() * labels.size(0)
         total_samples += labels.size(0)
         all_probs.append(torch.softmax(outputs, dim=1)[:, 1].cpu())
@@ -115,7 +116,7 @@ def evaluate(loader, model, criterion, device, positive_class=1):
     tp = fp = fn = tn = 0
     for images, labels in tqdm(loader):
         images, labels = images.to(device), labels.to(device)
-        outputs = model(images)
+        outputs = model(images).logits
         loss = criterion(outputs, labels)
         preds = outputs.argmax(dim=1)
 
@@ -182,7 +183,7 @@ def main():
     train_df, val_df, test_df = make_balanced_splits(args.data_root, args.seed)
     print(f"splits: train={len(train_df)} val={len(val_df)} test={len(test_df)}")
 
-    model, preprocess = build_model(args.num_classes, device)
+    model, preprocess = build_mobilevit(args.num_classes, device)
 
     resume_ckpt = None
     if args.resume:
@@ -200,7 +201,7 @@ def main():
     )
 
     optimizer = torch.optim.Adam(
-        model.fc.parameters(), lr=args.lr, weight_decay=args.weight_decay,
+        model.parameters(), lr=args.lr, weight_decay=args.weight_decay,
     )
     if resume_ckpt is not None and resume_ckpt.get("optimizer") is not None:
         optimizer.load_state_dict(resume_ckpt["optimizer"])

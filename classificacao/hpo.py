@@ -16,6 +16,7 @@ from hyperopt import STATUS_OK, Trials, fmin, hp, tpe
 
 from data import make_balanced_splits, make_loaders
 from model import build_model
+from mobilevit import build_mobilevit
 from train import evaluate, pick_device, set_seed, train_one_epoch
 
 
@@ -37,13 +38,13 @@ def parse_args():
 
 def build_objective(train_loader, val_loader, criterion, device, args):
     def objective(params):
-        lr, beta_1, weight_decay = params
+        lr, beta_1, weight_decay, hidden_act, kernel_size, classifier_dropout, layer_norm_eps = params
         print(f"trial: lr={lr:.5g} beta1={beta_1:.5g} wd={weight_decay:.5g}")
 
         # Fresh model + optimizer per trial so trials don't share FC weights.
-        model, _ = build_model(args.num_classes, device)
+        model, _ = build_mobilevit(args.num_classes, device, hidden_act=hidden_act, kernel_size=kernel_size, classifier_dropout_prob=classifier_dropout, layer_norm_eps=layer_norm_eps)
         optimizer = torch.optim.Adam(
-            model.fc.parameters(), lr=lr, weight_decay=weight_decay, betas=(beta_1, 0.999),
+            model.parameters(), lr=lr, weight_decay=weight_decay, betas=(beta_1, 0.999),
         )
 
         start = time.time()
@@ -96,6 +97,10 @@ def main():
         hp.uniform("lr", 1e-4, 1e-2),
         hp.uniform("b1", 0.5, 1.0),
         hp.uniform("wd", 0.0, 1e-3),
+        hp.choice("hidden_act", options=["swish", "gelu", "relu", "silu"]),
+        hp.choice("kernel_size", options=[3, 5, 7]),
+        hp.uniform("cls_dropout", 0.0, 0.5),
+        hp.uniform("ln_eps", 1e-7, 1e-3)
     )
 
     if os.path.isfile(args.trials_path):

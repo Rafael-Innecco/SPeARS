@@ -1,12 +1,14 @@
 from transformers import MobileViTV2Model, MobileViTV2Config, MobileViTV2ForImageClassification
 from torchvision.transforms import v2
 
-def build_preprocess():
-    return v2.Resize((256, 128), antialias=True)
+IMAGE_SIZE = (256, 128)
 
-def build_mobilevit(num_classes,  device, image_size=(256,128)):
+def build_preprocess():
+    return v2.Resize(IMAGE_SIZE, antialias=True)
+
+def build_mobilevit(num_classes,  device, image_size=IMAGE_SIZE, hidden_act="swish", kernel_size=3, classifier_dropout_prob=0.1, layer_norm_eps=1e-5):
     # Probably worth looking into more configuration options
-    config = MobileViTV2Config(image_size=image_size, num_labels=num_classes)
+    config = MobileViTV2Config(image_size=image_size, num_labels=num_classes, hidden_act=hidden_act, conv_kernel_size=kernel_size, classifier_dropout_prob=classifier_dropout_prob, layer_norm_eps=layer_norm_eps)
     model = MobileViTV2ForImageClassification(config)
 
     return model.to(device), build_preprocess()

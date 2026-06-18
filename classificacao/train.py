@@ -10,6 +10,7 @@ Run from the classificacao/ directory:
 import argparse
 import os
 import random
+import subprocess
 
 import numpy as np
 import torch
@@ -152,6 +153,18 @@ def fmt_metrics(m, label):
     )
 
 
+def get_git_commit():
+    """ try to find current git commit hash """
+    try:
+        commit = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"],
+            stderr=subprocess.DEVNULL,
+        ).decode().strip()
+        return commit
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return None
+
+
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--data-root", default="pa100k/")
@@ -237,6 +250,7 @@ def main():
         "arch": "resnet50_fc2",
         "hyperparams": vars(args),
         "metrics": {"best_val": best_val_metrics, "test": test_m},
+        "git_commit": get_git_commit(),
     }, args.output)
     print(f"saved checkpoint -> {args.output}")
 

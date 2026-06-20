@@ -44,8 +44,6 @@ def pick_device(explicit=None):
 def get_semihard_triplet_embeddings(batch,labels,model,dataset,device,margin):
     embeddings = model(batch.to(device))
 
-    print(embeddings.shape)
-
     #Find the furthest positive for each sample
     triplets = torch.zeros(embeddings.shape[0],3,embeddings.shape[1]).to(device)
 

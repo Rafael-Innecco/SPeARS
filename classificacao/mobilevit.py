@@ -19,8 +19,11 @@ class MobileVitEncoder(nn.Module):
         super().__init__()
         config = MobileViTV2Config(image_size=image_size, hidden_act=hidden_act, conv_kernel_size=kernel_size, classifier_dropout_prob=classifier_dropout_prob, layer_norm_eps=layer_norm_eps)
         self.mobilevit = MobileViTV2Model(config)
+        middle_dim = 2*embed_dim
         self.linear = nn.Sequential(
-            nn.Linear(512*8*4,embed_dim)
+            nn.Linear(512*8*4,middle_dim),
+            nn.ReLU(),
+            nn.Linear(middle_dim, embed_dim)
         )
 
     def forward(self,x):

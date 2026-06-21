@@ -63,7 +63,7 @@ def get_semihard_triplet_embeddings(batch,labels,model,dataset,device,margin):
         if max_d_positive is None:
             # find a random positive if no positive meeting the criteria is found
             im= dataset.get_random_positive(label)
-            embed = model(im.to(device))
+            embed = model(im.unsqueeze(0).to(device))
             max_d_positive = embed
         if max_d_positive is None:
             raise ValueError("No positives found.")
@@ -94,7 +94,7 @@ def get_semihard_triplet_embeddings(batch,labels,model,dataset,device,margin):
         if min_d_negative is None:
             #if no hard negatives are found get, like, any negative?
             im= dataset.get_random_negative(label)
-            embed = model(im.to(device))
+            embed = model(im.unsqueeze(0).to(device))
             min_d_negative = embed
         if min_d_negative is None:
             raise ValueError("No negatives found.")

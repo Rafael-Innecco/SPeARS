@@ -95,9 +95,10 @@ class PA100KDataset(Dataset):
     def get_random_positive(self,label):
         # To get random positive, we can't find one in the batch
         pos_idx = np.where(self.dataset["AgeOver60"] == label)[0]
-        idx = torch.randint(0,len(pos_idx),(1,))
+        idx = torch.randint(0,len(pos_idx),(1,)).item()
+        idx = pos_idx[idx]
         row = self.dataset.iloc[idx]
-        arr = np.frombuffer(row["image"][0]["bytes"], dtype=np.uint8)
+        arr = np.frombuffer(row["image"]["bytes"], dtype=np.uint8)
         image = cv.imdecode(arr, cv.IMREAD_COLOR)
         image = cv.cvtColor(image, cv.COLOR_BGR2RGB)
         image = torch.from_numpy(image).permute(2, 0, 1).float() / 255.0
@@ -108,9 +109,10 @@ class PA100KDataset(Dataset):
     def get_random_negative(self,label):
         # For random negative if there are no hard negatives in the batch
         neg_idx = np.where(self.dataset["AgeOver60"] != label)[0]
-        idx = torch.randint(0,len(neg_idx),(1,))
+        idx = torch.randint(0,len(neg_idx),(1,)).item()
+        idx = neg_idx[idx]
         row = self.dataset.iloc[idx]
-        arr = np.frombuffer(row["image"][0]["bytes"], dtype=np.uint8)
+        arr = np.frombuffer(row["image"]["bytes"], dtype=np.uint8)
         image = cv.imdecode(arr, cv.IMREAD_COLOR)
         image = cv.cvtColor(image, cv.COLOR_BGR2RGB)
         image = torch.from_numpy(image).permute(2, 0, 1).float() / 255.0

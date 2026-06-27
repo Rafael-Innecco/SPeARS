@@ -1,13 +1,13 @@
 """PA-100K dataset, augmentation, and DataLoader construction."""
 
-import math
-
 import cv2 as cv
 import numpy as np
 import pandas as pd
 import torch
 import torch.multiprocessing as mp
 from torch.utils.data import DataLoader, Dataset
+from torchvision.transforms.v2 import InterpolationMode
+from torchvision.transforms.v2 import functional as TF
 
 from pa100k.util import load_pa100k
 
@@ -16,26 +16,62 @@ from pa100k.util import load_pa100k
 # file_system instead.
 mp.set_sharing_strategy("file_system")
 
+MAX_ROTATION = 4.0  # degrees; random rotation is in [-MAX_ROTATION, +MAX_ROTATION]
+PCA_STD = 0.1       # std of the Gaussian scaling the PCA color shift (AlexNet uses 0.1)
 
-def get_image_crops(image):
-    crop_size = image.shape[2]
-    crop_spacing = (image.shape[1] - crop_size) // 2
-    return [
-        image[:, s * crop_spacing:(s * crop_spacing + crop_size), :]
-        for s in range(3)
-    ]
+
+def compute_pca_color(df, max_images=500, px_per_image=2000, seed=42):
+    """AlexNet 'fancy PCA': eigen-decompose the 3x3 RGB covariance over the train
+    set. Returns (eigvals, eigvecs) as float tensors on the [0, 1] pixel scale,
+    with eigvecs holding the eigenvectors as columns."""
+    rng = np.random.default_rng(seed)
+    idxs = rng.choice(len(df), size=min(max_images, len(df)), replace=False)
+    pixels = []
+    for i in idxs:
+        arr = np.frombuffer(df.iloc[i]["image"]["bytes"], dtype=np.uint8)
+        img = cv.cvtColor(cv.imdecode(arr, cv.IMREAD_COLOR), cv.COLOR_BGR2RGB)
+        flat = img.reshape(-1, 3).astype(np.float32) / 255.0
+        sel = rng.choice(flat.shape[0], size=min(px_per_image, flat.shape[0]), replace=False)
+        pixels.append(flat[sel])
+    pixels = np.concatenate(pixels, axis=0)
+    eigvals, eigvecs = np.linalg.eigh(np.cov(pixels, rowvar=False))
+    return (
+        torch.tensor(eigvals, dtype=torch.float32),
+        torch.tensor(eigvecs, dtype=torch.float32),
+    )
 
 
 class PA100KDataset(Dataset):
-    def __init__(self, dataset, augment=False, transform=None, seed=42):
+    def __init__(self, dataset, augment=False, transform=None, seed=42,
+                 pca_eigvals=None, pca_eigvecs=None):
         self.dataset = dataset.reset_index(drop=True)
         self.augment = augment
         self.transform = transform
-        # Per-instance generator so flips are deterministic regardless of global RNG state.
+        self.pca_eigvals = pca_eigvals
+        self.pca_eigvecs = pca_eigvecs
+        # Per-instance generator so augmentations are deterministic regardless of global RNG state.
         self.rng = torch.Generator().manual_seed(seed)
 
     def __len__(self):
         return len(self.dataset)
+
+    def _augment(self, image):
+        # Horizontal flip.
+        if torch.rand(1, generator=self.rng).item() > 0.5:
+            image = torch.flip(image, dims=[2])
+
+        # Random rotation in [-MAX_ROTATION, +MAX_ROTATION] degrees.
+        angle = (torch.rand(1, generator=self.rng).item() * 2 - 1) * MAX_ROTATION
+        image = TF.rotate(image, angle, interpolation=InterpolationMode.BILINEAR)
+
+        # AlexNet PCA color shift: one alpha per principal component, redrawn each
+        # time the image is used; add sum_i eigvec_i * (alpha_i * eigval_i) per channel.
+        if self.pca_eigvals is not None:
+            alpha = torch.randn(3, generator=self.rng) * PCA_STD
+            delta = self.pca_eigvecs @ (alpha * self.pca_eigvals)
+            image = (image + delta[:, None, None]).clamp(0.0, 1.0)
+
+        return image
 
     def __getitem__(self, idx):
         row = self.dataset.iloc[idx]
@@ -46,20 +82,15 @@ class PA100KDataset(Dataset):
         image = torch.from_numpy(image).permute(2, 0, 1).float() / 255.0
 
         label = int(row["AgeOver60"])
-        crops = get_image_crops(image)
 
+        # Augmentations run on the [0, 1] image; the transform then resizes to
+        # 256x128 and normalizes (same for train and eval).
         if self.augment:
-            if torch.rand(1, generator=self.rng).item() > 0.5:
-                image = torch.flip(image, dims=[2])
-            crop_idx = math.floor(torch.rand(1, generator=self.rng).item() * 3)
-            image = get_image_crops(image)[crop_idx]
-            if self.transform is not None:
-                image = self.transform(image)
-            return image, label
+            image = self._augment(image)
 
         if self.transform is not None:
-            crops = [self.transform(crop) for crop in crops]
-        return np.array(crops), label
+            image = self.transform(image)
+        return image, label
 
 
 def make_balanced_splits(data_root, seed):
@@ -90,7 +121,12 @@ def make_balanced_splits(data_root, seed):
 
 
 def make_loaders(train_df, val_df, test_df, transform, batch_size, num_workers, seed):
-    train_dataset = PA100KDataset(train_df, augment=True, transform=transform, seed=seed)
+    # PCA color stats come from the train split only, computed once up front.
+    pca_eigvals, pca_eigvecs = compute_pca_color(train_df, seed=seed)
+    train_dataset = PA100KDataset(
+        train_df, augment=True, transform=transform, seed=seed,
+        pca_eigvals=pca_eigvals, pca_eigvecs=pca_eigvecs,
+    )
     val_dataset = PA100KDataset(val_df, augment=False, transform=transform, seed=seed)
     test_dataset = PA100KDataset(test_df, augment=False, transform=transform, seed=seed)
 

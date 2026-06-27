@@ -10,6 +10,7 @@ Run from the classificacao/ directory:
 import argparse
 import os
 import random
+import subprocess
 
 import numpy as np
 import torch
@@ -58,20 +59,16 @@ def train_one_epoch(loader, model, optimizer, criterion, device):
 
 @torch.no_grad()
 def collect_scores(loader, model, criterion, device):
-    """Run the multi-crop model over a loader without thresholding.
-    Returns (probs, labels, loss) where probs[i] is the softmax probability of
-    class 1 (AgeOver60), averaged over the 3 crops."""
+    """Run the model over a loader without thresholding. Returns (probs, labels,
+    loss) where probs[i] is the softmax probability of class 1 (AgeOver60)."""
     model.train(False)
     all_probs = []
     all_labels = []
     total_loss = 0.0
     total_samples = 0
-    for crops, labels in tqdm(loader):
-        crops, labels = crops.to(device), labels.to(device)
-        batch_size = crops.shape[0]
-        # (B, 3, C, H, W) -> (B*3, C, H, W) -> (B, 3, NUM_CLASSES) -> mean over crops
-        flat = crops.reshape(batch_size * 3, *crops.shape[2:])
-        outputs = model(flat).reshape(batch_size, 3, -1).mean(dim=1)
+    for images, labels in tqdm(loader):
+        images, labels = images.to(device), labels.to(device)
+        outputs = model(images)
         total_loss += criterion(outputs, labels).item() * labels.size(0)
         total_samples += labels.size(0)
         all_probs.append(torch.softmax(outputs, dim=1)[:, 1].cpu())
@@ -110,19 +107,16 @@ def metrics_from_scores(probs, labels, loss, threshold=0.5, positive_class=1):
 
 @torch.no_grad()
 def evaluate(loader, model, criterion, device, positive_class=1):
-    """Multi-crop validation. Returns a dict with loss, acc, and precision/recall/f1
+    """Validation. Returns a dict with loss, acc, and precision/recall/f1
     for `positive_class` (default AgeOver60 == 1)."""
     model.train(False)
     total_loss = 0.0
     total_correct = 0
     total_samples = 0
     tp = fp = fn = tn = 0
-    for crops, labels in tqdm(loader):
-        crops, labels = crops.to(device), labels.to(device)
-        batch_size = crops.shape[0]
-        # (B, 3, C, H, W) -> (B*3, C, H, W) -> (B, 3, NUM_CLASSES) -> mean over crops
-        flat = crops.reshape(batch_size * 3, *crops.shape[2:])
-        outputs = model(flat).reshape(batch_size, 3, -1).mean(dim=1)
+    for images, labels in tqdm(loader):
+        images, labels = images.to(device), labels.to(device)
+        outputs = model(images)
         loss = criterion(outputs, labels)
         preds = outputs.argmax(dim=1)
 
@@ -159,12 +153,26 @@ def fmt_metrics(m, label):
     )
 
 
+def get_git_commit():
+    """ try to find current git commit hash """
+    try:
+        commit = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"],
+            stderr=subprocess.DEVNULL,
+        ).decode().strip()
+        return commit
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return None
+
+
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--data-root", default="pa100k/")
     p.add_argument("--epochs", type=int, default=10)
     p.add_argument("--batch-size", type=int, default=32)
     p.add_argument("--lr", type=float, default=1e-3)
+    p.add_argument("--beta1", type=float, default=0.9,
+                   help="Adam beta1 (first-moment decay).")
     p.add_argument("--weight-decay", type=float, default=1e-4)
     p.add_argument("--num-workers", type=int, default=2)
     p.add_argument("--num-classes", type=int, default=2)
@@ -173,6 +181,8 @@ def parse_args():
                    choices=[None, "cuda", "mps", "cpu"],
                    help="Force a device. Default: cuda > mps > cpu, auto-detected.")
     p.add_argument("--output", default="checkpoints/model.pt")
+    p.add_argument("--resume", default=None,
+                   help="Path to a saved checkpoint to use as starting weights.")
     p.add_argument("--sanity", action="store_true",
                    help="Overfit on 1%% of the train set to verify the pipeline.")
     return p.parse_args()
@@ -189,6 +199,12 @@ def main():
 
     model, preprocess = build_model(args.num_classes, device)
 
+    resume_ckpt = None
+    if args.resume:
+        resume_ckpt = torch.load(args.resume, map_location=device, weights_only=False)
+        model.load_state_dict(resume_ckpt["state_dict"])
+        print(f"resuming from {args.resume} (arch={resume_ckpt.get('arch')})")
+
     if args.sanity:
         train_df = train_df.sample(frac=0.01, random_state=args.seed).reset_index(drop=True)
         print(f"sanity mode: overfitting on {len(train_df)} samples")
@@ -200,7 +216,11 @@ def main():
 
     optimizer = torch.optim.Adam(
         model.fc.parameters(), lr=args.lr, weight_decay=args.weight_decay,
+        betas=(args.beta1, 0.999),
     )
+    if resume_ckpt is not None and resume_ckpt.get("optimizer") is not None:
+        optimizer.load_state_dict(resume_ckpt["optimizer"])
+        print("restored optimizer state")
     criterion = nn.CrossEntropyLoss()
 
     best_val_acc = 0.0
@@ -229,9 +249,11 @@ def main():
     os.makedirs(os.path.dirname(args.output) or ".", exist_ok=True)
     torch.save({
         "state_dict": model.state_dict(),
+        "optimizer": optimizer.state_dict(),
         "arch": "resnet50_fc2",
         "hyperparams": vars(args),
         "metrics": {"best_val": best_val_metrics, "test": test_m},
+        "git_commit": get_git_commit(),
     }, args.output)
     print(f"saved checkpoint -> {args.output}")
 

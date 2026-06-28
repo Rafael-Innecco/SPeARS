@@ -1,14 +1,9 @@
-# Direct deps only. Jupyter/IDE tooling is intentionally omitted — install separately.
-# SUMO bindings (traci, sumolib, randomTrips) ship with SUMO itself, not via pip.
-
 torch==2.11.0
 torchvision==0.26.0
 numpy==2.4.4
 pandas==3.0.2
-pyarrow==24.0.0          # parquet engine for pandas — required to load PA-100K splits
+pyarrow==24.0.0
 opencv-python==4.13.0.92
 hyperopt==0.2.7
 tqdm==4.67.3
-
-# Exploratory notebooks. Optional — only needed if you're running .ipynb files locally.
 jupyterlab==4.5.7

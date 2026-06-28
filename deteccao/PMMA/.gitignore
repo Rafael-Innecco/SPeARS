@@ -1,0 +1,8 @@
+dataset/
+
+# Data-processing intermediates (joined video, cut clips, frame dumps, merged COCO)
+data_processing/tmp/
+
+# Python
+__pycache__/
+*.py[cod]

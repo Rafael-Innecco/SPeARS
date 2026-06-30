@@ -52,6 +52,7 @@ def cut_video_by_frame(input_path, output_path, start_frame, num_frames):
     cap.release()
     out.release()
     print(f"Saved {count} frames starting from frame {start_frame} to '{output_path}'.")
+    return count
 
 
 def split_video_left_right(input_path, left_output_path, right_output_path,right_flag):
@@ -107,7 +108,7 @@ def split_video_left_right(input_path, left_output_path, right_output_path,right
     print(f"Video split complete: {frame_idx} frames written to each output.")
 
 
-def video_to_images(video_path, output_dir, prefix='frame'):
+def video_to_images(video_path, output_dir, prefix='frame', start_index=0):
     """
     Extracts all frames from a video and saves them as individual image files.
 
@@ -115,6 +116,9 @@ def video_to_images(video_path, output_dir, prefix='frame'):
     - video_path (str): Path to the input video.
     - output_dir (str): Directory where images will be saved.
     - prefix (str): Prefix for saved image filenames (default: 'frame').
+    - start_index (int): Frame number assigned to the first decoded frame, so a
+      clip that covers original frames N..M is written as frame_{N:05d}.png ...
+      (used to restore video 2's original numbering from its mp4 parts).
     """
     cap = cv2.VideoCapture(video_path)
     if not cap.isOpened():
@@ -122,19 +126,20 @@ def video_to_images(video_path, output_dir, prefix='frame'):
 
     os.makedirs(output_dir, exist_ok=True)
 
-    frame_idx = 0
+    count = 0
     while True:
         ret, frame = cap.read()
         if not ret:
             break
 
         # Construct image file name
-        filename = os.path.join(output_dir, f"{prefix}_{frame_idx:05d}.png")
+        filename = os.path.join(output_dir, f"{prefix}_{start_index + count:05d}.png")
         cv2.imwrite(filename, frame)
-        frame_idx += 1
+        count += 1
 
     cap.release()
-    print(f"Saved {frame_idx} frames to '{output_dir}'.")
+    print(f"Saved {count} frames to '{output_dir}' (start index {start_index}).")
+    return count
 
 
 def split_video_ffmpeg(input_path, left_output, right_output):
@@ -148,11 +153,16 @@ def split_video_ffmpeg(input_path, left_output, right_output):
     subprocess.run(cmd)
     
 
-def process_video(input_path, frames_out_dir, start_frame, num_frames, tag):
+def process_video(input_path, frames_out_dir, start_frame, num_frames, tag,
+                  out_start_index=0):
     """Cut a frame range, keep the left stereo half, and dump it to PNGs.
 
-    All intermediate clips go to the OS temp directory; only the extracted
-    frames in `frames_out_dir` are kept for the merge step.
+    All intermediate clips go to the temp directory; only the extracted
+    frames in `frames_out_dir` are kept for the merge step. Output PNGs are
+    numbered from `out_start_index`, so several clips can feed one folder as a
+    single continuous sequence (used to reassemble video 3 from its parts).
+
+    Returns the number of frames written.
     """
     cut_path = os.path.join(config.TMP_DIR, f"output_{tag}.mp4")
     left_path = os.path.join(config.TMP_DIR, f"left_half_{tag}.mp4")
@@ -160,7 +170,7 @@ def process_video(input_path, frames_out_dir, start_frame, num_frames, tag):
 
     cut_video_by_frame(input_path, cut_path, start_frame, num_frames)
     split_video_left_right(cut_path, left_path, right_path, False)
-    video_to_images(left_path, frames_out_dir)
+    return video_to_images(left_path, frames_out_dir, start_index=out_start_index)
 
 
 if __name__ == "__main__":
@@ -169,12 +179,27 @@ if __name__ == "__main__":
     # Video 1 — straight from the shipped clip.
     process_video(config.VIDEO_1, config.FRAMES_VIDEO_1_LEFT, 900, 9000, tag="1")
 
-    # Video 3 — uses the joined clip produced by step_0_join_video_3.py.
-    if not os.path.exists(config.VIDEO_3_JOINED):
-        raise FileNotFoundError(
-            f"{config.VIDEO_3_JOINED} not found — run step_0_join_video_3.py first."
-        )
-    process_video(config.VIDEO_3_JOINED, config.FRAMES_VIDEO_3_LEFT, 1541, 14637, tag="3")
+    # Video 3 — extracted directly from its two shipped parts (no join; joining
+    # corrupted the seam timestamps). Part 1 supplies annotation frames from 0
+    # (its physical frame VIDEO_3_PART1_START) up to its last decoded frame. The
+    # parts are NOT contiguous — ~29 frames were lost at the cut — so part 2
+    # resumes the PNG sequence at index VIDEO_3_PART2_ANN_START, leaving the gap
+    # frames without an image (step 2 simply skips them).
+    n1 = process_video(config.VIDEO_3_PART1, config.FRAMES_VIDEO_3_LEFT,
+                       config.VIDEO_3_PART1_START, config.VIDEO_3_NUM_FRAMES,
+                       tag="3a", out_start_index=0)
+    print(f"video 3: part 1 supplied annotation frames 0..{n1 - 1}; part 2 "
+          f"resumes at {config.VIDEO_3_PART2_ANN_START} "
+          f"(gap of {config.VIDEO_3_PART2_ANN_START - n1} frames without an image)")
+    process_video(config.VIDEO_3_PART2, config.FRAMES_VIDEO_3_LEFT,
+                  0, config.VIDEO_3_NUM_FRAMES - config.VIDEO_3_PART2_ANN_START,
+                  tag="3b", out_start_index=config.VIDEO_3_PART2_ANN_START)
 
-    # Video 2 has no source video; its frames are shipped pre-extracted in
-    # dataset/images/video_2/ and are consumed directly by step 2.
+    # Video 2 — already single-eye (left-half) frames, shipped as two mp4 parts
+    # covering non-contiguous original frame ranges. Decode each part straight
+    # to PNGs (no stereo split, no frame cut) into one folder, restoring the
+    # original frame_XXXXX.png numbering that steps 2 and 3 expect.
+    video_to_images(config.VIDEO_2_PART1, config.FRAMES_VIDEO_2,
+                    start_index=config.VIDEO_2_PART1_START)
+    video_to_images(config.VIDEO_2_PART2, config.FRAMES_VIDEO_2,
+                    start_index=config.VIDEO_2_PART2_START)

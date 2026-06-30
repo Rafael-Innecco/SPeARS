@@ -16,6 +16,10 @@ from data import PA100KDataset, make_balanced_splits
 from model import build_model
 from train import collect_scores, fmt_metrics, metrics_from_scores, pick_device, set_seed
 
+from sklearn.metrics import precision_recall_curve
+import matplotlib.pyplot as plt
+import numpy as np
+
 
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -29,6 +33,7 @@ def parse_args():
                    help="Class-1 (AgeOver60) probability cutoff for a positive prediction.")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--device", default=None, choices=[None, "cuda", "mps", "cpu"])
+    p.add_argument("--plot_dir", default=None)
     return p.parse_args()
 
 
@@ -59,6 +64,30 @@ def main():
     print(fmt_metrics(m, args.split))
     cm = m["confusion"]
     print(f"  n={m['n']} tp={cm['tp']} fp={cm['fp']} fn={cm['fn']} tn={cm['tn']}")
+
+    plot_dir = args.plot_dir
+
+    precision, recall, thr = precision_recall_curve(labels, probs)
+    f1 = 2*recall*precision / (recall + precision)
+
+    best_idx = np.argmax(f1)
+    thr_opt = thr[best_idx]
+    bm = metrics_from_scores(probs, labels, loss, threshold=thr_opt)
+    print(f"chosen threshold={thr_opt}")
+    print(fmt_metrics(bm, args.split))
+    cm = bm["confusion"]
+    print(f"  n={bm['n']} tp={cm['tp']} fp={cm['fp']} fn={cm['fn']} tn={cm['tn']}")
+
+    if plot_dir is not None:
+        pr_file = plot_dir + "/pr.png"
+        f1_file = plot_dir + "/f1.png"
+        plt.plot(recall, precision)
+        plt.savefig(pr_file)
+        plt.close()
+
+        plt.plot(thr, f1[:-1])
+        plt.savefig(f1_file)
+        plt.close()
 
 
 if __name__ == "__main__":

@@ -267,7 +267,7 @@ def parse_args():
     p.add_argument("--device", default=None,
                    choices=[None, "cuda", "mps", "cpu"],
                    help="Force a device. Default: cuda > mps > cpu, auto-detected.")
-    p.add_argument("--output", default="checkpoints/model.pt")
+    p.add_argument("--output", default="checkpoints/encoder_model.pt")
     p.add_argument("--resume", default=None,
                    help="Path to a saved checkpoint to use as starting weights.")
     p.add_argument("--sanity", action="store_true",
@@ -290,6 +290,10 @@ def main():
         resume_ckpt = torch.load(args.resume, map_location=device, weights_only=False)
         model.load_state_dict(resume_ckpt["state_dict"])
         print(f"resuming from {args.resume} (arch={resume_ckpt.get('arch')})")
+    else:
+        # initialize values
+        model.mobilevit.from_pretrained("apple/mobilevitv2-1.0-imagenet1k-256")
+        print("Initialzing from pretrained")
 
     if args.sanity:
         train_df = train_df.sample(frac=0.01, random_state=args.seed).reset_index(drop=True)
@@ -308,8 +312,11 @@ def main():
         print("restored optimizer state")
 
     best_val_weights = model.state_dict()
-    best_val_dst = 0
-    margin = 0.7
+    best_val_dst = 1000
+    best_train_loss = 1000
+    epochs_with_no_improvement = 0
+    patience = 10
+    margin = 0.3
     for epoch in range(1, args.epochs + 1):
         train_loss = train_one_epoch(train_loader, model, optimizer, margin, device)
         if args.sanity:
@@ -320,10 +327,20 @@ def main():
             f"epoch {epoch:02d}/{args.epochs} | "
             f"train loss {train_loss:.4f} | "
             f"val dst {val_dst:.4f} | "
+            f" epochs_with_no_improvenet {epochs_with_no_improvement}"
         )
         if val_dst > best_val_dst:
             best_val_dst = val_dst
             best_val_weights = model.state_dict()
+        
+        if train_loss < best_train_loss:
+            best_train_loss = train_loss
+            epochs_with_no_improvement = 0
+        else:
+            epochs_with_no_improvement += 1
+
+        if epochs_with_no_improvement >= patience:
+            break
 
     build_tsne(model, test_loader, device, out_file="test_tsne.png")
     build_tsne(model, val_loader, device, out_file="val_tsne.png")
@@ -337,7 +354,7 @@ def main():
 
     os.makedirs(os.path.dirname(args.output) or ".", exist_ok=True)
     torch.save({
-        "state_dict": best_val_weights,
+        "state_dict": model.state_dict(),
         "optimizer": optimizer.state_dict(),
         "arch": "mobilevitv2",
         "hyperparams": vars(args),

@@ -18,7 +18,7 @@ from tqdm import tqdm
 
 from data import make_balanced_splits, make_loaders
 from model import build_model
-from mobilevit import build_mobilevit
+from mobilevit import build_mobilevit, build_mobilevit_for_image_classification
 
 
 def set_seed(seed):
@@ -166,11 +166,13 @@ def parse_args():
     p.add_argument("--device", default=None,
                    choices=[None, "cuda", "mps", "cpu"],
                    help="Force a device. Default: cuda > mps > cpu, auto-detected.")
+    p.add_argument("--encoder-file", default="checkpoints/encoder_model.pt")
     p.add_argument("--output", default="checkpoints/model.pt")
     p.add_argument("--resume", default=None,
                    help="Path to a saved checkpoint to use as starting weights.")
     p.add_argument("--sanity", action="store_true",
                    help="Overfit on 1%% of the train set to verify the pipeline.")
+    p.add_argument("--patience", type=int, default=10, help="Number of epochs without improvement before stopping training")
     return p.parse_args()
 
 
@@ -180,16 +182,27 @@ def main():
     device = pick_device(args.device)
     print(f"device={device}")
 
+    ckpt = torch.load(args.encoder_file, map_location=device, weights_only=False)
+
     train_df, val_df, test_df = make_balanced_splits(args.data_root, args.seed)
     print(f"splits: train={len(train_df)} val={len(val_df)} test={len(test_df)}")
 
-    model, preprocess = build_mobilevit(args.num_classes, device)
+    model, preprocess = build_mobilevit_for_image_classification(args.num_classes, device)
+    ## Initialize the weights
+    # model.initialize_classifier()
+    # model.mobilevit.load_state_dict(ckpt["state_dict"])
+    # print(model.mobilevit.state_dict())
+    # print(f"loaded {args.encoder_file} (arch={ckpt.get('arch')}) as encoder")
 
     resume_ckpt = None
     if args.resume:
         resume_ckpt = torch.load(args.resume, map_location=device, weights_only=False)
         model.load_state_dict(resume_ckpt["state_dict"])
         print(f"resuming from {args.resume} (arch={resume_ckpt.get('arch')})")
+    else:
+        # initialize values
+        model.from_pretrained("apple/mobilevitv2-1.0-imagenet1k-256")
+        print("Initialzing from pretrained")
 
     if args.sanity:
         train_df = train_df.sample(frac=0.01, random_state=args.seed).reset_index(drop=True)
@@ -208,6 +221,7 @@ def main():
         print("restored optimizer state")
     criterion = nn.CrossEntropyLoss()
 
+    patience = args.patience
     best_val_acc = 0.0
     best_val_metrics = None
     for epoch in range(1, args.epochs + 1):
@@ -222,8 +236,15 @@ def main():
             + fmt_metrics(val_m, "val")
         )
         if val_m["acc"] > best_val_acc:
+            patience = args.patience
             best_val_acc = val_m["acc"]
             best_val_metrics = val_m
+        else:
+            patience -= 1
+        
+        if patience <= 0:
+            print(f"Ran out of patience on epoch {epoch}")
+            break
 
     if args.sanity:
         return

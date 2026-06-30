@@ -14,6 +14,7 @@ from torch.utils.data import DataLoader
 
 from data import PA100KDataset, make_balanced_splits
 from model import build_model
+from mobilevit import build_mobilevit_for_image_classification
 from train import collect_scores, fmt_metrics, metrics_from_scores, pick_device, set_seed
 
 
@@ -42,7 +43,7 @@ def main():
     saved_hp = ckpt.get("hyperparams") or {}
     num_classes = saved_hp.get("num_classes", args.num_classes)
 
-    model, preprocess = build_model(num_classes, device)
+    model, preprocess = build_mobilevit_for_image_classification(num_classes, device)
     model.load_state_dict(ckpt["state_dict"])
     print(f"loaded {args.checkpoint} (arch={ckpt.get('arch')})")
 

@@ -20,7 +20,6 @@ from tqdm import tqdm
 from data import make_balanced_splits, make_loaders
 from model import build_model
 
-
 def set_seed(seed):
     random.seed(seed)
     np.random.seed(seed)
@@ -224,7 +223,9 @@ def main():
     criterion = nn.CrossEntropyLoss()
 
     best_val_acc = 0.0
+    best_loss = float("inf")
     best_val_metrics = None
+    best_state_dict = model.state_dict()
     for epoch in range(1, args.epochs + 1):
         train_loss, train_acc = train_one_epoch(train_loader, model, optimizer, criterion, device)
         if args.sanity:
@@ -240,8 +241,23 @@ def main():
             best_val_acc = val_m["acc"]
             best_val_metrics = val_m
 
+        if val_m["loss"] < best_loss:
+            patience = args.patience
+            best_state_dict = copy.deepcopy(model.state_dict())
+        else:
+            patience -= 1
+        
+        if patience <= 0:
+            print(f"Ran out of patience on epoch {epoch}")
+            break
+
     if args.sanity:
         return
+
+    test_m = evaluate(test_loader, model, criterion, device)
+    print(fmt_metrics(test_m, "overfit test"))
+
+    model.load_state_dict(best_state_dict)
 
     test_m = evaluate(test_loader, model, criterion, device)
     print(fmt_metrics(test_m, "test"))

@@ -234,7 +234,7 @@ def main():
         val_m = evaluate(val_loader, model, criterion, device)
         print(
             f"epoch {epoch:02d}/{args.epochs} | "
-            f"train loss {train_loss:.4f} acc {train_acc:.4f} | "
+            f"train loss {train_loss:.4f} acc {train_acc:.4f} | patience {patience} "
             + fmt_metrics(val_m, "val")
         )
         if val_m["acc"] > best_val_acc:

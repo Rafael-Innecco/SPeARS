@@ -243,6 +243,7 @@ def main():
 
         if val_m["loss"] < best_loss:
             patience = args.patience
+            best_loss = val_m["loss"]
             best_state_dict = copy.deepcopy(model.state_dict())
         else:
             patience -= 1

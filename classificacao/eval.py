@@ -17,7 +17,7 @@ from model import build_model
 from mobilevit import build_mobilevit_for_image_classification
 from train import collect_scores, fmt_metrics, metrics_from_scores, pick_device, set_seed
 
-from sklearn.metrics import precision_recall_curve
+from sklearn.metrics import precision_recall_curve, f1_score
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -69,7 +69,11 @@ def main():
     plot_dir = args.plot_dir
 
     precision, recall, thr = precision_recall_curve(labels, probs)
-    f1 = 2*recall*precision / (recall + precision)
+    # f1 = 2*recall*precision / (recall + precision)
+    f1 = []
+    for t in thr:
+        pred = probs >= t
+        f1.append(f1_score(labels, pred))
 
     best_idx = np.argmax(f1)
     thr_opt = thr[best_idx]
@@ -86,7 +90,7 @@ def main():
         plt.savefig(pr_file)
         plt.close()
 
-        plt.plot(thr, f1[:-1])
+        plt.plot(thr, f1)
         plt.savefig(f1_file)
         plt.close()
 

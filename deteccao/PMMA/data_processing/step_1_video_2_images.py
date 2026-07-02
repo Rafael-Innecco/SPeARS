@@ -177,7 +177,7 @@ if __name__ == "__main__":
     config.ensure_tmp_dir()
 
     # Video 1 — straight from the shipped clip.
-    process_video(config.VIDEO_1, config.FRAMES_VIDEO_1_LEFT, 900, 9000, tag="1")
+    #process_video(config.VIDEO_1, config.FRAMES_VIDEO_1_LEFT, 900, 9000, tag="1")
 
     # Video 3 — extracted directly from its two shipped parts (no join; joining
     # corrupted the seam timestamps). Part 1 supplies annotation frames from 0
@@ -199,7 +199,7 @@ if __name__ == "__main__":
     # covering non-contiguous original frame ranges. Decode each part straight
     # to PNGs (no stereo split, no frame cut) into one folder, restoring the
     # original frame_XXXXX.png numbering that steps 2 and 3 expect.
-    video_to_images(config.VIDEO_2_PART1, config.FRAMES_VIDEO_2,
-                    start_index=config.VIDEO_2_PART1_START)
-    video_to_images(config.VIDEO_2_PART2, config.FRAMES_VIDEO_2,
-                    start_index=config.VIDEO_2_PART2_START)
+    #video_to_images(config.VIDEO_2_PART1, config.FRAMES_VIDEO_2,
+    #                start_index=config.VIDEO_2_PART1_START)
+    #video_to_images(config.VIDEO_2_PART2, config.FRAMES_VIDEO_2,
+    #                start_index=config.VIDEO_2_PART2_START)

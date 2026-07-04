@@ -30,8 +30,8 @@ VIDEO_1 = os.path.join(VIDEOS_DIR, "video_1.mp4")
 #     frames that fall in that gap have no corresponding image.
 VIDEO_3_PART1 = os.path.join(VIDEOS_DIR, "video_3_part1.mp4")
 VIDEO_3_PART2 = os.path.join(VIDEOS_DIR, "video_3_part2.mp4")
-VIDEO_3_PART1_START = 1505
-VIDEO_3_PART2_ANN_START = 6056
+VIDEO_3_PART1_START = 1502
+VIDEO_3_PART2_ANN_START = 6052
 VIDEO_3_NUM_FRAMES = 14638  # annotation frames 0-14637 (inclusive)
 
 # video 2 ships as two clips covering non-contiguous original frame ranges.

@@ -1,4 +1,4 @@
-# PMMA dataset processing and training document
+# PMMA dataset
 
 # Data preparation
 Extract the dataset to the `dataset/` folder
@@ -18,9 +18,9 @@ dataset
     └── video_3_part2.mp4
 ```
 
-To process the dataset, `ffmpeg` must be available on the system PATH.
+To process the dataset, `ffmpeg` must be installed.
 
-And run:
+Run:
 ```
 python data_processing/extract_frames.py
 ```

@@ -22,8 +22,5 @@ To process the dataset, `ffmpeg` must be available on the system PATH.
 
 And run:
 ```
-cd data_processing
-python step_0_join_video_3.py
-python step_1_video_2_images.py
-python step_2_merge_images.py
+python data_processing/extract_frames.py
 ```

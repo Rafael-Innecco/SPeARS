@@ -1,7 +1,10 @@
 # PMMA dataset
 
 # Data preparation
-Extract the dataset to the `dataset/` folder
+
+requirements: `ffmpeg`
+
+First, extract the dataset to the `dataset/` folder.
 
 Expected dataset Layout:
 ```
@@ -18,9 +21,7 @@ dataset
     └── video_3_part2.mp4
 ```
 
-To process the dataset, `ffmpeg` must be installed.
-
-Run:
+Now, run:
 ```
 python data_processing/extract_frames.py
 ```

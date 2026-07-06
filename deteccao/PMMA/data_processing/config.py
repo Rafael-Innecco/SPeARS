@@ -11,7 +11,7 @@ REPO_ROOT = os.path.dirname(_HERE)
 
 DATASET_DIR = os.path.join(REPO_ROOT, "dataset")
 VIDEOS_DIR = os.path.join(DATASET_DIR, "videos")
-IMAGES_DIR = os.path.join(REPO_ROOT, "images")
+IMAGES_DIR = os.path.join(REPO_ROOT, "raw_images")
 ANNOTATIONS_DIR = os.path.join(DATASET_DIR, "annotations")
 
 # Source videos. Videos 1 and 3 are stereo (extract_frames keeps the left half);

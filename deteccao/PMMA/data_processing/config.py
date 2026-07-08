@@ -36,11 +36,11 @@ LABEL_REMAP = {
     "Wheelchair": "wheelchair",
     "PushWheel1": None,
     "Cane": "cane",
-    "Ped": "pedestrian",
-    "Walker_Walking": "walker",
-    "Walker_Rest": "walker",
+    "Ped": "person",
+    "Walker_Walking": "rollator",
+    "Walker_Rest": "rollator",
     "PushWheel3": "wheelchair",
-    "PushWheel2": "pedestrian",
+    "PushWheel2": "person",
 }
 
 # Any frame containing one of these original labels is dropped entirely: the
@@ -48,7 +48,7 @@ LABEL_REMAP = {
 DROP_FRAME_LABELS = {"PushWheelEmpty"}
 
 # Ordered list of output category names; index defines the new category id.
-NEW_CATEGORIES = ["pedestrian", "wheelchair", "walker", "cane"]
+NEW_CATEGORIES = ["person", "wheelchair", "rollator", "crutch", "cane"]
 
 # --- YOLO conversion (convert_to_yolo.py) ----------------------------------
 YOLO_DIR = os.path.join(REPO_ROOT, "yolo")

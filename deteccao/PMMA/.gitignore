@@ -1,3 +1,4 @@
 dataset/
-raw_images/
-processed/
+images/
+annotations/
+yolo/

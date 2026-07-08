@@ -21,7 +21,19 @@ dataset
     └── video_3_part2.mp4
 ```
 
-Now, run:
+Now, the following, in order:
+
+1. extract image frames from videos
 ```
 python data_processing/extract_frames.py
+```
+
+2. remap labels and delete/ignore unwanted classes
+```
+python data_processing/remap_labels.py
+```
+
+3. convert to YOLO
+```
+python data_processing/convert_to_yolo.py
 ```

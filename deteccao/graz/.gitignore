@@ -1,0 +1,4 @@
+images/
+labels/
+dataset.yaml
+obj.names

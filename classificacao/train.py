@@ -204,7 +204,7 @@ def main():
     )
 
     optimizer = torch.optim.Adam(
-        model.fc.parameters(), lr=args.lr, weight_decay=args.weight_decay,
+        model.parameters(), lr=args.lr, weight_decay=args.weight_decay,
     )
     criterion = nn.CrossEntropyLoss()
 

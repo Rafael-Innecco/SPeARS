@@ -11,6 +11,7 @@ import argparse
 import os
 import random
 import subprocess
+import copy
 
 import numpy as np
 import torch

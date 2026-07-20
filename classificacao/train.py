@@ -185,6 +185,7 @@ def parse_args():
                    help="Path to a saved checkpoint to use as starting weights.")
     p.add_argument("--sanity", action="store_true",
                    help="Overfit on 1%% of the train set to verify the pipeline.")
+    p.add_argument("--patience", type=int, default=10, help="Number of epochs without improvement before stopping training")
     return p.parse_args()
 
 
@@ -227,6 +228,7 @@ def main():
     best_loss = float("inf")
     best_val_metrics = None
     best_state_dict = model.state_dict()
+    patience = args.patience
     for epoch in range(1, args.epochs + 1):
         train_loss, train_acc = train_one_epoch(train_loader, model, optimizer, criterion, device)
         if args.sanity:

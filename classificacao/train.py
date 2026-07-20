@@ -270,7 +270,7 @@ def main():
     torch.save({
         "state_dict": model.state_dict(),
         "optimizer": optimizer.state_dict(),
-        "arch": "resnet50_fc2",
+        "arch": "mobilenetv3",
         "hyperparams": vars(args),
         "metrics": {"best_val": best_val_metrics, "test": test_m},
         "git_commit": get_git_commit(),

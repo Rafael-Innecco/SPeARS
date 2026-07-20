@@ -215,7 +215,7 @@ def main():
     )
 
     optimizer = torch.optim.Adam(
-        model.fc.parameters(), lr=args.lr, weight_decay=args.weight_decay,
+        model.classifier.parameters(), lr=args.lr, weight_decay=args.weight_decay,
         betas=(args.beta1, 0.999),
     )
     if resume_ckpt is not None and resume_ckpt.get("optimizer") is not None:

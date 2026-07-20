@@ -3,6 +3,7 @@
 import torch.nn as nn
 from torchvision.models import ResNet50_Weights, resnet50
 from torchvision.transforms import v2
+from torchvision.models import MobileNet_V3_Small_Weights, mobilenet_v3_small
 
 # Standard ImageNet normalization, applied to the resized [0, 1] tensor.
 IMAGENET_MEAN = [0.485, 0.456, 0.406]
@@ -12,16 +13,28 @@ IMAGENET_STD = [0.229, 0.224, 0.225]
 def build_preprocess():
     """Resize to 256x128 (H x W) and ImageNet-normalize. The image arrives as a
     float tensor already scaled to [0, 1], so we only resize and normalize here."""
-    return v2.Compose([
-        v2.Resize((256, 128), antialias=True),
-        v2.Normalize(mean=IMAGENET_MEAN, std=IMAGENET_STD),
-    ])
+    return v2.Compose(
+        [
+            v2.Resize((256, 128), antialias=True),
+            v2.Normalize(mean=IMAGENET_MEAN, std=IMAGENET_STD),
+        ]
+    )
 
 
-def build_model(num_classes, device):
+def build_model(num_classes, device, activation_function = nn.ReLU):
     """Returns (model, preprocess). Backbone is frozen; only model.fc is trainable."""
-    model = resnet50(weights=ResNet50_Weights.DEFAULT)
-    for param in model.parameters():
-        param.requires_grad = False
-    model.fc = nn.Linear(model.fc.in_features, num_classes)
+    model = mobilenet_v3_small(weights=MobileNet_V3_Small_Weights.DEFAULT)
+
+    num_features = model.classifier[0].in_features
+    print(f"Classifier receives {num_features} features")
+
+    model.classifier = nn.Sequential(
+        nn.Linear(num_features, 1280),
+        activation_function(),
+        nn.Dropout(0.2),
+        nn.Linear(1280, num_classes)
+    )
+
+    # for param in model.parameters():
+    #     param.requires_grad = False
     return model.to(device), build_preprocess()

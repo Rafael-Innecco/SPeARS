@@ -11,5 +11,5 @@ if __name__ == "__main__":
     model = YOLO(weight_path)
 
     # https://docs.ultralytics.com/integrations/onnx for options
-    path = model.export(format="onnx", imgsz=1280, quantize='fp16', device=0, nms=True)
+    path = model.export(format="onnx", imgsz=1280, quantize='int8', device=0, nms=True, data='dataset.yaml', fraction=0.1)
     print(f"model written to {path}")

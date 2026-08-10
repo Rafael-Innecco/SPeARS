@@ -3,8 +3,10 @@ import cv2
 import onnxruntime as rt
 
 
+IMGFILE='020123.png'
 TARGET=1280
 PADDING_COLOR=114
+MODEL="weights/best_int8.onnx"
 
 
 def get_letterboxing_params(shape, new_shape=(TARGET,TARGET)):
@@ -40,7 +42,7 @@ def preprocess(img):
 
     # color conversion, normalize
     img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
-    img = img.astype('float16') / 255.0
+    img = img.astype(np.float32) / 255.0
     img = np.transpose(img, axes=(2, 0, 1))
     img = np.expand_dims(img, axis=0)
     return img
@@ -63,7 +65,7 @@ def postprocess(out, orig_shape):
 
 if __name__ == '__main__':
     # load input
-    img = cv2.imread('val.png')
+    img = cv2.imread(IMGFILE)
     h, w = img.shape[:2]
     print(f"img shape ({h}, {w})")
 
@@ -72,12 +74,13 @@ if __name__ == '__main__':
     print(f"preproc shape: {img.shape}")
 
     # load model
-    sess = rt.InferenceSession("detect-v3.onnx", providers=rt.get_available_providers())
+    sess = rt.InferenceSession(MODEL, providers=rt.get_available_providers())
 
     # inference
     input_name = sess.get_inputs()[0].name
     pred = sess.run(None, {input_name: img})[0]
 
+    # out is a matrix with rows [x1, y1, x2, y2, score, class_id]
     out = pred.squeeze()
     out = postprocess(out, (h,w))
 

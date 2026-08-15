@@ -9,7 +9,7 @@ from sys import stderr
 
 IMGDIR=Path('val_imgs/images')
 RESULTSDIR=Path('results')
-TARGET=1280
+TARGET=1280 
 PADDING_COLOR=114
 MODEL="weights/best_int8.onnx"
 WARMUP=True
@@ -92,7 +92,6 @@ if __name__ == '__main__':
     if WARMUP:
         warmup(sess, input_name, 5)
 
-    t_pre_avg, t_inf_avg, t_post_avg = 0, 0, 0
     n = 0
 
     with open(TIMEFILE, 'w') as timefile:
@@ -112,15 +111,13 @@ if __name__ == '__main__':
             out = postprocess(out, (h, w))
             t_post = perf_counter() - t_post
 
-            total = t_pre + t_inf + t_post
-
-            t_pre_avg += t_pre
-            t_inf_avg += t_pre
-            t_post_avg += t_post
-            n += 1
-
             np.save(RESULTSDIR / f"{imgfile.stem}.npy", out)
 
-            timefile.write(f"{imgfile.name}:\n\tt_pre:{t_pre}\n\tt_inf: {t_inf}\n\tt_post: {t_post}\n")
+            timefile.write(f"{imgfile.name}:\n")
+            timefile.write(f"    t_pre: {t_pre}\n")
+            timefile.write(f"    t_inf: {t_inf}\n")
+            timefile.write(f"    t_post: {t_post}\n")
 
+            total = t_pre + t_inf + t_post
+            n += 1
             print(f"{n:4} [pre {t_pre:.2f}s inf {t_inf:.2f}s post {t_post:.2f}s total {total:.2f}s] {imgfile.name}", file=stderr)

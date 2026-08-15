@@ -8,7 +8,7 @@
 
 ## `val.py`
 - Mostra as métricas (ap50, map50-95 etc.) para o modelo com base nos resultados
-  em `results/` (rode `infer_detect.py` antes)
+  em `results/` (rode `infer.py` antes)
 
 ## `perf.py`
-- mostra mediana e p95 para os tempos coletados
+- mostra mediana e p95 para os tempos coletados (rode `infer.py` antes)

@@ -1,9 +1,12 @@
+from pathlib import Path
+
 import numpy as np
 import cv2
 import onnxruntime as rt
 
 
-IMGFILE='020123.png'
+IMGDIR=Path('val_imgs/images')
+RESULTSDIR=Path('results')
 TARGET=1280
 PADDING_COLOR=114
 MODEL="weights/best_int8.onnx"
@@ -63,25 +66,27 @@ def postprocess(out, orig_shape):
     return np.vstack(new_rows)
 
 
-if __name__ == '__main__':
-    # load input
-    img = cv2.imread(IMGFILE)
+def infer(sess, input_name, imgfile):
+    img = cv2.imread(str(imgfile))
     h, w = img.shape[:2]
-    print(f"img shape ({h}, {w})")
 
-    # preprocess
-    img = preprocess(img)
-    print(f"preproc shape: {img.shape}")
-
-    # load model
-    sess = rt.InferenceSession(MODEL, providers=rt.get_available_providers())
-
-    # inference
-    input_name = sess.get_inputs()[0].name
-    pred = sess.run(None, {input_name: img})[0]
+    pred = sess.run(None, {input_name: preprocess(img)})[0]
 
     # out is a matrix with rows [x1, y1, x2, y2, score, class_id]
-    out = pred.squeeze()
-    out = postprocess(out, (h,w))
+    out = pred.reshape(-1, 6)
+    if len(out) == 0:
+        return out
 
-    np.save('results.npy', out)
+    return postprocess(out, (h, w))
+
+
+if __name__ == '__main__':
+    RESULTSDIR.mkdir(parents=True, exist_ok=True)
+
+    sess = rt.InferenceSession(MODEL, providers=rt.get_available_providers())
+    input_name = sess.get_inputs()[0].name
+
+    for imgfile in IMGDIR.iterdir():
+        out = infer(sess, input_name, imgfile)
+        np.save(RESULTSDIR / f"{imgfile.stem}.npy", out)
+        print(f"{imgfile.name}: {len(out)} detections")

@@ -1,8 +1,10 @@
 from pathlib import Path
+from time import perf_counter, process_time
 
 import numpy as np
 import cv2
 import onnxruntime as rt
+from sys import stderr
 
 
 IMGDIR=Path('val_imgs/images')
@@ -10,6 +12,8 @@ RESULTSDIR=Path('results')
 TARGET=1280
 PADDING_COLOR=114
 MODEL="weights/best_int8.onnx"
+WARMUP=True
+TIMEFILE=Path('times.yaml')
 
 
 def get_letterboxing_params(shape, new_shape=(TARGET,TARGET)):
@@ -66,18 +70,17 @@ def postprocess(out, orig_shape):
     return np.vstack(new_rows)
 
 
-def infer(sess, input_name, imgfile):
-    img = cv2.imread(str(imgfile))
-    h, w = img.shape[:2]
-
-    pred = sess.run(None, {input_name: preprocess(img)})[0]
-
+def infer(sess, input_name, img):
+    pred = sess.run(None, {input_name: img})[0]
     # out is a matrix with rows [x1, y1, x2, y2, score, class_id]
     out = pred.reshape(-1, 6)
-    if len(out) == 0:
-        return out
+    return out
 
-    return postprocess(out, (h, w))
+
+def warmup(sess, input_name, runs):
+    for _ in range(runs):
+        img = np.random.rand(1, 3, TARGET, TARGET).astype(np.float32)
+        _ = infer(sess, input_name, img)
 
 
 if __name__ == '__main__':
@@ -86,7 +89,38 @@ if __name__ == '__main__':
     sess = rt.InferenceSession(MODEL, providers=rt.get_available_providers())
     input_name = sess.get_inputs()[0].name
 
-    for imgfile in IMGDIR.iterdir():
-        out = infer(sess, input_name, imgfile)
-        np.save(RESULTSDIR / f"{imgfile.stem}.npy", out)
-        print(f"{imgfile.name}: {len(out)} detections")
+    if WARMUP:
+        warmup(sess, input_name, 5)
+
+    t_pre_avg, t_inf_avg, t_post_avg = 0, 0, 0
+    n = 0
+
+    with open(TIMEFILE, 'w') as timefile:
+        for imgfile in IMGDIR.iterdir():
+            img = cv2.imread(str(imgfile))
+            h, w = img.shape[:2]
+
+            t_pre = perf_counter()
+            img = preprocess(img)
+            t_pre = perf_counter() - t_pre
+
+            t_inf = perf_counter()
+            out = infer(sess, input_name, img)
+            t_inf = perf_counter() - t_inf
+
+            t_post = perf_counter()
+            out = postprocess(out, (h, w))
+            t_post = perf_counter() - t_post
+
+            total = t_pre + t_inf + t_post
+
+            t_pre_avg += t_pre
+            t_inf_avg += t_pre
+            t_post_avg += t_post
+            n += 1
+
+            np.save(RESULTSDIR / f"{imgfile.stem}.npy", out)
+
+            timefile.write(f"{imgfile.name}:\n\tt_pre:{t_pre}\n\tt_inf: {t_inf}\n\tt_post: {t_post}\n")
+
+            print(f"{n:4} [pre {t_pre:.2f}s inf {t_inf:.2f}s post {t_post:.2f}s total {total:.2f}s] {imgfile.name}", file=stderr)

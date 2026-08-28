@@ -11,6 +11,7 @@ import argparse
 import os
 import random
 import subprocess
+import copy
 
 import numpy as np
 import torch
@@ -19,7 +20,6 @@ from tqdm import tqdm
 
 from data import make_balanced_splits, make_loaders
 from model import build_model
-
 
 def set_seed(seed):
     random.seed(seed)
@@ -185,6 +185,7 @@ def parse_args():
                    help="Path to a saved checkpoint to use as starting weights.")
     p.add_argument("--sanity", action="store_true",
                    help="Overfit on 1%% of the train set to verify the pipeline.")
+    p.add_argument("--patience", type=int, default=10, help="Number of epochs without improvement before stopping training")
     return p.parse_args()
 
 
@@ -215,7 +216,7 @@ def main():
     )
 
     optimizer = torch.optim.Adam(
-        model.fc.parameters(), lr=args.lr, weight_decay=args.weight_decay,
+        model.classifier.parameters(), lr=args.lr, weight_decay=args.weight_decay,
         betas=(args.beta1, 0.999),
     )
     if resume_ckpt is not None and resume_ckpt.get("optimizer") is not None:
@@ -224,7 +225,10 @@ def main():
     criterion = nn.CrossEntropyLoss()
 
     best_val_acc = 0.0
+    best_loss = float("inf")
     best_val_metrics = None
+    best_state_dict = model.state_dict()
+    patience = args.patience
     for epoch in range(1, args.epochs + 1):
         train_loss, train_acc = train_one_epoch(train_loader, model, optimizer, criterion, device)
         if args.sanity:
@@ -233,15 +237,31 @@ def main():
         val_m = evaluate(val_loader, model, criterion, device)
         print(
             f"epoch {epoch:02d}/{args.epochs} | "
-            f"train loss {train_loss:.4f} acc {train_acc:.4f} | "
+            f"train loss {train_loss:.4f} acc {train_acc:.4f} | patience {patience} "
             + fmt_metrics(val_m, "val")
         )
         if val_m["acc"] > best_val_acc:
             best_val_acc = val_m["acc"]
             best_val_metrics = val_m
 
+        if val_m["loss"] < best_loss:
+            patience = args.patience
+            best_loss = val_m["loss"]
+            best_state_dict = copy.deepcopy(model.state_dict())
+        else:
+            patience -= 1
+        
+        if patience <= 0:
+            print(f"Ran out of patience on epoch {epoch}")
+            break
+
     if args.sanity:
         return
+
+    test_m = evaluate(test_loader, model, criterion, device)
+    print(fmt_metrics(test_m, "overfit test"))
+
+    model.load_state_dict(best_state_dict)
 
     test_m = evaluate(test_loader, model, criterion, device)
     print(fmt_metrics(test_m, "test"))
@@ -250,7 +270,7 @@ def main():
     torch.save({
         "state_dict": model.state_dict(),
         "optimizer": optimizer.state_dict(),
-        "arch": "resnet50_fc2",
+        "arch": "mobilenetv3",
         "hyperparams": vars(args),
         "metrics": {"best_val": best_val_metrics, "test": test_m},
         "git_commit": get_git_commit(),

@@ -44,7 +44,7 @@ def build_objective(train_loader, val_loader, criterion, device, args):
         # Fresh model + optimizer per trial so trials don't share FC weights.
         model, _ = build_model(args.num_classes, device)
         optimizer = torch.optim.Adam(
-            model.fc.parameters(), lr=lr, weight_decay=weight_decay, betas=(beta_1, 0.999),
+            model.classifier.parameters(), lr=lr, weight_decay=weight_decay, betas=(beta_1, 0.999),
         )
 
         start = time.time()

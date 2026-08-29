@@ -14,6 +14,7 @@ PADDING_COLOR=114
 MODEL="weights/best_int8.onnx"
 WARMUP=True
 TIMEFILE=Path('times.yaml')
+PROFILE=False
 
 
 def get_letterboxing_params(shape, new_shape=(TARGET,TARGET)):
@@ -83,9 +84,28 @@ def warmup(sess, input_name, runs):
         _ = infer(sess, input_name, img)
 
 
+def profile():
+    sess_options = rt.SessionOptions()
+    sess_options.enable_profiling = True
+    sess = rt.InferenceSession(MODEL, sess_options, providers=rt.get_available_providers())
+    input_name = sess.get_inputs()[0].name
+
+    warmup(sess, input_name, 5)
+
+    file = sess.end_profiling()
+    print(f"profile saved at {file}")
+
+
 if __name__ == '__main__':
+    if PROFILE:
+        print("runnning in PROFILE mode")
+        profile()
+        exit(0)
+
     RESULTSDIR.mkdir(parents=True, exist_ok=True)
 
+    sess_options = rt.SessionOptions()
+    sess_options.graph_optimization_level = rt.GraphOptimizationLevel.ORT_ENABLE_EXTENDED
     sess = rt.InferenceSession(MODEL, providers=rt.get_available_providers())
     input_name = sess.get_inputs()[0].name
 

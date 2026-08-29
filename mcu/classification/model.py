@@ -23,3 +23,8 @@ def preprocess(img: np.ndarray):
     img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
     img = (img.astype(np.float32) / 255.0 - MEAN) / STD
     return np.transpose(img, (2, 0, 1))[None]
+
+
+def warmup(model: Model, runs=5):
+    for _ in range(runs):
+        model(np.random.rand(1, 3, IMG_SHAPE[1], IMG_SHAPE[0]).astype(np.float32))

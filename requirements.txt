@@ -7,3 +7,4 @@ opencv-python==4.13.0.92
 hyperopt==0.2.7
 tqdm==4.67.3
 jupyterlab==4.5.7
+onnxscript

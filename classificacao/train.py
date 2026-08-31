@@ -47,13 +47,13 @@ def train_one_epoch(loader, model, optimizer, criterion, device):
     for images, labels in tqdm(loader):
         images, labels = images.to(device), labels.to(device)
         outputs = model(images)
-        loss = criterion(outputs, labels)
+        loss = 0.5*criterion(outputs[:,0,:], labels[:,0]) + 0.5*criterion(outputs[:,1,:], labels[:,1])
         optimizer.zero_grad()
         loss.backward()
         optimizer.step()
         total_loss += loss.item() * labels.size(0)
-        total_correct += (outputs.argmax(dim=1) == labels).sum().item()
-        total_samples += labels.size(0)
+        total_correct += (outputs[:,0,:].argmax(dim=1) == labels[:,0]).sum().item() + (outputs[:,1,:].argmax(dim=1) == labels[:,1]).sum().item()
+        total_samples += labels.size(0) * 2
     return total_loss / total_samples, total_correct / total_samples
 
 
@@ -69,40 +69,73 @@ def collect_scores(loader, model, criterion, device):
     for images, labels in tqdm(loader):
         images, labels = images.to(device), labels.to(device)
         outputs = model(images)
-        total_loss += criterion(outputs, labels).item() * labels.size(0)
+        total_loss += (0.5*criterion(outputs[:,0,:], labels[:,0]).item() + 0.5*criterion(outputs[:,1,:], labels[:,1]).item()) * labels.size(0)
         total_samples += labels.size(0)
-        all_probs.append(torch.softmax(outputs, dim=1)[:, 1].cpu())
+        all_probs.append(torch.softmax(outputs, dim=1)[:,:,1].cpu())
         all_labels.append(labels.cpu())
+    probs_tensor = torch.cat(all_probs)
+    labels_tensor = torch.cat(all_labels)
     return (
-        torch.cat(all_probs).numpy(),
-        torch.cat(all_labels).numpy(),
+        probs_tensor.numpy(),
+        labels_tensor.numpy(),
         total_loss / total_samples,
     )
 
 
 def metrics_from_scores(probs, labels, loss, threshold=0.5, positive_class=1):
     """Threshold class-1 probabilities into the same metric dict evaluate() returns."""
-    preds = (probs >= threshold).astype(int)
-    pos = labels == positive_class
-    pred_pos = preds == positive_class
-    tp = int((pred_pos & pos).sum())
-    fp = int((pred_pos & ~pos).sum())
-    fn = int((~pred_pos & pos).sum())
-    tn = int((~pred_pos & ~pos).sum())
+    print(labels.shape)
+    print(probs.shape)
 
-    precision = tp / (tp + fp) if (tp + fp) else 0.0
-    recall = tp / (tp + fn) if (tp + fn) else 0.0
-    f1 = 2 * precision * recall / (precision + recall) if (precision + recall) else 0.0
+    age_probs = probs[:,0]
+    age_labels = labels[:,0]
+    gender_probs = probs[:,1]
+    gender_labels = labels[:,1]
+
+    age_preds = (age_probs >= threshold).astype(int)
+    print(age_preds)
+    age_pos = age_labels == positive_class
+    age_pred_pos = age_preds == positive_class
+    age_tp = int((age_pred_pos & age_pos).sum())
+    age_fp = int((age_pred_pos & ~age_pos).sum())
+    age_fn = int((~age_pred_pos & age_pos).sum())
+    age_tn = int((~age_pred_pos & ~age_pos).sum())
+
+    age_precision = age_tp / (age_tp + age_fp) if (age_tp + age_fp) else 0.0
+    age_recall = age_tp / (age_tp + age_fn) if (age_tp + age_fn) else 0.0
+    age_f1 = 2 * age_precision * age_recall / (age_precision + age_recall) if (age_precision + age_recall) else 0.0
+
+    gender_preds = (gender_probs >= threshold).astype(int)
+    gender_pos = gender_labels == positive_class
+    gender_pred_pos = gender_preds == positive_class
+    gender_tp = int((gender_pred_pos & gender_pos).sum())
+    gender_fp = int((gender_pred_pos & ~gender_pos).sum())
+    gender_fn = int((~gender_pred_pos & gender_pos).sum())
+    gender_tn = int((~gender_pred_pos & ~gender_pos).sum())
+
+    gender_precision = gender_tp / (gender_tp + gender_fp) if (gender_tp + gender_fp) else 0.0
+    gender_recall = gender_tp / (gender_tp + gender_fn) if (gender_tp + gender_fn) else 0.0
+    gender_f1 = 2 * gender_precision * gender_recall / (gender_precision + gender_recall) if (gender_precision + gender_recall) else 0.0
+
+    total_samples = len(labels)
+    age_total_correct = (age_preds == age_labels).sum().item()
+    gender_total_correct = (gender_preds == gender_labels).sum().item()
 
     return {
-        "loss": loss,
-        "acc": (preds == labels).mean().item(),
-        "precision": precision,
-        "recall": recall,
-        "f1": f1,
-        "n": len(labels),
-        "confusion": {"tp": tp, "fp": fp, "fn": fn, "tn": tn},
-    }
+            "loss": loss,
+            "acc": (age_total_correct + gender_total_correct) / (2*total_samples),
+            "age_acc": age_total_correct / total_samples,
+            "gender_acc": gender_total_correct / total_samples,
+            "age_precision": age_precision,
+            "age_recall": age_recall,
+            "age_f1": age_f1,
+            "gender_precision": gender_precision,
+            "gender_recall": gender_recall,
+            "gender_f1": gender_f1,
+            "n": total_samples,
+            "age_confusion": {"tp": age_tp, "fp": age_fp, "fn": age_fn, "tn": age_tn},
+            "gender_confusion": {"tp": gender_tp, "fp": gender_fp, "fn": gender_fn, "tn": gender_tn},
+        }
 
 
 @torch.no_grad()
@@ -111,45 +144,72 @@ def evaluate(loader, model, criterion, device, positive_class=1):
     for `positive_class` (default AgeOver60 == 1)."""
     model.train(False)
     total_loss = 0.0
-    total_correct = 0
+    age_total_correct = 0
+    gender_total_correct = 0
     total_samples = 0
-    tp = fp = fn = tn = 0
-    for images, labels in tqdm(loader):
-        images, labels = images.to(device), labels.to(device)
-        outputs = model(images)
-        loss = criterion(outputs, labels)
-        preds = outputs.argmax(dim=1)
+    age_tp = age_fp = age_fn = age_tn = 0
+    gender_tp = gender_fp = gender_fn = gender_tn = 0
+    for images, full_labels in tqdm(loader):
+        images, full_labels = images.to(device), full_labels.to(device)
+        combined_outputs = model(images)
+        age_outputs = combined_outputs[:,0,:]
+        age_labels = full_labels[:,0]
+        gender_outputs = combined_outputs[:,1,:]
+        gender_labels = full_labels[:,1]
+        
+        loss = 0.5*criterion(age_outputs, age_labels) + 0.5*criterion(gender_outputs, gender_labels)
+        age_preds = age_outputs.argmax(dim=1)
+        gender_preds = gender_outputs.argmax(dim=1)
 
-        total_loss += loss.item() * labels.size(0)
-        total_correct += (preds == labels).sum().item()
-        total_samples += labels.size(0)
+        total_loss += loss.item() * age_labels.size(0)
+        total_samples += age_labels.size(0)
 
-        pos = (labels == positive_class)
-        pred_pos = (preds == positive_class)
-        tp += (pred_pos & pos).sum().item()
-        fp += (pred_pos & ~pos).sum().item()
-        fn += (~pred_pos & pos).sum().item()
-        tn += (~pred_pos & ~pos).sum().item()
+        age_total_correct += (age_preds == age_labels).sum().item()
+        age_pos = (age_labels == positive_class)
+        age_pred_pos = (age_preds == positive_class)
+        age_tp += (age_pred_pos & age_pos).sum().item()
+        age_fp += (age_pred_pos & ~age_pos).sum().item()
+        age_fn += (~age_pred_pos & age_pos).sum().item()
+        age_tn += (~age_pred_pos & ~age_pos).sum().item()
 
-    precision = tp / (tp + fp) if (tp + fp) else 0.0
-    recall = tp / (tp + fn) if (tp + fn) else 0.0
-    f1 = 2 * precision * recall / (precision + recall) if (precision + recall) else 0.0
+        gender_total_correct += (gender_preds == gender_labels).sum().item()
+        gender_pos = (gender_labels == positive_class)
+        gender_pred_pos = (gender_preds == positive_class)
+        gender_tp += (gender_pred_pos & gender_pos).sum().item()
+        gender_fp += (gender_pred_pos & ~gender_pos).sum().item()
+        gender_fn += (~gender_pred_pos & gender_pos).sum().item()
+        gender_tn += (~gender_pred_pos & ~gender_pos).sum().item()
+
+    age_precision = age_tp / (age_tp + age_fp) if (age_tp + age_fp) else 0.0
+    age_recall = age_tp / (age_tp + age_fn) if (age_tp + age_fn) else 0.0
+    age_f1 = 2 * age_precision * age_recall / (age_precision + age_recall) if (age_precision + age_recall) else 0.0
+
+    gender_precision = gender_tp / (gender_tp + gender_fp) if (gender_tp + gender_fp) else 0.0
+    gender_recall = gender_tp / (gender_tp + gender_fn) if (gender_tp + gender_fn) else 0.0
+    gender_f1 = 2 * gender_precision * gender_recall / (gender_precision + gender_recall) if (gender_precision + gender_recall) else 0.0
 
     return {
         "loss": total_loss / total_samples,
-        "acc": total_correct / total_samples,
-        "precision": precision,
-        "recall": recall,
-        "f1": f1,
+        "acc": (age_total_correct + gender_total_correct) / (2*total_samples),
+        "age_acc": age_total_correct / total_samples,
+        "gender_acc": gender_total_correct / total_samples,
+        "age_precision": age_precision,
+        "age_recall": age_recall,
+        "age_f1": age_f1,
+        "gender_precision": gender_precision,
+        "gender_recall": gender_recall,
+        "gender_f1": gender_f1,
         "n": total_samples,
-        "confusion": {"tp": tp, "fp": fp, "fn": fn, "tn": tn},
+        "age_confusion": {"tp": age_tp, "fp": age_fp, "fn": age_fn, "tn": age_tn},
+        "gender_confusion": {"tp": gender_tp, "fp": gender_fp, "fn": gender_fn, "tn": gender_tn},
     }
 
 
 def fmt_metrics(m, label):
     return (
         f"{label} loss {m['loss']:.4f} acc {m['acc']:.4f} "
-        f"prec {m['precision']:.4f} rec {m['recall']:.4f} f1 {m['f1']:.4f}"
+        f"| age prec {m['age_precision']:.4f} rec {m['age_recall']:.4f} f1 {m['age_f1']:.4f}"
+        f"| gender prec {m['gender_precision']:.4f} rec {m['gender_recall']:.4f} f1 {m['gender_f1']:.4f}"
     )
 
 
@@ -198,7 +258,7 @@ def main():
     train_df, val_df, test_df = make_balanced_splits(args.data_root, args.seed)
     print(f"splits: train={len(train_df)} val={len(val_df)} test={len(test_df)}")
 
-    model, preprocess = build_model(args.num_classes, device)
+    model, preprocess = build_model(args.num_classes, device, dual_head=True)
 
     resume_ckpt = None
     if args.resume:
@@ -270,7 +330,7 @@ def main():
     torch.save({
         "state_dict": model.state_dict(),
         "optimizer": optimizer.state_dict(),
-        "arch": "mobilenetv3",
+        "arch": "mobilenetv3-dual",
         "hyperparams": vars(args),
         "metrics": {"best_val": best_val_metrics, "test": test_m},
         "git_commit": get_git_commit(),

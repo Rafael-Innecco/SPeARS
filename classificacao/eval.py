@@ -47,7 +47,7 @@ def main():
     saved_hp = ckpt.get("hyperparams") or {}
     num_classes = saved_hp.get("num_classes", args.num_classes)
 
-    model, preprocess = build_model(num_classes, device)
+    model, preprocess = build_model(num_classes, device, dual_head=True)
     model.load_state_dict(ckpt["state_dict"])
     print(f"loaded {args.checkpoint} (arch={ckpt.get('arch')})")
 
@@ -62,24 +62,24 @@ def main():
     m = metrics_from_scores(probs, labels, loss, threshold=args.threshold)
     print(f"threshold={args.threshold}")
     print(fmt_metrics(m, args.split))
-    cm = m["confusion"]
+    cm = m["age_confusion"]
     print(f"  n={m['n']} tp={cm['tp']} fp={cm['fp']} fn={cm['fn']} tn={cm['tn']}")
 
     plot_dir = args.plot_dir
 
-    precision, recall, thr = precision_recall_curve(labels, probs)
+    precision, recall, thr = precision_recall_curve(labels[:,0], probs[:,0])
     # f1 = 2*recall*precision / (recall + precision)
     f1 = []
     for t in thr:
         pred = probs >= t
-        f1.append(f1_score(labels, pred))
+        f1.append(f1_score(labels[:,0], pred[:,0]))
 
     best_idx = np.argmax(f1)
     thr_opt = thr[best_idx]
     bm = metrics_from_scores(probs, labels, loss, threshold=thr_opt)
     print(f"chosen threshold={thr_opt}")
     print(fmt_metrics(bm, args.split))
-    cm = bm["confusion"]
+    cm = bm["age_confusion"]
     print(f"  n={bm['n']} tp={cm['tp']} fp={cm['fp']} fn={cm['fn']} tn={cm['tn']}")
 
     if plot_dir is not None:

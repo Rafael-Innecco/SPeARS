@@ -81,7 +81,7 @@ class PA100KDataset(Dataset):
         image = cv.cvtColor(image, cv.COLOR_BGR2RGB)
         image = torch.from_numpy(image).permute(2, 0, 1).float() / 255.0
 
-        label = int(row["AgeOver60"])
+        label = torch.tensor([int(row["AgeOver60"]), int(row["Female"])])
 
         # Augmentations run on the [0, 1] image; the transform then resizes to
         # 256x128 and normalizes (same for train and eval).

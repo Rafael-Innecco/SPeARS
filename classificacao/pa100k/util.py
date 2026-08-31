@@ -15,7 +15,7 @@ def load_pa100k(data_folder):
     res = {}
     for split in splits:
         df = pd.read_parquet(data_folder + SPLITS_FILES[split])
-        df = df[["image_name", "split", "image", "AgeOver60"]]
+        df = df[["image_name", "split", "image", "AgeOver60", "Female"]]
         res[split] = df
 
     return res

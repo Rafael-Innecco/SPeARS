@@ -100,11 +100,15 @@ def make_balanced_splits(data_root, seed):
 
     all_splits = pd.concat([train_set, val_set, test_set], ignore_index=True)
     over60 = all_splits[all_splits["AgeOver60"] == 1]
-    under60 = all_splits[all_splits["AgeOver60"] == 0].sample(
-        n=len(over60), random_state=seed
+    all_under60 = all_splits[all_splits["AgeOver60"] == 0]
+    male_under60 = all_under60[all_under60["Female"] == 0].sample(
+        n=len(over60[over60["Female"] == 1]), random_state = seed
+    )
+    female_under60 = all_under60[all_under60["Female"] == 1].sample(
+        n=len(over60[over60["Female"] == 0]), random_state = seed
     )
 
-    balanced = pd.concat([over60, under60], ignore_index=True)
+    balanced = pd.concat([over60, male_under60, female_under60], ignore_index=True)
     balanced = balanced.sample(frac=1, random_state=seed).reset_index(drop=True)
 
     train_frac = len(train_set) / len(all_splits)

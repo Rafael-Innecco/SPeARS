@@ -84,8 +84,6 @@ def collect_scores(loader, model, criterion, device):
 
 def metrics_from_scores(probs, labels, loss, threshold=0.5, positive_class=1):
     """Threshold class-1 probabilities into the same metric dict evaluate() returns."""
-    print(labels.shape)
-    print(probs.shape)
 
     age_probs = probs[:,0]
     age_labels = labels[:,0]
@@ -93,7 +91,6 @@ def metrics_from_scores(probs, labels, loss, threshold=0.5, positive_class=1):
     gender_labels = labels[:,1]
 
     age_preds = (age_probs >= threshold).astype(int)
-    print(age_preds)
     age_pos = age_labels == positive_class
     age_pred_pos = age_preds == positive_class
     age_tp = int((age_pred_pos & age_pos).sum())

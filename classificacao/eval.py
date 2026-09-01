@@ -77,20 +77,51 @@ def main():
     best_idx = np.argmax(f1)
     thr_opt = thr[best_idx]
     bm = metrics_from_scores(probs, labels, loss, threshold=thr_opt)
-    print(f"chosen threshold={thr_opt}")
+    print(f"age chosen threshold={thr_opt}")
     print(fmt_metrics(bm, args.split))
     cm = bm["age_confusion"]
     print(f"  n={bm['n']} tp={cm['tp']} fp={cm['fp']} fn={cm['fn']} tn={cm['tn']}")
 
+    gender_precision, gender_recall, gender_thr = precision_recall_curve(labels[:,0], probs[:,0])
+    # f1 = 2*recall*precision / (recall + precision)
+    gender_f1 = []
+    for t in gender_thr:
+        pred = probs >= t
+        gender_f1.append(f1_score(labels[:,1], pred[:,1]))
+
+    gender_best_idx = np.argmax(gender_f1)
+    gender_thr_opt = gender_thr[gender_best_idx]
+    bm = metrics_from_scores(probs, labels, loss, threshold=gender_thr_opt)
+    print(f"gender chosen threshold={gender_thr_opt}")
+    print(fmt_metrics(bm, args.split))
+    cm = bm["age_confusion"]
+    print(f"  n={bm['n']} tp={cm['tp']} fp={cm['fp']} fn={cm['fn']} tn={cm['tn']}")
+    
+
     if plot_dir is not None:
         pr_file = plot_dir + "/pr.png"
         f1_file = plot_dir + "/f1.png"
+        gender_pr_file = plot_dir + "/gender_pr.png"
+        gender_f1_file = plot_dir + "/gender_f1.png"
+
         plt.plot(recall, precision)
+        plt.title("Age PR Curve")
         plt.savefig(pr_file)
         plt.close()
 
         plt.plot(thr, f1)
+        plt.title("Age F1 Curve")
         plt.savefig(f1_file)
+        plt.close()
+
+        plt.plot(gender_recall, gender_precision)
+        plt.title("Gender PR Curve")
+        plt.savefig(gender_pr_file)
+        plt.close()
+
+        plt.plot(gender_thr, gender_f1)
+        plt.title("Age F1 Curve")
+        plt.savefig(gender_f1_file)
         plt.close()
 
 

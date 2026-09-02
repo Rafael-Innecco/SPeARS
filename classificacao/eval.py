@@ -19,6 +19,7 @@ from train import collect_scores, fmt_metrics, metrics_from_scores, pick_device,
 from sklearn.metrics import precision_recall_curve, f1_score
 import matplotlib.pyplot as plt
 import numpy as np
+from sklearn.utils.class_weight import compute_class_weight
 
 
 def parse_args():
@@ -58,7 +59,15 @@ def main():
         dataset, batch_size=args.batch_size, shuffle=False, num_workers=args.num_workers,
     )
 
-    probs, labels, loss = collect_scores(loader, model, nn.CrossEntropyLoss(), device)
+    age_labels = df["AgeOver60"].values
+    age_class_weights = compute_class_weight(class_weight="balanced", classes=np.unique(age_labels), y=age_labels)
+    gender_labels = df["Female"].values
+    gender_class_weights = compute_class_weight(class_weight="balanced", classes=np.unique(gender_labels), y=gender_labels)
+    
+    criterion_1 = nn.CrossEntropyLoss(weight=age_class_weights)
+    criterion_2 = nn.CrossEntropyLoss(weight=gender_class_weights)
+
+    probs, labels, loss = collect_scores(loader, model, criterion_1, criterion_2, device)
     m = metrics_from_scores(probs, labels, loss, threshold=args.threshold)
     print(f"threshold={args.threshold}")
     print(fmt_metrics(m, args.split))

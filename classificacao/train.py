@@ -18,6 +18,8 @@ import torch
 import torch.nn as nn
 from tqdm import tqdm
 
+from sklearn.utils.class_weight import compute_class_weight
+
 from data import make_balanced_splits, make_loaders
 from model import build_model
 
@@ -39,7 +41,7 @@ def pick_device(explicit=None):
     return torch.device("cpu")
 
 
-def train_one_epoch(loader, model, optimizer, criterion, device):
+def train_one_epoch(loader, model, optimizer, criterion_1, criterion_2, device):
     model.train(True)
     total_loss = 0.0
     total_correct = 0
@@ -47,7 +49,7 @@ def train_one_epoch(loader, model, optimizer, criterion, device):
     for images, labels in tqdm(loader):
         images, labels = images.to(device), labels.to(device)
         outputs = model(images)
-        loss = 0.5*criterion(outputs[:,0,:], labels[:,0]) + 0.5*criterion(outputs[:,1,:], labels[:,1])
+        loss = 0.5*criterion_1(outputs[:,0,:], labels[:,0]) + 0.5*criterion_2(outputs[:,1,:], labels[:,1])
         optimizer.zero_grad()
         loss.backward()
         optimizer.step()
@@ -58,7 +60,7 @@ def train_one_epoch(loader, model, optimizer, criterion, device):
 
 
 @torch.no_grad()
-def collect_scores(loader, model, criterion, device):
+def collect_scores(loader, model, criterion_1, criterion_2, device):
     """Run the model over a loader without thresholding. Returns (probs, labels,
     loss) where probs[i] is the softmax probability of class 1 (AgeOver60)."""
     model.train(False)
@@ -69,7 +71,7 @@ def collect_scores(loader, model, criterion, device):
     for images, labels in tqdm(loader):
         images, labels = images.to(device), labels.to(device)
         outputs = model(images)
-        total_loss += (0.5*criterion(outputs[:,0,:], labels[:,0]).item() + 0.5*criterion(outputs[:,1,:], labels[:,1]).item()) * labels.size(0)
+        total_loss += (0.5*criterion_1(outputs[:,0,:], labels[:,0]).item() + 0.5*criterion_2(outputs[:,1,:], labels[:,1]).item()) * labels.size(0)
         total_samples += labels.size(0)
         all_probs.append(torch.softmax(outputs, dim=1)[:,:,1].cpu())
         all_labels.append(labels.cpu())
@@ -136,7 +138,7 @@ def metrics_from_scores(probs, labels, loss, threshold=0.5, positive_class=1):
 
 
 @torch.no_grad()
-def evaluate(loader, model, criterion, device, positive_class=1):
+def evaluate(loader, model, criterion_1, criterion_2, device, positive_class=1):
     """Validation. Returns a dict with loss, acc, and precision/recall/f1
     for `positive_class` (default AgeOver60 == 1)."""
     model.train(False)
@@ -154,7 +156,7 @@ def evaluate(loader, model, criterion, device, positive_class=1):
         gender_outputs = combined_outputs[:,1,:]
         gender_labels = full_labels[:,1]
         
-        loss = 0.5*criterion(age_outputs, age_labels) + 0.5*criterion(gender_outputs, gender_labels)
+        loss = 0.5*criterion_1(age_outputs, age_labels) + 0.5*criterion_2(gender_outputs, gender_labels)
         age_preds = age_outputs.argmax(dim=1)
         gender_preds = gender_outputs.argmax(dim=1)
 
@@ -279,7 +281,14 @@ def main():
     if resume_ckpt is not None and resume_ckpt.get("optimizer") is not None:
         optimizer.load_state_dict(resume_ckpt["optimizer"])
         print("restored optimizer state")
-    criterion = nn.CrossEntropyLoss()
+
+    age_labels = train_df["AgeOver60"].values
+    age_class_weights = compute_class_weight(class_weight="balanced", classes=np.unique(age_labels), y=age_labels)
+    gender_labels = train_df["Female"].values
+    gender_class_weights = compute_class_weight(class_weight="balanced", classes=np.unique(gender_labels), y=gender_labels)
+    
+    criterion_1 = nn.CrossEntropyLoss(weight=torch.tensor(age_class_weights).to(torch.float32))
+    criterion_2 = nn.CrossEntropyLoss(weight=torch.tensor(gender_class_weights).to(torch.float32))
 
     best_val_acc = 0.0
     best_loss = float("inf")
@@ -287,11 +296,11 @@ def main():
     best_state_dict = model.state_dict()
     patience = args.patience
     for epoch in range(1, args.epochs + 1):
-        train_loss, train_acc = train_one_epoch(train_loader, model, optimizer, criterion, device)
+        train_loss, train_acc = train_one_epoch(train_loader, model, optimizer, criterion_1, criterion_2, device)
         if args.sanity:
             print(f"epoch {epoch:02d} | train loss {train_loss:.4f} acc {train_acc:.4f}")
             continue
-        val_m = evaluate(val_loader, model, criterion, device)
+        val_m = evaluate(val_loader, model, criterion_1, criterion_2, device)
         print(
             f"epoch {epoch:02d}/{args.epochs} | "
             f"train loss {train_loss:.4f} acc {train_acc:.4f} | patience {patience} "
@@ -315,12 +324,12 @@ def main():
     if args.sanity:
         return
 
-    test_m = evaluate(test_loader, model, criterion, device)
+    test_m = evaluate(test_loader, model, criterion_1, criterion_2, device)
     print(fmt_metrics(test_m, "overfit test"))
 
     model.load_state_dict(best_state_dict)
 
-    test_m = evaluate(test_loader, model, criterion, device)
+    test_m = evaluate(test_loader, model, criterion_1, criterion_2, device)
     print(fmt_metrics(test_m, "test"))
 
     os.makedirs(os.path.dirname(args.output) or ".", exist_ok=True)

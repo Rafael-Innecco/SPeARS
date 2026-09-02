@@ -96,7 +96,7 @@ class PA100KDataset(Dataset):
 def make_balanced_splits(data_root, seed):
     """Re-split PA-100K with equal AgeOver60 0/1 counts, preserving the original split ratios."""
     splits = load_pa100k(data_root)
-    train_set, val_set, test_set = splits["train"], splits["val"], splits["test"]
+    return splits["train"], splits["val"], splits["test"]
 
     all_splits = pd.concat([train_set, val_set, test_set], ignore_index=True)
     over60 = all_splits[all_splits["AgeOver60"] == 1]

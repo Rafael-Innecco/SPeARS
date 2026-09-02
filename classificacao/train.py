@@ -282,15 +282,14 @@ def main():
         optimizer.load_state_dict(resume_ckpt["optimizer"])
         print("restored optimizer state")
 
-    age_labels = train_df["AgeOver60"].values
-    age_class_weights = compute_class_weight(class_weight="balanced", classes=np.unique(age_labels), y=age_labels)
     gender_labels = train_df["Female"].values
     gender_class_weights = compute_class_weight(class_weight="balanced", classes=np.unique(gender_labels), y=gender_labels)
-
-    age_weights_tensor = torch.tensor(age_class_weights).to(torch.float32).to(device)
     gender_weights_tensor = torch.tensor(gender_class_weights).to(torch.float32).to(device)
-    
-    criterion_1 = nn.CrossEntropyLoss(weight=age_weights_tensor)
+
+    # The train sampler already balances AgeOver60, so a class weight on top of
+    # it would double-correct (the ~35x positive weight would then carry ~97% of
+    # the age loss on an already 50/50 batch).
+    criterion_1 = nn.CrossEntropyLoss()
     criterion_2 = nn.CrossEntropyLoss(weight=gender_weights_tensor)
 
     best_val_acc = 0.0

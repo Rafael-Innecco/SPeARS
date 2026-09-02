@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import torch
 import torch.multiprocessing as mp
-from torch.utils.data import DataLoader, Dataset
+from torch.utils.data import DataLoader, Dataset, WeightedRandomSampler
 from torchvision.transforms.v2 import InterpolationMode
 from torchvision.transforms.v2 import functional as TF
 
@@ -18,6 +18,10 @@ mp.set_sharing_strategy("file_system")
 
 MAX_ROTATION = 4.0  # degrees; random rotation is in [-MAX_ROTATION, +MAX_ROTATION]
 PCA_STD = 0.1       # std of the Gaussian scaling the PCA color shift (AlexNet uses 0.1)
+# An epoch draws EPOCH_POS_MULT * (number of AgeOver60 positives) samples, half
+# from each age class. Higher = more distinct negatives per epoch, but each
+# positive is repeated more often and epochs get slower.
+EPOCH_POS_MULT = 8
 
 
 def compute_pca_color(df, max_images=500, px_per_image=2000, seed=42):
@@ -93,38 +97,30 @@ class PA100KDataset(Dataset):
         return image, label
 
 
-def make_balanced_splits(data_root, seed):
+def make_splits(data_root, seed):
     """Re-split PA-100K with equal AgeOver60 0/1 counts, preserving the original split ratios."""
     splits = load_pa100k(data_root)
     return splits["train"], splits["val"], splits["test"]
 
-    all_splits = pd.concat([train_set, val_set, test_set], ignore_index=True)
-    over60 = all_splits[all_splits["AgeOver60"] == 1]
-    all_under60 = all_splits[all_splits["AgeOver60"] == 0]
-    male_under60 = all_under60[all_under60["Female"] == 0].sample(
-        n=len(over60[over60["Female"] == 1]), random_state = seed
-    )
-    female_under60 = all_under60[all_under60["Female"] == 1].sample(
-        n=len(over60[over60["Female"] == 0]), random_state = seed
-    )
 
-    balanced = pd.concat([over60, male_under60, female_under60], ignore_index=True)
-    balanced = balanced.sample(frac=1, random_state=seed).reset_index(drop=True)
-
-    train_frac = len(train_set) / len(all_splits)
-    val_frac = len(val_set) / len(all_splits)
-    n = len(balanced)
-    n_train = int(round(n * train_frac))
-    n_val = int(round(n * val_frac))
-
-    return (
-        balanced.iloc[:n_train].reset_index(drop=True),
-        balanced.iloc[n_train:n_train + n_val].reset_index(drop=True),
-        balanced.iloc[n_train + n_val:].reset_index(drop=True),
+def make_age_sampler(train_df, seed):
+    age = train_df["AgeOver60"].values.astype(int)
+    n_pos = int((age == 1).sum())
+    n_neg = len(age) - n_pos
+    if n_pos == 0 or n_neg == 0:
+        return None
+    weights = np.where(age == 1, 1.0 / n_pos, 1.0 / n_neg)
+    generator = torch.Generator().manual_seed(seed)
+    return WeightedRandomSampler(
+        torch.as_tensor(weights, dtype=torch.double),
+        num_samples=min(EPOCH_POS_MULT * n_pos, len(age)),
+        replacement=True,
+        generator=generator,
     )
 
 
-def make_loaders(train_df, val_df, test_df, transform, batch_size, num_workers, seed):
+def make_loaders(train_df, val_df, test_df, transform, batch_size, num_workers, seed,
+                 balance_age=True):
     # PCA color stats come from the train split only, computed once up front.
     pca_eigvals, pca_eigvecs = compute_pca_color(train_df, seed=seed)
     train_dataset = PA100KDataset(
@@ -134,7 +130,11 @@ def make_loaders(train_df, val_df, test_df, transform, batch_size, num_workers, 
     val_dataset = PA100KDataset(val_df, augment=False, transform=transform, seed=seed)
     test_dataset = PA100KDataset(test_df, augment=False, transform=transform, seed=seed)
 
-    train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True, num_workers=num_workers)
+    sampler = make_age_sampler(train_df, seed) if balance_age else None
+    train_loader = DataLoader(
+        train_dataset, batch_size=batch_size, num_workers=num_workers,
+        sampler=sampler, shuffle=(sampler is None),
+    )
     val_loader = DataLoader(val_dataset, batch_size=batch_size, shuffle=False, num_workers=num_workers)
     test_loader = DataLoader(test_dataset, batch_size=batch_size, shuffle=False, num_workers=num_workers)
 

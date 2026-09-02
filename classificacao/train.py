@@ -286,9 +286,12 @@ def main():
     age_class_weights = compute_class_weight(class_weight="balanced", classes=np.unique(age_labels), y=age_labels)
     gender_labels = train_df["Female"].values
     gender_class_weights = compute_class_weight(class_weight="balanced", classes=np.unique(gender_labels), y=gender_labels)
+
+    age_weights_tensor = torch.tensor(age_class_weights).to(torch.float32).to(device)
+    gender_weights_tensor = torch.tensor(gender_class_weights).to(torch.float32).to(device)
     
-    criterion_1 = nn.CrossEntropyLoss(weight=torch.tensor(age_class_weights).to(torch.float32))
-    criterion_2 = nn.CrossEntropyLoss(weight=torch.tensor(gender_class_weights).to(torch.float32))
+    criterion_1 = nn.CrossEntropyLoss(weight=age_weights_tensor)
+    criterion_2 = nn.CrossEntropyLoss(weight=gender_weights_tensor)
 
     best_val_acc = 0.0
     best_loss = float("inf")

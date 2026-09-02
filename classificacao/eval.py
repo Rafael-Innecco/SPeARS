@@ -63,9 +63,12 @@ def main():
     age_class_weights = compute_class_weight(class_weight="balanced", classes=np.unique(age_labels), y=age_labels)
     gender_labels = df["Female"].values
     gender_class_weights = compute_class_weight(class_weight="balanced", classes=np.unique(gender_labels), y=gender_labels)
+
+    age_weights_tensor = torch.tensor(age_class_weights).to(torch.float32).to(device)
+    gender_weights_tensor = torch.tensor(gender_class_weights).to(torch.float32).to(device)
     
-    criterion_1 = nn.CrossEntropyLoss(weight=age_class_weights)
-    criterion_2 = nn.CrossEntropyLoss(weight=gender_class_weights)
+    criterion_1 = nn.CrossEntropyLoss(weight=age_weights_tensor)
+    criterion_2 = nn.CrossEntropyLoss(weight=gender_weights_tensor)
 
     probs, labels, loss = collect_scores(loader, model, criterion_1, criterion_2, device)
     m = metrics_from_scores(probs, labels, loss, threshold=args.threshold)

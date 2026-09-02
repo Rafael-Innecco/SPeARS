@@ -49,7 +49,7 @@ def train_one_epoch(loader, model, optimizer, criterion_1, criterion_2, device):
     for images, labels in tqdm(loader):
         images, labels = images.to(device), labels.to(device)
         outputs = model(images)
-        loss = 0.5*criterion_1(outputs[:,0,:], labels[:,0]) + 0.5*criterion_2(outputs[:,1,:], labels[:,1])
+        loss = 0.7*criterion_1(outputs[:,0,:], labels[:,0]) + 0.3*criterion_2(outputs[:,1,:], labels[:,1])
         optimizer.zero_grad()
         loss.backward()
         optimizer.step()
@@ -71,7 +71,7 @@ def collect_scores(loader, model, criterion_1, criterion_2, device):
     for images, labels in tqdm(loader):
         images, labels = images.to(device), labels.to(device)
         outputs = model(images)
-        total_loss += (0.5*criterion_1(outputs[:,0,:], labels[:,0]).item() + 0.5*criterion_2(outputs[:,1,:], labels[:,1]).item()) * labels.size(0)
+        total_loss += (0.7*criterion_1(outputs[:,0,:], labels[:,0]).item() + 0.3*criterion_2(outputs[:,1,:], labels[:,1]).item()) * labels.size(0)
         total_samples += labels.size(0)
         all_probs.append(torch.softmax(outputs, dim=1)[:,:,1].cpu())
         all_labels.append(labels.cpu())
@@ -156,7 +156,7 @@ def evaluate(loader, model, criterion_1, criterion_2, device, positive_class=1):
         gender_outputs = combined_outputs[:,1,:]
         gender_labels = full_labels[:,1]
         
-        loss = 0.5*criterion_1(age_outputs, age_labels) + 0.5*criterion_2(gender_outputs, gender_labels)
+        loss = 0.7*criterion_1(age_outputs, age_labels) + 0.3*criterion_2(gender_outputs, gender_labels)
         age_preds = age_outputs.argmax(dim=1)
         gender_preds = gender_outputs.argmax(dim=1)
 

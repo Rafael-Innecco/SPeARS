@@ -18,10 +18,6 @@ mp.set_sharing_strategy("file_system")
 
 MAX_ROTATION = 4.0  # degrees; random rotation is in [-MAX_ROTATION, +MAX_ROTATION]
 PCA_STD = 0.1       # std of the Gaussian scaling the PCA color shift (AlexNet uses 0.1)
-# An epoch draws EPOCH_POS_MULT * (number of AgeOver60 positives) samples, half
-# from each age class. Higher = more distinct negatives per epoch, but each
-# positive is repeated more often and epochs get slower.
-EPOCH_POS_MULT = 8
 
 
 def compute_pca_color(df, max_images=500, px_per_image=2000, seed=42):
@@ -103,6 +99,19 @@ def make_splits(data_root, seed):
     return splits["train"], splits["val"], splits["test"]
 
 
+def sanity_subset(train_df, seed, frac=0.001, min_positives=20):
+    subset = train_df.sample(frac=frac, random_state=seed)
+    missing = min_positives - int(subset["AgeOver60"].sum())
+    if missing > 0:
+        positives = train_df[train_df["AgeOver60"] == 1]
+        remaining = positives[~positives.index.isin(subset.index)]
+        if len(remaining):
+            subset = pd.concat(
+                [subset, remaining.sample(n=min(missing, len(remaining)), random_state=seed)]
+            )
+    return subset.reset_index(drop=True)
+
+
 def make_age_sampler(train_df, seed):
     age = train_df["AgeOver60"].values.astype(int)
     n_pos = int((age == 1).sum())
@@ -113,7 +122,7 @@ def make_age_sampler(train_df, seed):
     generator = torch.Generator().manual_seed(seed)
     return WeightedRandomSampler(
         torch.as_tensor(weights, dtype=torch.double),
-        num_samples=min(EPOCH_POS_MULT * n_pos, len(age)),
+        num_samples=len(age),
         replacement=True,
         generator=generator,
     )

@@ -12,7 +12,7 @@ import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
 
-from data import PA100KDataset, make_balanced_splits
+from data import PA100KDataset, make_splits
 from model import build_model
 from train import collect_scores, fmt_metrics, metrics_from_scores, pick_device, set_seed
 
@@ -52,7 +52,7 @@ def main():
     model.load_state_dict(ckpt["state_dict"])
     print(f"loaded {args.checkpoint} (arch={ckpt.get('arch')})")
 
-    train_df, val_df, test_df = make_balanced_splits(args.data_root, args.seed)
+    train_df, val_df, test_df = make_splits(args.data_root, args.seed)
     df = {"val": val_df, "test": test_df}[args.split]
     dataset = PA100KDataset(df, augment=False, transform=preprocess, seed=args.seed)
     loader = DataLoader(

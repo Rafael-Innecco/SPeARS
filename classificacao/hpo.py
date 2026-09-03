@@ -15,7 +15,7 @@ import torch
 import torch.nn as nn
 from hyperopt import STATUS_OK, Trials, fmin, hp, tpe
 
-from data import make_balanced_splits, make_loaders
+from data import make_splits, make_loaders
 from model import build_model
 from train import evaluate, pick_device, set_seed, train_one_epoch
 
@@ -111,7 +111,7 @@ def main():
     device = pick_device(args.device)
     print(f"device={device}")
 
-    train_df, val_df, test_df = make_balanced_splits(args.data_root, args.seed)
+    train_df, val_df, test_df = make_splits(args.data_root, args.seed)
     _, preprocess = build_model(args.num_classes, device)
     train_loader, val_loader, _ = make_loaders(
         train_df, val_df, test_df, preprocess,

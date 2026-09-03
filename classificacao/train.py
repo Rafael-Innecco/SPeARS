@@ -20,7 +20,7 @@ from tqdm import tqdm
 
 from sklearn.utils.class_weight import compute_class_weight
 
-from data import make_balanced_splits, make_loaders
+from data import make_splits, make_loaders
 from model import build_model
 
 def set_seed(seed):
@@ -73,7 +73,8 @@ def collect_scores(loader, model, criterion_1, criterion_2, device):
         outputs = model(images)
         total_loss += (0.7*criterion_1(outputs[:,0,:], labels[:,0]).item() + 0.3*criterion_2(outputs[:,1,:], labels[:,1]).item()) * labels.size(0)
         total_samples += labels.size(0)
-        all_probs.append(torch.softmax(outputs, dim=1)[:,:,1].cpu())
+        # dim=2 is the class axis; outputs is (batch, head, class).
+        all_probs.append(torch.softmax(outputs, dim=2)[:,:,1].cpu())
         all_labels.append(labels.cpu())
     probs_tensor = torch.cat(all_probs)
     labels_tensor = torch.cat(all_labels)
@@ -204,6 +205,10 @@ def evaluate(loader, model, criterion_1, criterion_2, device, positive_class=1):
     }
 
 
+def val_score(m):
+    return 0.7 * m["age_f1"] + 0.3 * m["gender_f1"]
+
+
 def fmt_metrics(m, label):
     return (
         f"{label} loss {m['loss']:.4f} acc {m['acc']:.4f} "
@@ -254,7 +259,7 @@ def main():
     device = pick_device(args.device)
     print(f"device={device}")
 
-    train_df, val_df, test_df = make_balanced_splits(args.data_root, args.seed)
+    train_df, val_df, test_df = make_splits(args.data_root, args.seed)
     print(f"splits: train={len(train_df)} val={len(val_df)} test={len(test_df)}")
 
     model, preprocess = build_model(args.num_classes, device, dual_head=True)
@@ -286,16 +291,13 @@ def main():
     gender_class_weights = compute_class_weight(class_weight="balanced", classes=np.unique(gender_labels), y=gender_labels)
     gender_weights_tensor = torch.tensor(gender_class_weights).to(torch.float32).to(device)
 
-    # The train sampler already balances AgeOver60, so a class weight on top of
-    # it would double-correct (the ~35x positive weight would then carry ~97% of
-    # the age loss on an already 50/50 batch).
+    # age imbalance is dealth with by using the WeightedRandomSampler
     criterion_1 = nn.CrossEntropyLoss()
     criterion_2 = nn.CrossEntropyLoss(weight=gender_weights_tensor)
 
-    best_val_acc = 0.0
-    best_loss = float("inf")
+    best_score = float("-inf")
     best_val_metrics = None
-    best_state_dict = model.state_dict()
+    best_state_dict = copy.deepcopy(model.state_dict())
     patience = args.patience
     for epoch in range(1, args.epochs + 1):
         train_loss, train_acc = train_one_epoch(train_loader, model, optimizer, criterion_1, criterion_2, device)
@@ -303,22 +305,21 @@ def main():
             print(f"epoch {epoch:02d} | train loss {train_loss:.4f} acc {train_acc:.4f}")
             continue
         val_m = evaluate(val_loader, model, criterion_1, criterion_2, device)
+        score = val_score(val_m)
         print(
             f"epoch {epoch:02d}/{args.epochs} | "
-            f"train loss {train_loss:.4f} acc {train_acc:.4f} | patience {patience} "
+            f"train loss {train_loss:.4f} acc {train_acc:.4f} | "
+            f"score {score:.4f} | patience {patience} "
             + fmt_metrics(val_m, "val")
         )
-        if val_m["acc"] > best_val_acc:
-            best_val_acc = val_m["acc"]
-            best_val_metrics = val_m
-
-        if val_m["loss"] < best_loss:
+        if score > best_score:
             patience = args.patience
-            best_loss = val_m["loss"]
+            best_score = score
+            best_val_metrics = val_m
             best_state_dict = copy.deepcopy(model.state_dict())
         else:
             patience -= 1
-        
+
         if patience <= 0:
             print(f"Ran out of patience on epoch {epoch}")
             break

@@ -48,17 +48,17 @@ def build_objective(train_loader, val_loader, criterion, device, args):
         )
 
         start = time.time()
-        train_loss = train_acc = 0.0
+        train_loss = train_f1 = 0.0
         # Track the best epoch by val F1, since the last epoch is often noisier.
         best_f1 = float("-inf")
         best_m = {"loss": float("nan"), "acc": float("nan"),
                   "precision": float("nan"), "recall": float("nan"), "f1": float("nan")}
         for epoch in range(1, args.epochs + 1):
-            train_loss, train_acc = train_one_epoch(train_loader, model, optimizer, criterion, device)
+            train_loss, train_f1 = train_one_epoch(train_loader, model, optimizer, criterion, device)
             val_m = evaluate(val_loader, model, criterion, device)
             print(
                 f"  epoch {epoch:02d}/{args.epochs} | "
-                f"train loss {train_loss:.4f} acc {train_acc:.4f} | "
+                f"train loss {train_loss:.4f} f1 {train_f1:.4f} | "
                 f"val loss {val_m['loss']:.4f} acc {val_m['acc']:.4f} "
                 f"prec {val_m['precision']:.4f} rec {val_m['recall']:.4f} f1 {val_m['f1']:.4f}"
             )
@@ -73,7 +73,7 @@ def build_objective(train_loader, val_loader, criterion, device, args):
             "eval_time": time.time() - start,
             "info": {
                 "train_loss": train_loss,
-                "train_acc": train_acc,
+                "train_f1": train_f1,
                 "val_loss": best_m["loss"],
                 "val_acc": best_m["acc"],
                 "val_precision": best_m["precision"],

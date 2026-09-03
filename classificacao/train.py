@@ -20,7 +20,7 @@ from tqdm import tqdm
 
 from sklearn.utils.class_weight import compute_class_weight
 
-from data import make_splits, make_loaders
+from data import make_splits, make_loaders, sanity_subset
 from model import build_model
 
 def set_seed(seed):
@@ -41,11 +41,18 @@ def pick_device(explicit=None):
     return torch.device("cpu")
 
 
-def train_one_epoch(loader, model, optimizer, criterion_1, criterion_2, device):
+def f1_from_counts(tp, fp, fn):
+    precision = tp / (tp + fp) if (tp + fp) else 0.0
+    recall = tp / (tp + fn) if (tp + fn) else 0.0
+    return 2 * precision * recall / (precision + recall) if (precision + recall) else 0.0
+
+
+def train_one_epoch(loader, model, optimizer, criterion_1, criterion_2, device, positive_class=1):
     model.train(True)
     total_loss = 0.0
-    total_correct = 0
     total_samples = 0
+    age_tp = age_fp = age_fn = 0
+    gender_tp = gender_fp = gender_fn = 0
     for images, labels in tqdm(loader):
         images, labels = images.to(device), labels.to(device)
         outputs = model(images)
@@ -54,9 +61,25 @@ def train_one_epoch(loader, model, optimizer, criterion_1, criterion_2, device):
         loss.backward()
         optimizer.step()
         total_loss += loss.item() * labels.size(0)
-        total_correct += (outputs[:,0,:].argmax(dim=1) == labels[:,0]).sum().item() + (outputs[:,1,:].argmax(dim=1) == labels[:,1]).sum().item()
-        total_samples += labels.size(0) * 2
-    return total_loss / total_samples, total_correct / total_samples
+        total_samples += labels.size(0)
+
+        age_pos = labels[:,0] == positive_class
+        age_pred_pos = outputs[:,0,:].argmax(dim=1) == positive_class
+        age_tp += (age_pred_pos & age_pos).sum().item()
+        age_fp += (age_pred_pos & ~age_pos).sum().item()
+        age_fn += (~age_pred_pos & age_pos).sum().item()
+
+        gender_pos = labels[:,1] == positive_class
+        gender_pred_pos = outputs[:,1,:].argmax(dim=1) == positive_class
+        gender_tp += (gender_pred_pos & gender_pos).sum().item()
+        gender_fp += (gender_pred_pos & ~gender_pos).sum().item()
+        gender_fn += (~gender_pred_pos & gender_pos).sum().item()
+
+    f1 = val_score({
+        "age_f1": f1_from_counts(age_tp, age_fp, age_fn),
+        "gender_f1": f1_from_counts(gender_tp, gender_fp, gender_fn),
+    })
+    return total_loss / total_samples, f1
 
 
 @torch.no_grad()
@@ -205,6 +228,21 @@ def evaluate(loader, model, criterion_1, criterion_2, device, positive_class=1):
     }
 
 
+def run_sanity(train_df, preprocess, model, optimizer, criterion_1, criterion_2, device, args):
+    train_df = sanity_subset(train_df, args.seed)
+    n_pos = int(train_df["AgeOver60"].sum())
+    print(f"sanity mode: overfitting on {len(train_df)} samples ({n_pos} AgeOver60 positive)")
+    train_loader, _, _ = make_loaders(
+        train_df, train_df, train_df, preprocess,
+        args.batch_size, args.num_workers, args.seed, balance_age=False,
+    )
+    for epoch in range(1, args.epochs + 1):
+        train_loss, train_f1 = train_one_epoch(
+            train_loader, model, optimizer, criterion_1, criterion_2, device
+        )
+        print(f"epoch {epoch:02d} | train loss {train_loss:.4f} f1 {train_f1:.4f}")
+
+
 def val_score(m):
     return 0.7 * m["age_f1"] + 0.3 * m["gender_f1"]
 
@@ -270,15 +308,6 @@ def main():
         model.load_state_dict(resume_ckpt["state_dict"])
         print(f"resuming from {args.resume} (arch={resume_ckpt.get('arch')})")
 
-    if args.sanity:
-        train_df = train_df.sample(frac=0.01, random_state=args.seed).reset_index(drop=True)
-        print(f"sanity mode: overfitting on {len(train_df)} samples")
-
-    train_loader, val_loader, test_loader = make_loaders(
-        train_df, val_df, test_df, preprocess,
-        args.batch_size, args.num_workers, args.seed,
-    )
-
     optimizer = torch.optim.Adam(
         model.classifier.parameters(), lr=args.lr, weight_decay=args.weight_decay,
         betas=(args.beta1, 0.999),
@@ -295,20 +324,26 @@ def main():
     criterion_1 = nn.CrossEntropyLoss()
     criterion_2 = nn.CrossEntropyLoss(weight=gender_weights_tensor)
 
+    if args.sanity:
+        run_sanity(train_df, preprocess, model, optimizer, criterion_1, criterion_2, device, args)
+        return
+
+    train_loader, val_loader, test_loader = make_loaders(
+        train_df, val_df, test_df, preprocess,
+        args.batch_size, args.num_workers, args.seed,
+    )
+
     best_score = float("-inf")
     best_val_metrics = None
     best_state_dict = copy.deepcopy(model.state_dict())
     patience = args.patience
     for epoch in range(1, args.epochs + 1):
-        train_loss, train_acc = train_one_epoch(train_loader, model, optimizer, criterion_1, criterion_2, device)
-        if args.sanity:
-            print(f"epoch {epoch:02d} | train loss {train_loss:.4f} acc {train_acc:.4f}")
-            continue
+        train_loss, train_f1 = train_one_epoch(train_loader, model, optimizer, criterion_1, criterion_2, device)
         val_m = evaluate(val_loader, model, criterion_1, criterion_2, device)
         score = val_score(val_m)
         print(
             f"epoch {epoch:02d}/{args.epochs} | "
-            f"train loss {train_loss:.4f} acc {train_acc:.4f} | "
+            f"train loss {train_loss:.4f} f1 {train_f1:.4f} | "
             f"score {score:.4f} | patience {patience} "
             + fmt_metrics(val_m, "val")
         )
@@ -323,9 +358,6 @@ def main():
         if patience <= 0:
             print(f"Ran out of patience on epoch {epoch}")
             break
-
-    if args.sanity:
-        return
 
     test_m = evaluate(test_loader, model, criterion_1, criterion_2, device)
     print(fmt_metrics(test_m, "overfit test"))

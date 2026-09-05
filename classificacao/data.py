@@ -111,6 +111,15 @@ def make_splits(data_root):
     )
 
 
+def stratified_sample(df, frac, seed):
+    """Subsample df while keeping its AgeOver60 positive rate intact."""
+    return (
+        df.groupby("AgeOver60", group_keys=False)
+        .sample(frac=frac, random_state=seed)
+        .reset_index(drop=True)
+    )
+
+
 def make_class_balanced_sampler(df, seed):
     """Oversample AgeOver60 so each draw is class-balanced in expectation."""
     labels = df["AgeOver60"].to_numpy().astype(int)

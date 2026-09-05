@@ -19,7 +19,7 @@ import torch.nn as nn
 from sklearn.metrics import roc_auc_score
 from tqdm import tqdm
 
-from data import make_loaders, make_splits
+from data import make_loaders, make_splits, stratified_sample
 from model import build_model
 
 MAX_FPR = 0.10
@@ -47,7 +47,7 @@ def train_one_epoch(loader, model, optimizer, criterion, device):
     model.train(True)
     total_loss = 0.0
     total_samples = 0
-    for images, labels in tqdm(loader):
+    for images, labels in tqdm(loader, 'train'):
         images, labels = images.to(device), labels.to(device)
         outputs = model(images)
         loss = criterion(outputs, labels)
@@ -68,7 +68,7 @@ def collect_scores(loader, model, criterion, device):
     all_labels = []
     total_loss = 0.0
     total_samples = 0
-    for images, labels in tqdm(loader):
+    for images, labels in tqdm(loader, 'eval'):
         images, labels = images.to(device), labels.to(device)
         outputs = model(images)
         total_loss += criterion(outputs, labels).item() * labels.size(0)
@@ -195,10 +195,11 @@ def main():
         print(f"resuming from {args.resume} (arch={resume_ckpt.get('arch')})")
 
     if args.sanity:
-        train_df = train_df.sample(frac=0.01, random_state=args.seed).reset_index(
-            drop=True
-        )
-        print(f"sanity mode: overfitting on {len(train_df)} samples")
+        # sanity check: run everything on only 1% of the dataset
+        train_df = stratified_sample(train_df, 0.01, args.seed)
+        val_df = stratified_sample(val_df, 0.01, args.seed)
+        test_df = stratified_sample(test_df, 0.01, args.seed)
+        print(f"sanity mode: {len(train_df)} train, {len(val_df)} val, {len(test_df)} test")
 
     train_loader, val_loader, test_loader = make_loaders(
         train_df,
@@ -227,9 +228,6 @@ def main():
     patience = args.patience
     for epoch in range(1, args.epochs + 1):
         train_loss = train_one_epoch(train_loader, model, optimizer, criterion, device)
-        if args.sanity:
-            print(f"epoch {epoch:02d} | train loss {train_loss:.4f}")
-            continue
         val_m = evaluate(val_loader, model, criterion, device)
         print(
             f"epoch {epoch:02d}/{args.epochs} | "
@@ -247,9 +245,6 @@ def main():
         if patience <= 0:
             print(f"Ran out of patience on epoch {epoch}")
             break
-
-    if args.sanity:
-        return
 
     test_m = evaluate(test_loader, model, criterion, device)
     print(fmt_metrics(test_m, "overfit test"))

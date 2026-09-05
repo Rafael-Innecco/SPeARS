@@ -16,14 +16,14 @@ import copy
 import numpy as np
 import torch
 import torch.nn as nn
-from sklearn.metrics import roc_auc_score
+from sklearn.metrics import roc_auc_score, roc_curve
 from tqdm import tqdm
 
 from data import make_loaders, make_splits, stratified_sample
 from model import build_model
 
 MAX_FPR = 0.10
-
+SANITY_FRAC = 0.01
 
 def set_seed(seed):
     random.seed(seed)
@@ -88,6 +88,13 @@ def partial_auc(probs, labels, max_fpr=MAX_FPR):
     return roc_auc_score(labels, probs, max_fpr=max_fpr)
 
 
+def best_threshold(probs, labels, max_fpr=MAX_FPR):
+    """The highest-recall threshold whose FPR still fits within max_fpr."""
+    fpr, tpr, thr = roc_curve(labels, probs)
+    feasible = fpr <= max_fpr
+    return thr[feasible][np.argmax(tpr[feasible])]
+
+
 def metrics_from_scores(probs, labels, loss, threshold=0.5, positive_class=1):
     """Threshold class-1 probabilities into the same metric dict evaluate() returns."""
     preds = (probs >= threshold).astype(int)
@@ -100,6 +107,7 @@ def metrics_from_scores(probs, labels, loss, threshold=0.5, positive_class=1):
 
     return {
         "loss": loss,
+        "threshold": threshold,
         "recall": tp / (tp + fn) if (tp + fn) else 0.0,
         "fpr": fp / (fp + tn) if (fp + tn) else 0.0,
         "pauc": partial_auc(probs, pos),
@@ -108,16 +116,19 @@ def metrics_from_scores(probs, labels, loss, threshold=0.5, positive_class=1):
     }
 
 
-def evaluate(loader, model, criterion, device, threshold=0.5, positive_class=1):
+def evaluate(loader, model, criterion, device, threshold=None, positive_class=1):
     """Validation. Returns a dict with loss, recall, FPR and partial AUC for
-    `positive_class` (default AgeOver60 == 1)."""
+    `positive_class` (default AgeOver60 == 1). A threshold of None scores at the
+    best threshold for these scores rather than a fixed cutoff."""
     probs, labels, loss = collect_scores(loader, model, criterion, device)
+    if threshold is None:
+        threshold = best_threshold(probs, labels == positive_class)
     return metrics_from_scores(probs, labels, loss, threshold, positive_class)
 
 
 def fmt_metrics(m, label):
     return (
-        f"{label} loss {m['loss']:.4f} rec {m['recall']:.4f} "
+        f"{label} loss {m['loss']:.4f} thr {m['threshold']:.4f} rec {m['recall']:.4f} "
         f"fpr {m['fpr']:.4f} pauc{int(MAX_FPR * 100)} {m['pauc']:.4f}"
     )
 
@@ -196,9 +207,9 @@ def main():
 
     if args.sanity:
         # sanity check: run everything on only 1% of the dataset
-        train_df = stratified_sample(train_df, 0.01, args.seed)
-        val_df = stratified_sample(val_df, 0.01, args.seed)
-        test_df = stratified_sample(test_df, 0.01, args.seed)
+        train_df = stratified_sample(train_df, SANITY_FRAC, args.seed)
+        val_df = stratified_sample(val_df, SANITY_FRAC, args.seed)
+        test_df = stratified_sample(test_df, SANITY_FRAC, args.seed)
         print(f"sanity mode: {len(train_df)} train, {len(val_df)} val, {len(test_df)} test")
 
     train_loader, val_loader, test_loader = make_loaders(

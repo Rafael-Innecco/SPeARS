@@ -14,11 +14,10 @@ from torch.utils.data import DataLoader
 
 from data import PA100KDataset, make_splits
 from model import build_model
-from train import MAX_FPR, collect_scores, fmt_metrics, metrics_from_scores, pick_device, set_seed
+from train import MAX_FPR, best_threshold, collect_scores, fmt_metrics, metrics_from_scores, pick_device, set_seed
 
 from sklearn.metrics import precision_recall_curve, roc_curve
 import matplotlib.pyplot as plt
-import numpy as np
 
 
 def parse_args():
@@ -60,7 +59,6 @@ def main():
 
     probs, labels, loss = collect_scores(loader, model, nn.CrossEntropyLoss(), device)
     m = metrics_from_scores(probs, labels, loss, threshold=args.threshold)
-    print(f"threshold={args.threshold}")
     print(fmt_metrics(m, args.split))
     cm = m["confusion"]
     print(f"  n={m['n']} tp={cm['tp']} fp={cm['fp']} fn={cm['fn']} tn={cm['tn']}")
@@ -68,13 +66,10 @@ def main():
     plot_dir = args.plot_dir
 
     precision, recall, _ = precision_recall_curve(labels, probs)
-    fpr, tpr, thr = roc_curve(labels, probs)
+    fpr, tpr, _ = roc_curve(labels, probs)
 
-    # Highest recall reachable without exceeding the FPR budget.
-    feasible = fpr <= MAX_FPR
-    thr_opt = thr[feasible][np.argmax(tpr[feasible])]
+    thr_opt = best_threshold(probs, labels)
     bm = metrics_from_scores(probs, labels, loss, threshold=thr_opt)
-    print(f"chosen threshold={thr_opt}")
     print(fmt_metrics(bm, args.split))
     cm = bm["confusion"]
     print(f"  n={bm['n']} tp={cm['tp']} fp={cm['fp']} fn={cm['fn']} tn={cm['tn']}")

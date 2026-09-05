@@ -15,9 +15,9 @@ import torch
 import torch.nn as nn
 from hyperopt import STATUS_OK, Trials, fmin, hp, tpe
 
-from data import make_balanced_splits, make_loaders
+from data import make_loaders, make_splits
 from model import build_model
-from train import evaluate, pick_device, set_seed, train_one_epoch
+from train import evaluate, fmt_metrics, pick_device, set_seed, train_one_epoch
 
 
 def parse_args():
@@ -54,44 +54,33 @@ def build_objective(train_loader, val_loader, criterion, device, args):
         )
 
         start = time.time()
-        train_loss = train_acc = 0.0
-        # Track the best epoch by val F1, since the last epoch is often noisier.
-        best_f1 = float("-inf")
-        best_m = {
-            "loss": float("nan"),
-            "acc": float("nan"),
-            "precision": float("nan"),
-            "recall": float("nan"),
-            "f1": float("nan"),
-        }
+        train_loss = 0.0
+        # Track the best epoch by val partial AUC, since the last epoch is often noisier.
+        best_pauc = float("-inf")
+        best_m = {"loss": float("nan"), "recall": float("nan"),
+                  "fpr": float("nan"), "pauc": float("nan")}
         for epoch in range(1, args.epochs + 1):
-            train_loss, train_acc = train_one_epoch(
-                train_loader, model, optimizer, criterion, device
-            )
+            train_loss = train_one_epoch(train_loader, model, optimizer, criterion, device)
             val_m = evaluate(val_loader, model, criterion, device)
             print(
                 f"  epoch {epoch:02d}/{args.epochs} | "
-                f"train loss {train_loss:.4f} acc {train_acc:.4f} | "
-                f"val loss {val_m['loss']:.4f} acc {val_m['acc']:.4f} "
-                f"prec {val_m['precision']:.4f} rec {val_m['recall']:.4f} f1 {val_m['f1']:.4f}"
+                f"train loss {train_loss:.4f} | " + fmt_metrics(val_m, "val")
             )
-            if val_m["f1"] > best_f1:
-                best_f1 = val_m["f1"]
+            if val_m["pauc"] > best_pauc:
+                best_pauc = val_m["pauc"]
                 best_m = val_m
 
-        # fmin minimizes, so we minimize the negative F1 to maximize F1.
+        # fmin minimizes, so we minimize the negative partial AUC to maximize it.
         return {
-            "loss": -best_f1,
+            "loss": -best_pauc,
             "status": STATUS_OK,
             "eval_time": time.time() - start,
             "info": {
                 "train_loss": train_loss,
-                "train_acc": train_acc,
                 "val_loss": best_m["loss"],
-                "val_acc": best_m["acc"],
-                "val_precision": best_m["precision"],
                 "val_recall": best_m["recall"],
-                "val_f1": best_m["f1"],
+                "val_fpr": best_m["fpr"],
+                "val_pauc": best_m["pauc"],
             },
         }
 
@@ -111,10 +100,9 @@ def best_summary(trials):
         f"b1={vals.get('b1', float('nan')):.5g} "
         f"wd={vals.get('wd', float('nan')):.5g} | "
         f"val loss {info.get('val_loss', float('nan')):.4f} "
-        f"acc {info.get('val_acc', float('nan')):.4f} "
-        f"prec {info.get('val_precision', float('nan')):.4f} "
         f"rec {info.get('val_recall', float('nan')):.4f} "
-        f"f1 {info.get('val_f1', float('nan')):.4f}"
+        f"fpr {info.get('val_fpr', float('nan')):.4f} "
+        f"pauc {info.get('val_pauc', float('nan')):.4f}"
     )
 
 
@@ -124,7 +112,7 @@ def main():
     device = pick_device(args.device)
     print(f"device={device}")
 
-    train_df, val_df, test_df = make_balanced_splits(args.data_root, args.seed)
+    train_df, val_df, test_df = make_splits(args.data_root)
     _, preprocess = build_model(args.num_classes, device)
     train_loader, val_loader, _ = make_loaders(
         train_df,

@@ -16,10 +16,13 @@ import copy
 import numpy as np
 import torch
 import torch.nn as nn
+from sklearn.metrics import roc_auc_score
 from tqdm import tqdm
 
-from data import make_balanced_splits, make_loaders
+from data import make_loaders, make_splits
 from model import build_model
+
+MAX_FPR = 0.10
 
 
 def set_seed(seed):
@@ -43,7 +46,6 @@ def pick_device(explicit=None):
 def train_one_epoch(loader, model, optimizer, criterion, device):
     model.train(True)
     total_loss = 0.0
-    total_correct = 0
     total_samples = 0
     for images, labels in tqdm(loader):
         images, labels = images.to(device), labels.to(device)
@@ -53,9 +55,8 @@ def train_one_epoch(loader, model, optimizer, criterion, device):
         loss.backward()
         optimizer.step()
         total_loss += loss.item() * labels.size(0)
-        total_correct += (outputs.argmax(dim=1) == labels).sum().item()
         total_samples += labels.size(0)
-    return total_loss / total_samples, total_correct / total_samples
+    return total_loss / total_samples
 
 
 @torch.no_grad()
@@ -81,6 +82,12 @@ def collect_scores(loader, model, criterion, device):
     )
 
 
+def partial_auc(probs, labels, max_fpr=MAX_FPR):
+    """McClish-normalized AUC restricted to FPR in [0, max_fpr]: 0.5 is chance,
+    1.0 is perfect over that region."""
+    return roc_auc_score(labels, probs, max_fpr=max_fpr)
+
+
 def metrics_from_scores(probs, labels, loss, threshold=0.5, positive_class=1):
     """Threshold class-1 probabilities into the same metric dict evaluate() returns."""
     preds = (probs >= threshold).astype(int)
@@ -91,66 +98,27 @@ def metrics_from_scores(probs, labels, loss, threshold=0.5, positive_class=1):
     fn = int((~pred_pos & pos).sum())
     tn = int((~pred_pos & ~pos).sum())
 
-    precision = tp / (tp + fp) if (tp + fp) else 0.0
-    recall = tp / (tp + fn) if (tp + fn) else 0.0
-    f1 = 2 * precision * recall / (precision + recall) if (precision + recall) else 0.0
-
     return {
         "loss": loss,
-        "acc": (preds == labels).mean().item(),
-        "precision": precision,
-        "recall": recall,
-        "f1": f1,
+        "recall": tp / (tp + fn) if (tp + fn) else 0.0,
+        "fpr": fp / (fp + tn) if (fp + tn) else 0.0,
+        "pauc": partial_auc(probs, pos),
         "n": len(labels),
         "confusion": {"tp": tp, "fp": fp, "fn": fn, "tn": tn},
     }
 
 
-@torch.no_grad()
-def evaluate(loader, model, criterion, device, positive_class=1):
-    """Validation. Returns a dict with loss, acc, and precision/recall/f1
-    for `positive_class` (default AgeOver60 == 1)."""
-    model.train(False)
-    total_loss = 0.0
-    total_correct = 0
-    total_samples = 0
-    tp = fp = fn = tn = 0
-    for images, labels in tqdm(loader):
-        images, labels = images.to(device), labels.to(device)
-        outputs = model(images)
-        loss = criterion(outputs, labels)
-        preds = outputs.argmax(dim=1)
-
-        total_loss += loss.item() * labels.size(0)
-        total_correct += (preds == labels).sum().item()
-        total_samples += labels.size(0)
-
-        pos = labels == positive_class
-        pred_pos = preds == positive_class
-        tp += (pred_pos & pos).sum().item()
-        fp += (pred_pos & ~pos).sum().item()
-        fn += (~pred_pos & pos).sum().item()
-        tn += (~pred_pos & ~pos).sum().item()
-
-    precision = tp / (tp + fp) if (tp + fp) else 0.0
-    recall = tp / (tp + fn) if (tp + fn) else 0.0
-    f1 = 2 * precision * recall / (precision + recall) if (precision + recall) else 0.0
-
-    return {
-        "loss": total_loss / total_samples,
-        "acc": total_correct / total_samples,
-        "precision": precision,
-        "recall": recall,
-        "f1": f1,
-        "n": total_samples,
-        "confusion": {"tp": tp, "fp": fp, "fn": fn, "tn": tn},
-    }
+def evaluate(loader, model, criterion, device, threshold=0.5, positive_class=1):
+    """Validation. Returns a dict with loss, recall, FPR and partial AUC for
+    `positive_class` (default AgeOver60 == 1)."""
+    probs, labels, loss = collect_scores(loader, model, criterion, device)
+    return metrics_from_scores(probs, labels, loss, threshold, positive_class)
 
 
 def fmt_metrics(m, label):
     return (
-        f"{label} loss {m['loss']:.4f} acc {m['acc']:.4f} "
-        f"prec {m['precision']:.4f} rec {m['recall']:.4f} f1 {m['f1']:.4f}"
+        f"{label} loss {m['loss']:.4f} rec {m['recall']:.4f} "
+        f"fpr {m['fpr']:.4f} pauc{int(MAX_FPR * 100)} {m['pauc']:.4f}"
     )
 
 
@@ -215,7 +183,7 @@ def main():
     device = pick_device(args.device)
     print(f"device={device}")
 
-    train_df, val_df, test_df = make_balanced_splits(args.data_root, args.seed)
+    train_df, val_df, test_df = make_splits(args.data_root)
     print(f"splits: train={len(train_df)} val={len(val_df)} test={len(test_df)}")
 
     model, preprocess = build_model(args.num_classes, device)
@@ -253,33 +221,25 @@ def main():
         print("restored optimizer state")
     criterion = nn.CrossEntropyLoss()
 
-    best_val_acc = 0.0
-    best_loss = float("inf")
+    best_pauc = float("-inf")
     best_val_metrics = None
     best_state_dict = model.state_dict()
     patience = args.patience
     for epoch in range(1, args.epochs + 1):
-        train_loss, train_acc = train_one_epoch(
-            train_loader, model, optimizer, criterion, device
-        )
+        train_loss = train_one_epoch(train_loader, model, optimizer, criterion, device)
         if args.sanity:
-            print(
-                f"epoch {epoch:02d} | train loss {train_loss:.4f} acc {train_acc:.4f}"
-            )
+            print(f"epoch {epoch:02d} | train loss {train_loss:.4f}")
             continue
         val_m = evaluate(val_loader, model, criterion, device)
         print(
             f"epoch {epoch:02d}/{args.epochs} | "
-            f"train loss {train_loss:.4f} acc {train_acc:.4f} | patience {patience} "
+            f"train loss {train_loss:.4f} | patience {patience} "
             + fmt_metrics(val_m, "val")
         )
-        if val_m["acc"] > best_val_acc:
-            best_val_acc = val_m["acc"]
-            best_val_metrics = val_m
-
-        if val_m["loss"] < best_loss:
+        if val_m["pauc"] > best_pauc:
             patience = args.patience
-            best_loss = val_m["loss"]
+            best_pauc = val_m["pauc"]
+            best_val_metrics = val_m
             best_state_dict = copy.deepcopy(model.state_dict())
         else:
             patience -= 1

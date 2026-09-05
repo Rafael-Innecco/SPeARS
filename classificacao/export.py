@@ -22,7 +22,7 @@ from onnxruntime.quantization import (
 from onnxruntime.quantization.shape_inference import quant_pre_process
 from torch.utils.data import DataLoader
 
-from data import PA100KDataset, make_balanced_splits
+from data import PA100KDataset, make_splits
 from model import build_model
 from train import set_seed
 
@@ -112,7 +112,7 @@ def main():
 
     # Calibration set: validation split only, so neither train (seen in fitting)
     # nor test (used for the final numbers) leaks into the quantization ranges.
-    _, val_df, _ = make_balanced_splits(args.data_root, args.seed)
+    _, val_df, _ = make_splits(args.data_root)
     dataset = PA100KDataset(val_df, augment=False, transform=preprocess, seed=args.seed)
     loader = DataLoader(
         dataset, batch_size=EXAMPLE_SHAPE[0], shuffle=False, num_workers=args.num_workers,

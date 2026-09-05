@@ -12,11 +12,11 @@ import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
 
-from data import PA100KDataset, make_balanced_splits
+from data import PA100KDataset, make_splits
 from model import build_model
-from train import collect_scores, fmt_metrics, metrics_from_scores, pick_device, set_seed
+from train import MAX_FPR, collect_scores, fmt_metrics, metrics_from_scores, pick_device, set_seed
 
-from sklearn.metrics import precision_recall_curve, f1_score
+from sklearn.metrics import precision_recall_curve, roc_curve
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -51,7 +51,7 @@ def main():
     model.load_state_dict(ckpt["state_dict"])
     print(f"loaded {args.checkpoint} (arch={ckpt.get('arch')})")
 
-    train_df, val_df, test_df = make_balanced_splits(args.data_root, args.seed)
+    train_df, val_df, test_df = make_splits(args.data_root)
     df = {"val": val_df, "test": test_df}[args.split]
     dataset = PA100KDataset(df, augment=False, transform=preprocess, seed=args.seed)
     loader = DataLoader(
@@ -67,15 +67,12 @@ def main():
 
     plot_dir = args.plot_dir
 
-    precision, recall, thr = precision_recall_curve(labels, probs)
-    # f1 = 2*recall*precision / (recall + precision)
-    f1 = []
-    for t in thr:
-        pred = probs >= t
-        f1.append(f1_score(labels, pred))
+    precision, recall, _ = precision_recall_curve(labels, probs)
+    fpr, tpr, thr = roc_curve(labels, probs)
 
-    best_idx = np.argmax(f1)
-    thr_opt = thr[best_idx]
+    # Highest recall reachable without exceeding the FPR budget.
+    feasible = fpr <= MAX_FPR
+    thr_opt = thr[feasible][np.argmax(tpr[feasible])]
     bm = metrics_from_scores(probs, labels, loss, threshold=thr_opt)
     print(f"chosen threshold={thr_opt}")
     print(fmt_metrics(bm, args.split))
@@ -83,14 +80,13 @@ def main():
     print(f"  n={bm['n']} tp={cm['tp']} fp={cm['fp']} fn={cm['fn']} tn={cm['tn']}")
 
     if plot_dir is not None:
-        pr_file = plot_dir + "/pr.png"
-        f1_file = plot_dir + "/f1.png"
         plt.plot(recall, precision)
-        plt.savefig(pr_file)
+        plt.savefig(plot_dir + "/pr.png")
         plt.close()
 
-        plt.plot(thr, f1)
-        plt.savefig(f1_file)
+        plt.plot(fpr, tpr)
+        plt.axvline(MAX_FPR, linestyle="--", color="gray")
+        plt.savefig(plot_dir + "/roc.png")
         plt.close()
 
 

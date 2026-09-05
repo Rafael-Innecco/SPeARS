@@ -16,7 +16,7 @@ import torch.nn as nn
 from sklearn.metrics import average_precision_score, precision_recall_curve
 from torch.utils.data import DataLoader
 
-from data import PA100KDataset, make_balanced_splits
+from data import PA100KDataset, make_splits
 from model import build_model
 from train import collect_scores, pick_device, set_seed
 
@@ -49,7 +49,7 @@ def main():
     model.load_state_dict(ckpt["state_dict"])
     print(f"loaded {args.checkpoint} (arch={ckpt.get('arch')})")
 
-    _, val_df, _ = make_balanced_splits(args.data_root, args.seed)
+    _, val_df, _ = make_splits(args.data_root)
     dataset = PA100KDataset(val_df, augment=False, transform=preprocess, seed=args.seed)
     loader = DataLoader(
         dataset, batch_size=args.batch_size, shuffle=False, num_workers=args.num_workers,

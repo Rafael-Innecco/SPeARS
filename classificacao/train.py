@@ -149,6 +149,18 @@ def get_git_commit():
         return None
 
 
+def save_checkpoint(path: str, hyperparams, model, optimizer, val_metrics):
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    torch.save({
+        "state_dict": model.state_dict(),
+        "optimizer": optimizer.state_dict(),
+        "arch": "mobilenetv3",
+        "hyperparams": vars(hyperparams),
+        "val_metrics": val_metrics,
+        "git_commit": get_git_commit(),
+    }, path)
+
+
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--data-root", default="pa100k/")
@@ -250,6 +262,7 @@ def main():
             best_pauc = val_m["pauc"]
             best_val_metrics = val_m
             best_state_dict = copy.deepcopy(model.state_dict())
+            save_checkpoint(args.output, args, model, optimizer, best_val_metrics)
         else:
             patience -= 1
 
@@ -265,18 +278,7 @@ def main():
     test_m = evaluate(test_loader, model, criterion, device)
     print(fmt_metrics(test_m, "test"))
 
-    os.makedirs(os.path.dirname(args.output) or ".", exist_ok=True)
-    torch.save(
-        {
-            "state_dict": model.state_dict(),
-            "optimizer": optimizer.state_dict(),
-            "arch": "mobilenetv3",
-            "hyperparams": vars(args),
-            "metrics": {"best_val": best_val_metrics, "test": test_m},
-            "git_commit": get_git_commit(),
-        },
-        args.output,
-    )
+    save_checkpoint(args.output, args, model, optimizer, best_val_metrics)
     print(f"saved checkpoint -> {args.output}")
 
 

@@ -20,7 +20,7 @@ from sklearn.metrics import roc_auc_score, roc_curve
 from tqdm import tqdm
 
 from data import make_loaders, make_splits, stratified_sample
-from model import build_model
+from model import build_model, set_frozen_bn_eval
 
 MAX_FPR = 0.10
 SANITY_FRAC = 0.01
@@ -45,6 +45,7 @@ def pick_device(explicit=None):
 
 def train_one_epoch(loader, model, optimizer, criterion, device):
     model.train(True)
+    set_frozen_bn_eval(model)
     total_loss = 0.0
     total_samples = 0
     for images, labels in tqdm(loader, 'train'):

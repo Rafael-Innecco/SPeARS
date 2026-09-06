@@ -39,10 +39,30 @@ def parse_args():
     return p.parse_args()
 
 
+def reset_loader_rngs(loader, seed):
+    """Rewind the sampler and augmentation generators of a loader.
+
+    They live on the sampler/dataset and keep advancing across trials, so
+    without this each trial would see a different batch order and different
+    augmentations."""
+    sampler_gen = getattr(loader.sampler, "generator", None)
+    if sampler_gen is not None:
+        sampler_gen.manual_seed(seed)
+    dataset_rng = getattr(loader.dataset, "rng", None)
+    if dataset_rng is not None:
+        dataset_rng.manual_seed(seed)
+
+
 def build_objective(train_loader, val_loader, criterion, device, args):
     def objective(params):
         lr, beta_1, weight_decay = params["lr"], params["b1"], params["wd"]
         print(f"trial: lr={lr:.5g} beta1={beta_1:.5g} wd={weight_decay:.5g}")
+
+        # Re-seed everything per trial so trials differ only by hyperparameters:
+        # otherwise head init, batch order and augmentations drift from trial to
+        # trial and the search fits that noise.
+        set_seed(args.seed)
+        reset_loader_rngs(train_loader, args.seed)
 
         # Fresh model + optimizer per trial so trials don't share FC weights.
         model, _ = build_model(args.num_classes, device)
@@ -149,12 +169,15 @@ def main():
     # after every trial, rather than only when the whole run finishes.
     best = None
     while len(trials.trials) < total_evals:
+        # fmin ignores the global numpy seed and builds a fresh default_rng() per
+        # call, so pass one explicitly to make the search reproducible. It has to
+        # vary per call: with a constant seed, every one-eval call would redraw
+        # the same point while TPE is still in its random startup phase.
         best = fmin(
-            objective,
-            space=space,
-            algo=tpe.suggest,
-            trials=trials,
-            max_evals=len(trials.trials) + 1,
+            objective, space=space, algo=tpe.suggest,
+            trials=trials, max_evals=len(trials.trials) + 1,
+            rstate=np.random.default_rng(args.seed + len(trials.trials)),
+            show_progressbar=False,
         )
         with open(args.trials_path, "wb") as f:
             pkl.dump(trials, f)

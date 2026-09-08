@@ -37,3 +37,8 @@ python data_processing/remap_labels.py
 ```
 python data_processing/convert_to_yolo.py
 ```
+
+4. build the tiled training set (`yolo_tiled/`)
+```
+python data_processing/slice_dataset.py
+```

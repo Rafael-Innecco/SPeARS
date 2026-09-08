@@ -6,10 +6,10 @@ names:
   4: cane
 
 train:
-  - PMMA/yolo/images/train
+  - PMMA/yolo_tiled/images/train
   - graz/images/train
 val:
-  - PMMA/yolo/images/val
+  - PMMA/yolo_tiled/images/val
   - graz/images/val
 test:
   - PMMA/yolo/images/test

@@ -7,7 +7,7 @@ from ultralytics import YOLO
 
 def main():
     model = YOLO("yolo26n.pt")
-    model.train(data="dataset.yaml", epochs=10, batch=8, imgsz=1280)
+    model.train(data="dataset.yaml", epochs=16, batch=8, imgsz=1280, workers=4)
 
 
 if __name__ == "__main__":

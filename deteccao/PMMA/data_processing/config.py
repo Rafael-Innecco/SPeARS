@@ -55,3 +55,8 @@ YOLO_DIR = os.path.join(REPO_ROOT, "yolo")
 YOLO_IMAGES_DIR = os.path.join(YOLO_DIR, "images")
 YOLO_LABELS_DIR = os.path.join(YOLO_DIR, "labels")
 YOLO_DATA_YAML = os.path.join(YOLO_DIR, "dataset.yaml")
+
+# --- Tiling / recompression (slice_dataset.py) -----------------------------
+YOLO_TILED_DIR = os.path.join(REPO_ROOT, "yolo_tiled")
+YOLO_TILED_IMAGES_DIR = os.path.join(YOLO_TILED_DIR, "images")
+YOLO_TILED_LABELS_DIR = os.path.join(YOLO_TILED_DIR, "labels")

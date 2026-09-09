@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-09-03 20:10:48.181653 by Eclipse SUMO osmWebWizard.py vv1.27.1.post0
+<configuration>
+    <net-file value="/home/rinnecco/2026-09-03-20-08-21/osm.net.xml.gz"/>
+    <output-trip-file value="/home/rinnecco/2026-09-03-20-08-21/osm.pedestrian.trips.xml"/>
+    <route-file value="/home/rinnecco/2026-09-03-20-08-21/osm.pedestrian.rou.xml"/>
+    <persons value="True"/>
+    <prefix value="ped"/>
+    <vehicle-class value="pedestrian"/>
+    <fringe-factor value="1"/>
+    <seed value="43"/>
+    <max-distance value="2000.0"/>
+    <insertion-density value="10.0"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="ped_pedestrian" vClass="pedestrian"/>
+    <person id="ped0" depart="0.00" type="ped_pedestrian">
+        <walk from="-1030410885#1" to="296573370#1"/>
+    </person>
+    <person id="ped1" depart="26.86" type="ped_pedestrian">
+        <walk from="-244739215#0" to="153772332"/>
+    </person>
+    <person id="ped2" depart="53.71" type="ped_pedestrian">
+        <walk from="296573370#0" to="345309749"/>
+    </person>
+    <person id="ped3" depart="80.57" type="ped_pedestrian">
+        <walk from="153772332" to="171279256"/>
+    </person>
+    <person id="ped4" depart="107.42" type="ped_pedestrian">
+        <walk from="1333095279" to="441102441#1"/>
+    </person>
+    <person id="ped5" depart="134.28" type="ped_pedestrian">
+        <walk from="171279308#0" to="296574026#0"/>
+    </person>
+    <person id="ped6" depart="161.14" type="ped_pedestrian">
+        <walk from="441102441#0" to="409870911#0"/>
+    </person>
+    <person id="ped7" depart="187.99" type="ped_pedestrian">
+        <walk from="1333095279" to="-171279308#0"/>
+    </person>
+    <person id="ped8" depart="214.85" type="ped_pedestrian">
+        <walk from="171279267" to="171279256"/>
+    </person>
+    <person id="ped9" depart="241.70" type="ped_pedestrian">
+        <walk from="296574027" to="244739184#1"/>
+    </person>
+    <person id="ped10" depart="268.56" type="ped_pedestrian">
+        <walk from="1333095279" to="-1030410885#1"/>
+    </person>
+    <person id="ped11" depart="295.41" type="ped_pedestrian">
+        <walk from="-171279267" to="44868250"/>
+    </person>
+    <person id="ped12" depart="322.27" type="ped_pedestrian">
+        <walk from="441102441#0" to="1030410884"/>
+    </person>
+    <person id="ped13" depart="349.13" type="ped_pedestrian">
+        <walk from="441102442" to="171279281"/>
+    </person>
+    <person id="ped14" depart="375.98" type="ped_pedestrian">
+        <walk from="-171279308#0" to="441102441#1"/>
+    </person>
+    <person id="ped15" depart="402.84" type="ped_pedestrian">
+        <walk from="296573370#0" to="-171279308#0"/>
+    </person>
+    <person id="ped16" depart="429.69" type="ped_pedestrian">
+        <walk from="244739184#2" to="345309749"/>
+    </person>
+    <person id="ped17" depart="456.55" type="ped_pedestrian">
+        <walk from="171279281" to="296573370#1"/>
+    </person>
+    <person id="ped18" depart="483.41" type="ped_pedestrian">
+        <walk from="-296574027" to="441102441#0"/>
+    </person>
+    <person id="ped19" depart="510.26" type="ped_pedestrian">
+        <walk from="345309749" to="-1030410885#1"/>
+    </person>
+    <person id="ped20" depart="537.12" type="ped_pedestrian">
+        <walk from="-345309749" to="244739184#1"/>
+    </person>
+    <person id="ped21" depart="563.97" type="ped_pedestrian">
+        <walk from="535685740" to="171279308#0"/>
+    </person>
+    <person id="ped22" depart="590.83" type="ped_pedestrian">
+        <walk from="-171279308#1" to="171279256"/>
+    </person>
+    <person id="ped23" depart="617.69" type="ped_pedestrian">
+        <walk from="345309749" to="4769571"/>
+    </person>
+    <person id="ped24" depart="644.54" type="ped_pedestrian">
+        <walk from="296573811#1" to="-1030410885#1"/>
+    </person>
+    <person id="ped25" depart="671.40" type="ped_pedestrian">
+        <walk from="535685740" to="244739184#1"/>
+    </person>
+    <person id="ped26" depart="698.25" type="ped_pedestrian">
+        <walk from="-171279281" to="-171279308#1"/>
+    </person>
+    <person id="ped27" depart="725.11" type="ped_pedestrian">
+        <walk from="-171279281" to="244739215#1"/>
+    </person>
+    <person id="ped28" depart="751.96" type="ped_pedestrian">
+        <walk from="-244739215#1" to="405579615"/>
+    </person>
+    <person id="ped29" depart="778.82" type="ped_pedestrian">
+        <walk from="-171279308#0" to="171279281"/>
+    </person>
+    <person id="ped30" depart="805.68" type="ped_pedestrian">
+        <walk from="535685740" to="-171279308#1"/>
+    </person>
+    <person id="ped31" depart="832.53" type="ped_pedestrian">
+        <walk from="296573811#2" to="974472856"/>
+    </person>
+    <person id="ped32" depart="859.39" type="ped_pedestrian">
+        <walk from="1030410886#0" to="296573811#1"/>
+    </person>
+    <person id="ped33" depart="886.24" type="ped_pedestrian">
+        <walk from="171279256" to="44868250"/>
+    </person>
+    <person id="ped34" depart="913.10" type="ped_pedestrian">
+        <walk from="296573370#1" to="441102441#0"/>
+    </person>
+    <person id="ped35" depart="939.96" type="ped_pedestrian">
+        <walk from="441102441#1" to="1333095279"/>
+    </person>
+    <person id="ped36" depart="966.81" type="ped_pedestrian">
+        <walk from="296573811#1" to="-171279308#0"/>
+    </person>
+    <person id="ped37" depart="993.67" type="ped_pedestrian">
+        <walk from="1333095280" to="296573370#0"/>
+    </person>
+    <person id="ped38" depart="1020.52" type="ped_pedestrian">
+        <walk from="1030410885#1" to="1030410886#0"/>
+    </person>
+    <person id="ped39" depart="1047.38" type="ped_pedestrian">
+        <walk from="-345309749" to="-296574027"/>
+    </person>
+    <person id="ped40" depart="1074.24" type="ped_pedestrian">
+        <walk from="409870911#0" to="296573811#1"/>
+    </person>
+    <person id="ped41" depart="1101.09" type="ped_pedestrian">
+        <walk from="535685740" to="296573370#0"/>
+    </person>
+    <person id="ped42" depart="1127.95" type="ped_pedestrian">
+        <walk from="1333095279" to="974472856"/>
+    </person>
+    <person id="ped43" depart="1154.80" type="ped_pedestrian">
+        <walk from="-44868247" to="153772332"/>
+    </person>
+    <person id="ped44" depart="1181.66" type="ped_pedestrian">
+        <walk from="-171279267" to="-1030410885#0"/>
+    </person>
+    <person id="ped45" depart="1208.52" type="ped_pedestrian">
+        <walk from="171279308#0" to="244739184#2"/>
+    </person>
+    <person id="ped46" depart="1235.37" type="ped_pedestrian">
+        <walk from="171279267" to="44868247"/>
+    </person>
+    <person id="ped47" depart="1262.23" type="ped_pedestrian">
+        <walk from="441102441#1" to="4769571"/>
+    </person>
+    <person id="ped48" depart="1289.08" type="ped_pedestrian">
+        <walk from="-244739215#0" to="296574027"/>
+    </person>
+    <person id="ped49" depart="1315.94" type="ped_pedestrian">
+        <walk from="-244739215#1" to="-1030410884"/>
+    </person>
+    <person id="ped50" depart="1342.79" type="ped_pedestrian">
+        <walk from="296573370#1" to="-171279308#1"/>
+    </person>
+    <person id="ped51" depart="1369.65" type="ped_pedestrian">
+        <walk from="244739184#2" to="-345309749"/>
+    </person>
+    <person id="ped52" depart="1396.51" type="ped_pedestrian">
+        <walk from="1333095279" to="1030410885#1"/>
+    </person>
+    <person id="ped53" depart="1423.36" type="ped_pedestrian">
+        <walk from="-974472856" to="-244739215#0"/>
+    </person>
+    <person id="ped54" depart="1450.22" type="ped_pedestrian">
+        <walk from="-345309749" to="-1030410885#1"/>
+    </person>
+    <person id="ped55" depart="1477.07" type="ped_pedestrian">
+        <walk from="-974472856" to="296573370#1"/>
+    </person>
+    <person id="ped56" depart="1503.93" type="ped_pedestrian">
+        <walk from="-974472856" to="244739215#0"/>
+    </person>
+    <person id="ped57" depart="1530.79" type="ped_pedestrian">
+        <walk from="-171279267" to="296573370#1"/>
+    </person>
+    <person id="ped58" depart="1557.64" type="ped_pedestrian">
+        <walk from="-244739215#0" to="-44868247"/>
+    </person>
+    <person id="ped59" depart="1584.50" type="ped_pedestrian">
+        <walk from="296573811#2" to="154421019#1"/>
+    </person>
+    <person id="ped60" depart="1611.35" type="ped_pedestrian">
+        <walk from="244739215#0" to="1030410884"/>
+    </person>
+    <person id="ped61" depart="1638.21" type="ped_pedestrian">
+        <walk from="296573370#0" to="1030410885#0"/>
+    </person>
+    <person id="ped62" depart="1665.07" type="ped_pedestrian">
+        <walk from="44868247" to="296574026#0"/>
+    </person>
+    <person id="ped63" depart="1691.92" type="ped_pedestrian">
+        <walk from="171279308#0" to="441102441#0"/>
+    </person>
+    <person id="ped64" depart="1718.78" type="ped_pedestrian">
+        <walk from="244739184#1" to="296573811#2"/>
+    </person>
+    <person id="ped65" depart="1745.63" type="ped_pedestrian">
+        <walk from="244739215#0" to="409870911#0"/>
+    </person>
+    <person id="ped66" depart="1772.49" type="ped_pedestrian">
+        <walk from="244739184#1" to="-1030410885#0"/>
+    </person>
+    <person id="ped67" depart="1799.34" type="ped_pedestrian">
+        <walk from="-171279308#0" to="441102442"/>
+    </person>
+    <person id="ped68" depart="1826.20" type="ped_pedestrian">
+        <walk from="974472856" to="244739184#1"/>
+    </person>
+    <person id="ped69" depart="1853.06" type="ped_pedestrian">
+        <walk from="296573811#2" to="171279267"/>
+    </person>
+    <person id="ped70" depart="1879.91" type="ped_pedestrian">
+        <walk from="-44868250" to="171279256"/>
+    </person>
+    <person id="ped71" depart="1906.77" type="ped_pedestrian">
+        <walk from="153772332" to="1030410885#0"/>
+    </person>
+    <person id="ped72" depart="1933.62" type="ped_pedestrian">
+        <walk from="-974472856" to="-244739215#0"/>
+    </person>
+    <person id="ped73" depart="1960.48" type="ped_pedestrian">
+        <walk from="296573370#1" to="153772332"/>
+    </person>
+    <person id="ped74" depart="1987.34" type="ped_pedestrian">
+        <walk from="1030410885#0" to="345309749"/>
+    </person>
+    <person id="ped75" depart="2014.19" type="ped_pedestrian">
+        <walk from="-44868247" to="154421019#1"/>
+    </person>
+    <person id="ped76" depart="2041.05" type="ped_pedestrian">
+        <walk from="1333095279" to="974472856"/>
+    </person>
+    <person id="ped77" depart="2067.90" type="ped_pedestrian">
+        <walk from="-44868247" to="244739184#1"/>
+    </person>
+    <person id="ped78" depart="2094.76" type="ped_pedestrian">
+        <walk from="171279281" to="-1030410885#1"/>
+    </person>
+    <person id="ped79" depart="2121.62" type="ped_pedestrian">
+        <walk from="-296574027" to="441102442"/>
+    </person>
+    <person id="ped80" depart="2148.47" type="ped_pedestrian">
+        <walk from="-296574027" to="44868250"/>
+    </person>
+    <person id="ped81" depart="2175.33" type="ped_pedestrian">
+        <walk from="171279256" to="44868247"/>
+    </person>
+    <person id="ped82" depart="2202.18" type="ped_pedestrian">
+        <walk from="-345309749" to="-44868250"/>
+    </person>
+    <person id="ped83" depart="2229.04" type="ped_pedestrian">
+        <walk from="441102442" to="441102441#0"/>
+    </person>
+    <person id="ped84" depart="2255.89" type="ped_pedestrian">
+        <walk from="171279267" to="-244739215#0"/>
+    </person>
+    <person id="ped85" depart="2282.75" type="ped_pedestrian">
+        <walk from="409870911#0" to="1030410885#0"/>
+    </person>
+    <person id="ped86" depart="2309.61" type="ped_pedestrian">
+        <walk from="296574026#0" to="-44868250"/>
+    </person>
+    <person id="ped87" depart="2336.46" type="ped_pedestrian">
+        <walk from="-244739215#1" to="296573370#1"/>
+    </person>
+    <person id="ped88" depart="2363.32" type="ped_pedestrian">
+        <walk from="1333095280" to="1333095279"/>
+    </person>
+    <person id="ped89" depart="2390.17" type="ped_pedestrian">
+        <walk from="154421019#1" to="244739215#1"/>
+    </person>
+    <person id="ped90" depart="2417.03" type="ped_pedestrian">
+        <walk from="-171279308#0" to="296573370#0"/>
+    </person>
+    <person id="ped91" depart="2443.89" type="ped_pedestrian">
+        <walk from="171279256" to="409870911#0"/>
+    </person>
+    <person id="ped92" depart="2470.74" type="ped_pedestrian">
+        <walk from="1030410884" to="296573370#0"/>
+    </person>
+    <person id="ped93" depart="2497.60" type="ped_pedestrian">
+        <walk from="296573370#0" to="171279308#0"/>
+    </person>
+    <person id="ped94" depart="2524.45" type="ped_pedestrian">
+        <walk from="154421019#1" to="4769571"/>
+    </person>
+    <person id="ped95" depart="2551.31" type="ped_pedestrian">
+        <walk from="1030410885#1" to="-1030410885#1"/>
+    </person>
+    <person id="ped96" depart="2578.17" type="ped_pedestrian">
+        <walk from="-296574027" to="244739184#2"/>
+    </person>
+    <person id="ped97" depart="2605.02" type="ped_pedestrian">
+        <walk from="244739215#0" to="-171279281"/>
+    </person>
+    <person id="ped98" depart="2631.88" type="ped_pedestrian">
+        <walk from="244739184#2" to="-44868250"/>
+    </person>
+    <person id="ped99" depart="2658.73" type="ped_pedestrian">
+        <walk from="296574027" to="-1030410885#1"/>
+    </person>
+    <person id="ped100" depart="2685.59" type="ped_pedestrian">
+        <walk from="-171279308#0" to="1030410885#0"/>
+    </person>
+    <person id="ped101" depart="2712.45" type="ped_pedestrian">
+        <walk from="-171279267" to="441102442"/>
+    </person>
+    <person id="ped102" depart="2739.30" type="ped_pedestrian">
+        <walk from="296573370#0" to="405579615"/>
+    </person>
+    <person id="ped103" depart="2766.16" type="ped_pedestrian">
+        <walk from="244739215#1" to="-44868247"/>
+    </person>
+    <person id="ped104" depart="2793.01" type="ped_pedestrian">
+        <walk from="1030410884" to="244739184#1"/>
+    </person>
+    <person id="ped105" depart="2819.87" type="ped_pedestrian">
+        <walk from="345309749" to="244739184#2"/>
+    </person>
+    <person id="ped106" depart="2846.72" type="ped_pedestrian">
+        <walk from="1030410885#1" to="405579615"/>
+    </person>
+    <person id="ped107" depart="2873.58" type="ped_pedestrian">
+        <walk from="441102441#0" to="244739215#1"/>
+    </person>
+    <person id="ped108" depart="2900.44" type="ped_pedestrian">
+        <walk from="409870911#0" to="171279256"/>
+    </person>
+    <person id="ped109" depart="2927.29" type="ped_pedestrian">
+        <walk from="-1030410884" to="405579615"/>
+    </person>
+    <person id="ped110" depart="2954.15" type="ped_pedestrian">
+        <walk from="-244739215#1" to="-1030410885#0"/>
+    </person>
+    <person id="ped111" depart="2981.00" type="ped_pedestrian">
+        <walk from="153772332" to="-171279308#1"/>
+    </person>
+    <person id="ped112" depart="3007.86" type="ped_pedestrian">
+        <walk from="244739184#2" to="-44868250"/>
+    </person>
+    <person id="ped113" depart="3034.72" type="ped_pedestrian">
+        <walk from="296573370#1" to="171279267"/>
+    </person>
+    <person id="ped114" depart="3061.57" type="ped_pedestrian">
+        <walk from="171279281" to="-44868247"/>
+    </person>
+    <person id="ped115" depart="3088.43" type="ped_pedestrian">
+        <walk from="296574027" to="-1030410884"/>
+    </person>
+    <person id="ped116" depart="3115.28" type="ped_pedestrian">
+        <walk from="1030410885#0" to="-171279308#0"/>
+    </person>
+    <person id="ped117" depart="3142.14" type="ped_pedestrian">
+        <walk from="-171279281" to="-1030410884"/>
+    </person>
+    <person id="ped118" depart="3169.00" type="ped_pedestrian">
+        <walk from="171279281" to="-171279267"/>
+    </person>
+    <person id="ped119" depart="3195.85" type="ped_pedestrian">
+        <walk from="296573370#0" to="-345309749"/>
+    </person>
+    <person id="ped120" depart="3222.71" type="ped_pedestrian">
+        <walk from="244739215#1" to="171279308#1"/>
+    </person>
+    <person id="ped121" depart="3249.56" type="ped_pedestrian">
+        <walk from="44868247" to="405579615"/>
+    </person>
+    <person id="ped122" depart="3276.42" type="ped_pedestrian">
+        <walk from="441102442" to="1030410885#1"/>
+    </person>
+    <person id="ped123" depart="3303.27" type="ped_pedestrian">
+        <walk from="-1030410885#0" to="296573811#2"/>
+    </person>
+    <person id="ped124" depart="3330.13" type="ped_pedestrian">
+        <walk from="-171279281" to="244739184#2"/>
+    </person>
+    <person id="ped125" depart="3356.99" type="ped_pedestrian">
+        <walk from="-44868250" to="4769571"/>
+    </person>
+    <person id="ped126" depart="3383.84" type="ped_pedestrian">
+        <walk from="1030410885#0" to="-171279308#1"/>
+    </person>
+    <person id="ped127" depart="3410.70" type="ped_pedestrian">
+        <walk from="244739215#0" to="1030410885#0"/>
+    </person>
+    <person id="ped128" depart="3437.55" type="ped_pedestrian">
+        <walk from="-974472856" to="1030410885#0"/>
+    </person>
+    <person id="ped129" depart="3464.41" type="ped_pedestrian">
+        <walk from="1030410885#1" to="171279308#1"/>
+    </person>
+    <person id="ped130" depart="3491.27" type="ped_pedestrian">
+        <walk from="1030410884" to="-171279308#0"/>
+    </person>
+    <person id="ped131" depart="3518.12" type="ped_pedestrian">
+        <walk from="296573370#0" to="296573811#1"/>
+    </person>
+    <person id="ped132" depart="3544.98" type="ped_pedestrian">
+        <walk from="-44868250" to="244739184#2"/>
+    </person>
+    <person id="ped133" depart="3571.83" type="ped_pedestrian">
+        <walk from="-171279308#0" to="1030410885#0"/>
+    </person>
+    <person id="ped134" depart="3598.69" type="ped_pedestrian">
+        <walk from="1030410884" to="405579615"/>
+    </person>
+</routes>

@@ -75,6 +75,9 @@ def run():
     # whether the pedestrian button has been pressed
     activeRequest = False
 
+    colors = ["\033[31m", "\033[32m", "\033[33m"]
+    color_index = 0
+
     # main loop. do something every simulation step until no more vehicles are
     # loaded or running
     while traci.simulation.getMinExpectedNumber() > 0:
@@ -84,6 +87,23 @@ def run():
         # phase for the vehicles exceeds its minimum duration
         if not activeRequest:
             activeRequest = checkWaitingPersons()
+
+        vehicle_list = traci.vehicle.getIDList()
+        person_list = traci.person.getIDList()
+        edge_list = traci.edge.getIDList()
+        edge_props = [
+            {
+                "id": edge,
+                "persons": traci.edge.getLastStepPersonIDs(edge),
+                "vehicles": traci.edge.getLastStepVehicleIDs(edge),
+            }
+            for edge in edge_list
+        ]
+        print(
+            f"{colors[color_index]}{vehicle_list}\n{person_list}\n{edge_props}\033[0m]"
+        )
+        color_index = (color_index + 1) % 3
+
         if traci.trafficlight.getPhase(TLSID) == VEHICLE_GREEN_PHASE:
             greenTimeSoFar += 1
             if greenTimeSoFar > MIN_GREEN_TIME:

@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-09-09 20:26:30.966313 by Eclipse SUMO runner.py v1.26.0
+<configuration>
+    <net-file value="osm.net.xml"/>
+    <output-trip-file value="pedestrians.trip.xml"/>
+    <pedestrians value="True"/>
+    <prefix value="ped"/>
+    <trip-attributes value="departPos=&quot;random&quot; arrivalPos=&quot;random&quot;"/>
+    <min-distance value="1.0"/>
+    <period value="35.0"/>
+    <binomial value="4"/>
+</configuration>
+-->
+
+<!-- generated on 2026-09-09T20:26:30.945983-03:00 by Eclipse SUMO duarouter 1.26.0
+<duarouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/duarouterConfiguration.xsd">
+
+    <input>
+        <net-file value="osm.net.xml"/>
+        <route-files value="pedestrians.trip.xml"/>
+    </input>
+
+    <output>
+        <output-file value="routes.rou.xml"/>
+        <alternatives-output value="NUL"/>
+    </output>
+
+    <time>
+        <begin value="0"/>
+        <end value="3600"/>
+    </time>
+
+    <report>
+        <no-warnings value="true"/>
+        <ignore-errors value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</duarouterConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <person id="ped0" depart="41.00" departPos="random">
+        <walk edges="441102441#0 974472856 154421019#1 171279256 -171279267 337873122#1" arrivalPos="171.05"/>
+    </person>
+    <person id="ped1" depart="119.00" departPos="random">
+        <walk edges="154421019#1 171279256 -171279267" arrivalPos="71.09"/>
+    </person>
+    <person id="ped2" depart="161.00" departPos="random">
+        <walk edges="409870911#0 296574026#0" arrivalPos="5.71"/>
+    </person>
+    <person id="ped3" depart="171.00" departPos="random">
+        <walk edges="44868250 244739184#1 -244739215#0 244739215#1" arrivalPos="80.28"/>
+    </person>
+    <person id="ped4" depart="172.00" departPos="random">
+        <walk edges="-244739215#0 244739184#1 244739184#2 -171279308#1 171279308#0" arrivalPos="270.40"/>
+    </person>
+    <person id="ped5" depart="247.00" departPos="random">
+        <walk edges="171279256 154421019#1 409870911#0" arrivalPos="0.94"/>
+    </person>
+    <person id="ped6" depart="299.00" departPos="random">
+        <walk edges="171279308#1 296573811#1" arrivalPos="18.83"/>
+    </person>
+    <person id="ped7" depart="300.00" departPos="random">
+        <walk edges="44761820 440992793 153772332 296574027 -296574027" arrivalPos="23.17"/>
+    </person>
+    <person id="ped8" depart="348.00" departPos="random">
+        <walk edges="44813268 -44813268 296573370#0" arrivalPos="71.35"/>
+    </person>
+    <person id="ped9" depart="350.00" departPos="random">
+        <walk edges="-171279308#1 171279267 151667779" arrivalPos="104.57"/>
+    </person>
+    <person id="ped10" depart="366.00" departPos="random">
+        <walk edges="296573370#0 296573370#1 244739184#2 44868250" arrivalPos="0.43"/>
+    </person>
+    <person id="ped11" depart="375.00" departPos="random">
+        <walk edges="-171279281 154421019#1 409870911#0 296574027 153772332" arrivalPos="9.78"/>
+    </person>
+    <person id="ped12" depart="419.00" departPos="random">
+        <walk edges="296573370#0 296573370#1 -171279267" arrivalPos="46.51"/>
+    </person>
+    <person id="ped13" depart="425.00" departPos="random">
+        <walk edges="153772332 296574027 409870911#0 154421019#1 171279256" arrivalPos="101.33"/>
+    </person>
+    <person id="ped14" depart="491.00" departPos="random">
+        <walk edges="440992793 153772332 296574027 409870911#0 154421019#1 171279256 171279308#1 405579615" arrivalPos="19.77"/>
+    </person>
+    <person id="ped15" depart="524.00" departPos="random">
+        <walk edges="535685740 -296574027 296574026#0 244739184#1 244739184#2 -44868247" arrivalPos="57.85"/>
+    </person>
+    <person id="ped16" depart="539.00" departPos="random">
+        <walk edges="244739184#1 -244739215#0 -244739215#1" arrivalPos="9.84"/>
+    </person>
+    <person id="ped17" depart="563.00" departPos="random">
+        <walk edges="171279308#0 171279308#1 171279256 154421019#1 -974472856" arrivalPos="39.00"/>
+    </person>
+    <person id="ped18" depart="579.00" departPos="random">
+        <walk edges="296574026#0 296574027 153772332 440992793 44761820" arrivalPos="16.81"/>
+    </person>
+    <person id="ped19" depart="599.00" departPos="random">
+        <walk edges="44868250 244739184#2 -44868247" arrivalPos="149.50"/>
+    </person>
+    <person id="ped20" depart="660.00" departPos="random">
+        <walk edges="171279267 296573811#1 405579615" arrivalPos="1.61"/>
+    </person>
+    <person id="ped21" depart="672.00" departPos="random">
+        <walk edges="296574027 409870911#0 154421019#1 244739184#1 244739184#2 44868247" arrivalPos="112.18"/>
+    </person>
+    <person id="ped22" depart="692.00" departPos="random">
+        <walk edges="296573811#2 296573811#1 171279256 154421019#1 409870911#0 296574027 153772332" arrivalPos="4.46"/>
+    </person>
+    <person id="ped23" depart="738.00" departPos="random">
+        <walk edges="296573811#1 244739184#2 244739184#1 -244739215#0 244739215#1" arrivalPos="103.48"/>
+    </person>
+    <person id="ped24" depart="739.00" departPos="random">
+        <walk edges="-974472856 154421019#1 244739184#1 -44868250" arrivalPos="66.24"/>
+    </person>
+    <person id="ped25" depart="898.00" departPos="random">
+        <walk edges="-244739215#0 244739215#0 296574026#0 -296574027" arrivalPos="77.18"/>
+    </person>
+    <person id="ped26" depart="921.00" departPos="random">
+        <walk edges="-296574027 409870911#0 974472856" arrivalPos="39.39"/>
+    </person>
+    <person id="ped27" depart="930.00" departPos="random">
+        <walk edges="441102441#0 -974472856 409870911#0 296574027 153772332 440992793 44761820" arrivalPos="20.71"/>
+    </person>
+    <person id="ped28" depart="968.00" departPos="random">
+        <walk edges="296574026#0 171279256 171279267" arrivalPos="54.33"/>
+    </person>
+    <person id="ped29" depart="969.00" departPos="random">
+        <walk edges="44813268 296573370#1 171279256 154421019#1 -974472856" arrivalPos="10.54"/>
+    </person>
+    <person id="ped30" depart="994.00" departPos="random">
+        <walk edges="-171279281 171279256 296573811#1 296573811#2" arrivalPos="6.10"/>
+    </person>
+    <person id="ped31" depart="1037.00" departPos="random">
+        <walk edges="337873122#1 -171279267 171279256" arrivalPos="67.63"/>
+    </person>
+    <person id="ped32" depart="1056.00" departPos="random">
+        <walk edges="244739215#1 244739215#0 171279281" arrivalPos="40.16"/>
+    </person>
+    <person id="ped33" depart="1078.00" departPos="random">
+        <walk edges="-44813268 296573370#1 -171279308#1" arrivalPos="3.03"/>
+    </person>
+    <person id="ped34" depart="1122.00" departPos="random">
+        <walk edges="-974472856 154421019#1 244739215#0 -244739215#1" arrivalPos="156.26"/>
+    </person>
+    <person id="ped35" depart="1150.00" departPos="random">
+        <walk edges="974472856 154421019#1 -171279281" arrivalPos="1.57"/>
+    </person>
+    <person id="ped36" depart="1153.00" departPos="random">
+        <walk edges="405579615 296573811#1 244739184#2 244739184#1 296574026#0 -296574027 535685740" arrivalPos="78.67"/>
+    </person>
+    <person id="ped37" depart="1158.00" departPos="random">
+        <walk edges="151667779 -171279267 171279256 154421019#1 409870911#0 -296574027 535685740" arrivalPos="38.04"/>
+    </person>
+    <person id="ped38" depart="1180.00" departPos="random">
+        <walk edges="535685740 -296574027 296574026#0" arrivalPos="16.25"/>
+    </person>
+    <person id="ped39" depart="1216.00" departPos="random">
+        <walk edges="-244739215#1 -244739215#0 171279256 296573370#1 -44813268" arrivalPos="25.68"/>
+    </person>
+    <person id="ped40" depart="1232.00" departPos="random">
+        <walk edges="244739184#1 154421019#1 974472856 441102441#0 441102441#1" arrivalPos="35.46"/>
+    </person>
+    <person id="ped41" depart="1251.00" departPos="random">
+        <walk edges="244739184#1 244739184#2 44868247" arrivalPos="210.94"/>
+    </person>
+    <person id="ped42" depart="1288.00" departPos="random">
+        <walk edges="-44868247 -171279308#1" arrivalPos="5.02"/>
+    </person>
+    <person id="ped43" depart="1412.00" departPos="random">
+        <walk edges="-44868250 44868250 244739184#1 154421019#1 -974472856" arrivalPos="9.94"/>
+    </person>
+    <person id="ped44" depart="1454.00" departPos="random">
+        <walk edges="44868250 244739184#2 171279267" arrivalPos="16.76"/>
+    </person>
+    <person id="ped45" depart="1460.00" departPos="random">
+        <walk edges="44813268 296573370#1 -171279308#1" arrivalPos="10.87"/>
+    </person>
+    <person id="ped46" depart="1465.00" departPos="random">
+        <walk edges="-171279308#1 -171279267 337873122#1" arrivalPos="46.34"/>
+    </person>
+    <person id="ped47" depart="1548.00" departPos="random">
+        <walk edges="-171279308#0 -171279308#1 244739184#2 244739184#1 -244739215#0 244739215#1" arrivalPos="132.60"/>
+    </person>
+    <person id="ped48" depart="1574.00" departPos="random">
+        <walk edges="44868247 -44868247" arrivalPos="19.47"/>
+    </person>
+    <person id="ped49" depart="1577.00" departPos="random">
+        <walk edges="974472856 154421019#1 171279256 -171279267" arrivalPos="66.67"/>
+    </person>
+    <person id="ped50" depart="1622.00" departPos="random">
+        <walk edges="171279308#1 171279256 154421019#1 974472856 441102441#0 441102441#1" arrivalPos="61.68"/>
+    </person>
+    <person id="ped51" depart="1670.00" departPos="random">
+        <walk edges="151667779 -171279267 171279256" arrivalPos="133.63"/>
+    </person>
+    <person id="ped52" depart="1687.00" departPos="random">
+        <walk edges="441102441#0 974472856 154421019#1 171279256 296573370#1 44813268" arrivalPos="141.70"/>
+    </person>
+    <person id="ped53" depart="1710.00" departPos="random">
+        <walk edges="244739184#2 -171279267 337873122#1" arrivalPos="179.50"/>
+    </person>
+    <person id="ped54" depart="1738.00" departPos="random">
+        <walk edges="296573811#1 244739184#2 244739184#1 -244739215#0 -244739215#1" arrivalPos="156.81"/>
+    </person>
+    <person id="ped55" depart="1839.00" departPos="random">
+        <walk edges="441102441#1 441102441#0 974472856 154421019#1 -171279281" arrivalPos="16.17"/>
+    </person>
+    <person id="ped56" depart="1898.00" departPos="random">
+        <walk edges="-171279308#0 171279308#1 296573370#1 296573370#0" arrivalPos="64.45"/>
+    </person>
+    <person id="ped57" depart="1910.00" departPos="random">
+        <walk edges="337873122#1 -171279267 171279256 154421019#1 409870911#0" arrivalPos="12.50"/>
+    </person>
+    <person id="ped58" depart="1923.00" departPos="random">
+        <walk edges="153772332 296574027 409870911#0 154421019#1 -244739215#0" arrivalPos="22.68"/>
+    </person>
+    <person id="ped59" depart="1983.00" departPos="random">
+        <walk edges="-296574027 409870911#0 154421019#1 171279256 296573370#1 44813268" arrivalPos="195.65"/>
+    </person>
+    <person id="ped60" depart="2048.00" departPos="random">
+        <walk edges="-171279281 154421019#1 409870911#0 296574027" arrivalPos="17.17"/>
+    </person>
+    <person id="ped61" depart="2056.00" departPos="random">
+        <walk edges="409870911#0 154421019#1 171279256 296573811#1" arrivalPos="16.25"/>
+    </person>
+    <person id="ped62" depart="2071.00" departPos="random">
+        <walk edges="441102441#1 441102441#0 974472856 154421019#1 171279256 -171279267" arrivalPos="15.15"/>
+    </person>
+    <person id="ped63" depart="2158.00" departPos="random">
+        <walk edges="151667779 171279267 296573370#1 296573370#0" arrivalPos="3.64"/>
+    </person>
+    <person id="ped64" depart="2216.00" departPos="random">
+        <walk edges="171279267 171279256 -171279281" arrivalPos="14.65"/>
+    </person>
+    <person id="ped65" depart="2299.00" departPos="random">
+        <walk edges="441102441#1 441102441#0 974472856" arrivalPos="24.27"/>
+    </person>
+    <person id="ped66" depart="2357.00" departPos="random">
+        <walk edges="440992793 153772332 296574027 409870911#0 -974472856" arrivalPos="41.34"/>
+    </person>
+    <person id="ped67" depart="2421.00" departPos="random">
+        <walk edges="-44813268 296573370#1 -44868247" arrivalPos="14.65"/>
+    </person>
+    <person id="ped68" depart="2460.00" departPos="random">
+        <walk edges="-171279281 171279256 -171279308#1 -171279308#0" arrivalPos="82.05"/>
+    </person>
+    <person id="ped69" depart="2468.00" departPos="random">
+        <walk edges="171279308#1 405579615" arrivalPos="34.64"/>
+    </person>
+    <person id="ped70" depart="2499.00" departPos="random">
+        <walk edges="440992793 153772332 296574027 409870911#0 154421019#1 244739215#0" arrivalPos="42.28"/>
+    </person>
+    <person id="ped71" depart="2511.00" departPos="random">
+        <walk edges="440992793 153772332 296574027 409870911#0 -974472856 441102441#0" arrivalPos="3.01"/>
+    </person>
+    <person id="ped72" depart="2548.00" departPos="random">
+        <walk edges="244739184#1 154421019#1 974472856 441102441#0" arrivalPos="0.76"/>
+    </person>
+    <person id="ped73" depart="2571.00" departPos="random">
+        <walk edges="-171279308#0 -171279308#1 244739184#2 244739184#1 154421019#1 409870911#0 296574027 153772332 440992793 44761820" arrivalPos="29.62"/>
+    </person>
+    <person id="ped74" depart="2611.00" departPos="random">
+        <walk edges="-44813268 296573370#1 171279256 -244739215#0 -244739215#1" arrivalPos="33.84"/>
+    </person>
+    <person id="ped75" depart="2614.00" departPos="random">
+        <walk edges="244739184#2 244739184#1 154421019#1 974472856 441102441#0 441102441#1" arrivalPos="15.57"/>
+    </person>
+    <person id="ped76" depart="2698.00" departPos="random">
+        <walk edges="-974472856 409870911#0 296574027 153772332 440992793" arrivalPos="0.88"/>
+    </person>
+    <person id="ped77" depart="2700.00" departPos="random">
+        <walk edges="171279256 154421019#1 974472856" arrivalPos="3.55"/>
+    </person>
+    <person id="ped78" depart="2713.00" departPos="random">
+        <walk edges="535685740 -296574027 409870911#0 154421019#1" arrivalPos="66.92"/>
+    </person>
+    <person id="ped79" depart="2724.00" departPos="random">
+        <walk edges="-44868247 44868247 244739184#2 244739184#1 -244739215#0" arrivalPos="47.39"/>
+    </person>
+    <person id="ped80" depart="2736.00" departPos="random">
+        <walk edges="151667779 -171279267 171279256 154421019#1 -974472856" arrivalPos="12.92"/>
+    </person>
+    <person id="ped81" depart="2778.00" departPos="random">
+        <walk edges="296574027 409870911#0 154421019#1 244739215#0" arrivalPos="28.61"/>
+    </person>
+    <person id="ped82" depart="2796.00" departPos="random">
+        <walk edges="244739215#1 -244739215#0 244739184#1 244739184#2 -171279308#1" arrivalPos="12.91"/>
+    </person>
+    <person id="ped83" depart="2806.00" departPos="random">
+        <walk edges="296574026#0 171279256 -171279267 337873122#1" arrivalPos="81.25"/>
+    </person>
+    <person id="ped84" depart="2848.00" departPos="random">
+        <walk edges="-171279308#1 244739184#2 244739184#1 -244739215#0 -244739215#1" arrivalPos="100.48"/>
+    </person>
+    <person id="ped85" depart="2903.00" departPos="random">
+        <walk edges="244739184#2 171279267" arrivalPos="38.90"/>
+    </person>
+    <person id="ped86" depart="2913.00" departPos="random">
+        <walk edges="171279308#1 -171279308#1" arrivalPos="9.75"/>
+    </person>
+    <person id="ped87" depart="3002.00" departPos="random">
+        <walk edges="171279256 244739184#2 244739184#1" arrivalPos="43.13"/>
+    </person>
+    <person id="ped88" depart="3002.00" departPos="random">
+        <walk edges="-296574027 409870911#0 154421019#1 171279256 -171279267 151667779" arrivalPos="82.10"/>
+    </person>
+    <person id="ped89" depart="3030.00" departPos="random">
+        <walk edges="171279308#0 171279308#1 296573370#1 296573370#0" arrivalPos="54.59"/>
+    </person>
+    <person id="ped90" depart="3049.00" departPos="random">
+        <walk edges="244739215#1 -244739215#0 244739184#1 244739184#2 -44868247" arrivalPos="79.86"/>
+    </person>
+    <person id="ped91" depart="3052.00" departPos="random">
+        <walk edges="440992793 153772332 296574027 409870911#0 154421019#1 171279256 296573370#1 -44813268" arrivalPos="200.07"/>
+    </person>
+    <person id="ped92" depart="3059.00" departPos="random">
+        <walk edges="44813268 296573370#1" arrivalPos="2.15"/>
+    </person>
+    <person id="ped93" depart="3066.00" departPos="random">
+        <walk edges="-171279308#0 -171279308#1 -171279267" arrivalPos="30.21"/>
+    </person>
+    <person id="ped94" depart="3120.00" departPos="random">
+        <walk edges="296574027 409870911#0 -974472856" arrivalPos="4.66"/>
+    </person>
+    <person id="ped95" depart="3212.00" departPos="random">
+        <walk edges="405579615 296573811#1 171279256 154421019#1 974472856" arrivalPos="38.86"/>
+    </person>
+    <person id="ped96" depart="3221.00" departPos="random">
+        <walk edges="151667779 171279267 296573811#1" arrivalPos="15.84"/>
+    </person>
+    <person id="ped97" depart="3243.00" departPos="random">
+        <walk edges="-244739215#1 -244739215#0 244739184#1 244739184#2 -171279308#1 -171279308#0" arrivalPos="424.00"/>
+    </person>
+    <person id="ped98" depart="3246.00" departPos="random">
+        <walk edges="151667779 171279267 171279308#1 171279308#0" arrivalPos="225.82"/>
+    </person>
+    <person id="ped99" depart="3265.00" departPos="random">
+        <walk edges="171279256 171279308#1 405579615" arrivalPos="14.84"/>
+    </person>
+    <person id="ped100" depart="3328.00" departPos="random">
+        <walk edges="974472856 154421019#1 171279256 171279308#1 405579615" arrivalPos="24.81"/>
+    </person>
+    <person id="ped101" depart="3330.00" departPos="random">
+        <walk edges="244739184#1 154421019#1 -974472856" arrivalPos="20.30"/>
+    </person>
+    <person id="ped102" depart="3340.00" departPos="random">
+        <walk edges="44813268 296573370#1 171279256 154421019#1 974472856 441102441#0 441102441#1" arrivalPos="75.32"/>
+    </person>
+    <person id="ped103" depart="3380.00" departPos="random">
+        <walk edges="296574026#0 244739184#1 244739184#2 -44868247" arrivalPos="125.45"/>
+    </person>
+    <person id="ped104" depart="3384.00" departPos="random">
+        <walk edges="-244739215#0 244739215#0 154421019#1" arrivalPos="90.06"/>
+    </person>
+    <person id="ped105" depart="3418.00" departPos="random">
+        <walk edges="441102441#0 974472856 154421019#1 171279256 -171279267 337873122#1" arrivalPos="56.88"/>
+    </person>
+    <person id="ped106" depart="3447.00" departPos="random">
+        <walk edges="296574026#0 171279256" arrivalPos="92.14"/>
+    </person>
+    <person id="ped107" depart="3460.00" departPos="random">
+        <walk edges="171279308#0 171279308#1 296573370#1 -44813268" arrivalPos="70.23"/>
+    </person>
+    <person id="ped108" depart="3470.00" departPos="random">
+        <walk edges="171279308#1 -171279308#1" arrivalPos="13.30"/>
+    </person>
+    <person id="ped109" depart="3471.00" departPos="random">
+        <walk edges="296574026#0 171279256 296573370#1 296573370#0" arrivalPos="13.28"/>
+    </person>
+    <person id="ped110" depart="3498.00" departPos="random">
+        <walk edges="153772332 296574027 409870911#0 154421019#1 -171279281" arrivalPos="24.50"/>
+    </person>
+    <person id="ped111" depart="3533.00" departPos="random">
+        <walk edges="405579615 296573811#1 171279256 154421019#1 409870911#0 296574027 153772332 440992793" arrivalPos="12.42"/>
+    </person>
+</routes>

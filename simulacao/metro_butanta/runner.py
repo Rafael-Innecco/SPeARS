@@ -79,6 +79,9 @@ def run():
     colors = ["\033[31m", "\033[32m", "\033[33m"]
     color_index = 0
 
+    controlled_lanes = getPedestrianLanes()
+    print(f"\033[32m{controlled_lanes}\033[0m")
+
     # main loop. do something every simulation step until no more vehicles are
     # loaded or running
     while traci.simulation.getMinExpectedNumber() > 0:
@@ -92,49 +95,66 @@ def run():
         ]
         edge_list = traci.edge.getIDList()
         tl_list = traci.trafficlight.getIDList()
-        print(f"{colors[color_index]}{vehicle_list}\n{person_prop}\n{tl_list}\n\033[0m")
+        # print(f"{colors[color_index]}{vehicle_list}\n{person_prop}\n{tl_list}\n\033[0m")
         color_index = (color_index + 1) % 3
         # decide wether there is a waiting pedestrian and switch if the green
         # phase for the vehicles exceeds its minimum duration
+
         if not activeRequest:
-            activeRequest = checkWaitingPersons()
+            activeRequest = checkWaitingPersons(controlled_lanes)
 
         if traci.trafficlight.getPhase(TLSID) == VEHICLE_GREEN_PHASE:
-             greenTimeSoFar += 1
-             if greenTimeSoFar > MIN_GREEN_TIME:
-                 # check whether someone has pushed the button
-                 if activeRequest:
-                     draw = random.random()
-                     phase_set = (
-                         VEHICLE_GREEN_PHASE + 1 if draw >= 0.5 else ALT_YELLOW_PHASE
-                     )
-                     # switch to the next phase
-                     traci.trafficlight.setPhase(TLSID, phase_set)
-                     # reset state
-                     activeRequest = False
-                     greenTimeSoFar = 0
+            greenTimeSoFar += 1
+            if greenTimeSoFar > MIN_GREEN_TIME:
+                # check whether someone has pushed the button
+                if activeRequest:
+                    draw = random.random()
+                    phase_set = (
+                        VEHICLE_GREEN_PHASE + 1 if draw >= 0.5 else ALT_YELLOW_PHASE
+                    )
+                    # switch to the next phase
+                    traci.trafficlight.setPhase(TLSID, phase_set)
+                    # reset state
+                    activeRequest = False
+                    greenTimeSoFar = 0
 
     sys.stdout.flush()
     traci.close()
 
 
-def checkWaitingPersons():
+def getPedestrianLanes():
+    # Maybe change this to controlled lanes
+    controlled_links = traci.trafficlight.getControlledLinks(TLSID)
+
+    incoming_pedestrian_lanes = []
+
+    for link in controlled_links:
+        link = link[0]
+        print(link)
+        incoming = link[0]
+        outgoing = link[1]
+        via = link[2]
+
+        incoming_allowed = traci.lane.getAllowed(incoming)
+        print(incoming_allowed)
+
+        if len(incoming_allowed) == 0 or "pedestrian" in incoming_allowed:
+            incoming_pedestrian_lanes.append(incoming)
+
+    return incoming_pedestrian_lanes
+
+
+def checkWaitingPersons(lanes):
     """check whether a person has requested to cross the street"""
-
-    controlled_links = traci.trafficlight.getControlledLinks(TLSID)   
-    print(controlled_links)
-
     # check both sides of the crossing
-    for edge in WALKINGAREAS:
+    for lane in lanes:
+        edge = traci.lane.getEdgeID(lane)
         peds = traci.edge.getLastStepPersonIDs(edge)
         # check who is waiting at the crossing
         # we assume that pedestrians push the button upon
         # standing still for 1s
         for ped in peds:
-            if (
-                traci.person.getWaitingTime(ped) == 1
-                and traci.person.getNextEdge(ped) in CROSSINGS
-            ):
+            if traci.person.getWaitingTime(ped) == 1:
                 numWaiting = traci.trafficlight.getServedPersonCount(
                     TLSID, PEDESTRIAN_GREEN_PHASE
                 )

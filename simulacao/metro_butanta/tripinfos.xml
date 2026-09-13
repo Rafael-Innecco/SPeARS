@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-09-10T20:02:41.340287-03:00 by Eclipse SUMO GUI 1.26.0
+<!-- generated on 2026-09-13T18:14:37.768053-03:00 by Eclipse SUMO GUI v1_27_1+0664-a8633c4e618
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
         <net-file value="osm.net.xml"/>
-        <route-files value="osm.passenger.trips.xml,osm.pedestrian.rou.xml"/>
-        <additional-files value="osm.poly.xml.gz,output.add.xml"/>
+        <route-files value="osm.passenger.trips.xml,elderly.pedestrians.trip.xml,regular.pedestrians.trip.xml,mobility_aid.pedestrians.trip.xml"/>
+        <additional-files value="osm.poly.xml.gz,output.add.xml,custom_types.xml"/>
     </input>
 
     <output>
@@ -31,7 +31,7 @@
     </report>
 
     <traci_server>
-        <remote-port value="34645"/>
+        <remote-port value="36869"/>
     </traci_server>
 
     <gui_only>
@@ -42,372 +42,593 @@
 -->
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
-    <tripinfo id="veh0" depart="0.00" departLane="296574026#0_3" departPos="5.10" departSpeed="14.72" departDelay="0.00" arrival="68.00" arrivalLane="151667779_3" arrivalPos="140.34" arrivalSpeed="14.40" duration="68.00" routeLength="660.40" waitingTime="7.00" waitingCount="2" stopTime="0.00" timeLoss="22.07" rerouteNo="1" devices="tripinfo_veh0 routing_veh0" vType="veh_passenger" speedFactor="1.06" vaporized=""/>
-    <tripinfo id="veh2" depart="39.00" departLane="171279308#0_1" departPos="5.10" departSpeed="15.04" departDelay="0.11" arrival="106.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="13.82" duration="67.00" routeLength="711.28" waitingTime="12.00" waitingCount="1" stopTime="0.00" timeLoss="18.51" rerouteNo="1" devices="tripinfo_veh2 routing_veh2" vType="veh_passenger" speedFactor="1.08" vaporized=""/>
-    <tripinfo id="veh3" depart="59.00" departLane="296574026#0_1" departPos="5.10" departSpeed="14.31" departDelay="0.67" arrival="132.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="13.88" duration="73.00" routeLength="633.50" waitingTime="14.00" waitingCount="2" stopTime="0.00" timeLoss="28.15" rerouteNo="1" devices="tripinfo_veh3 routing_veh3" vType="veh_passenger" speedFactor="1.03" vaporized=""/>
-    <tripinfo id="veh1" depart="20.00" departLane="171279308#0_3" departPos="5.10" departSpeed="13.03" departDelay="0.56" arrival="139.00" arrivalLane="171279281_1" arrivalPos="52.53" arrivalSpeed="12.32" duration="119.00" routeLength="1245.70" waitingTime="5.00" waitingCount="1" stopTime="0.00" timeLoss="21.69" rerouteNo="1" devices="tripinfo_veh1 routing_veh1" vType="veh_passenger" speedFactor="0.94" vaporized=""/>
-    <tripinfo id="veh4" depart="78.00" departLane="171279308#0_1" departPos="5.10" departSpeed="11.54" departDelay="0.22" arrival="148.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="10.83" duration="70.00" routeLength="711.28" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="6.52" rerouteNo="1" devices="tripinfo_veh4 routing_veh4" vType="veh_passenger" speedFactor="0.83" vaporized=""/>
-    <tripinfo id="veh6" depart="117.00" departLane="171279308#1_3" departPos="5.10" departSpeed="0.00" departDelay="0.34" arrival="167.00" arrivalLane="154421019#1_1" arrivalPos="92.70" arrivalSpeed="13.65" duration="50.00" routeLength="402.95" waitingTime="8.00" waitingCount="1" stopTime="0.00" timeLoss="22.18" rerouteNo="1" devices="tripinfo_veh6 routing_veh6" vType="veh_passenger" speedFactor="1.05" vaporized=""/>
-    <tripinfo id="veh8" depart="156.00" departLane="153772332_1" departPos="5.10" departSpeed="0.00" departDelay="0.45" arrival="204.00" arrivalLane="151667779_3" arrivalPos="140.34" arrivalSpeed="12.32" duration="48.00" routeLength="491.54" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="9.07" rerouteNo="1" devices="tripinfo_veh8 routing_veh8" vType="veh_passenger" speedFactor="0.94" vaporized=""/>
-    <personinfo id="ped6" depart="162.00" type="ped_pedestrian" speedFactor="1.12" duration="49.00" waitingTime="0.00" timeLoss="4.81" traveltime="49.00">
-        <walk depart="162.00" departPos="0.00" arrival="211.00" arrivalPos="10.78" duration="49.00" routeLength="68.93" timeLoss="4.81" maxSpeed="1.56" waitingTime="0.00"/>
-    </personinfo>
-    <tripinfo id="veh7" depart="137.00" departLane="535685740_1" departPos="5.10" departSpeed="12.31" departDelay="0.89" arrival="221.00" arrivalLane="244739215#1_1" arrivalPos="163.36" arrivalSpeed="11.85" duration="84.00" routeLength="694.33" waitingTime="12.00" waitingCount="2" stopTime="0.00" timeLoss="26.27" rerouteNo="1" devices="tripinfo_veh7 routing_veh7" vType="veh_passenger" speedFactor="0.89" vaporized=""/>
-    <tripinfo id="veh11" depart="214.00" departLane="296573370#1_3" departPos="5.10" departSpeed="0.00" departDelay="0.11" arrival="274.00" arrivalLane="44868250_1" arrivalPos="70.54" arrivalSpeed="11.89" duration="60.00" routeLength="489.40" waitingTime="3.00" waitingCount="1" stopTime="0.00" timeLoss="15.91" rerouteNo="1" devices="tripinfo_veh11 routing_veh11" vType="veh_passenger" speedFactor="0.86" vaporized=""/>
-    <tripinfo id="veh12" depart="234.00" departLane="244739184#2_1" departPos="5.10" departSpeed="0.00" departDelay="0.67" arrival="280.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="14.98" duration="46.00" routeLength="412.13" waitingTime="8.00" waitingCount="1" stopTime="0.00" timeLoss="17.99" rerouteNo="1" devices="tripinfo_veh12 routing_veh12" vType="veh_passenger" speedFactor="1.09" vaporized=""/>
-    <personinfo id="ped8" depart="215.00" type="ped_pedestrian" speedFactor="0.99" duration="114.00" waitingTime="3.00" timeLoss="14.49" traveltime="114.00">
-        <walk depart="215.00" departPos="0.00" arrival="329.00" arrivalPos="112.06" duration="114.00" routeLength="136.99" timeLoss="14.49" maxSpeed="1.38" waitingTime="3.00"/>
-    </personinfo>
-    <tripinfo id="veh15" depart="292.00" departLane="296574026#0_1" departPos="5.10" departSpeed="13.08" departDelay="0.34" arrival="344.00" arrivalLane="244739215#1_1" arrivalPos="163.36" arrivalSpeed="12.42" duration="52.00" routeLength="434.93" waitingTime="9.00" waitingCount="1" stopTime="0.00" timeLoss="17.24" rerouteNo="1" devices="tripinfo_veh15 routing_veh15" vType="veh_passenger" speedFactor="0.94" vaporized=""/>
-    <tripinfo id="veh14" depart="273.00" departLane="171279308#0_4" departPos="5.10" departSpeed="12.20" departDelay="0.78" arrival="365.00" arrivalLane="244739184#2_3" arrivalPos="158.73" arrivalSpeed="11.85" duration="92.00" routeLength="974.13" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="10.50" rerouteNo="1" devices="tripinfo_veh14 routing_veh14" vType="veh_passenger" speedFactor="0.88" vaporized=""/>
-    <personinfo id="ped3" depart="81.00" type="ped_pedestrian" speedFactor="1.03" duration="291.00" waitingTime="0.00" timeLoss="29.86" traveltime="291.00">
-        <walk depart="81.00" departPos="0.00" arrival="372.00" arrivalPos="112.06" duration="291.00" routeLength="372.23" timeLoss="29.86" maxSpeed="1.43" waitingTime="0.00"/>
-    </personinfo>
-    <personinfo id="ped1" depart="27.00" type="ped_pedestrian" speedFactor="1.01" duration="360.00" waitingTime="22.00" timeLoss="58.97" traveltime="360.00">
-        <walk depart="27.00" departPos="0.00" arrival="387.00" arrivalPos="7.26" duration="360.00" routeLength="422.45" timeLoss="58.97" maxSpeed="1.40" waitingTime="22.00"/>
-    </personinfo>
-    <tripinfo id="veh16" depart="312.00" departLane="171279308#0_4" departPos="5.10" departSpeed="13.00" departDelay="0.89" arrival="406.00" arrivalLane="44868250_1" arrivalPos="70.54" arrivalSpeed="12.66" duration="94.00" routeLength="881.68" waitingTime="12.00" waitingCount="1" stopTime="0.00" timeLoss="23.60" rerouteNo="1" devices="tripinfo_veh16 routing_veh16" vType="veh_passenger" speedFactor="0.94" vaporized=""/>
-    <tripinfo id="veh18" depart="350.00" departLane="171279308#0_1" departPos="5.10" departSpeed="16.09" departDelay="0.01" arrival="425.00" arrivalLane="151667779_1" arrivalPos="140.34" arrivalSpeed="14.96" duration="75.00" routeLength="778.10" waitingTime="11.00" waitingCount="2" stopTime="0.00" timeLoss="26.22" rerouteNo="1" devices="tripinfo_veh18 routing_veh18" vType="veh_passenger" speedFactor="1.16" vaporized=""/>
-    <personinfo id="ped9" depart="242.00" type="ped_pedestrian" speedFactor="0.93" duration="215.00" waitingTime="30.00" timeLoss="50.01" traveltime="215.00">
-        <walk depart="242.00" departPos="0.00" arrival="457.00" arrivalPos="26.12" duration="215.00" routeLength="212.38" timeLoss="50.01" maxSpeed="1.29" waitingTime="30.00"/>
-    </personinfo>
-    <tripinfo id="veh19" depart="370.00" departLane="171279308#0_4" departPos="5.10" departSpeed="14.14" departDelay="0.56" arrival="462.00" arrivalLane="244739184#1_3" arrivalPos="52.25" arrivalSpeed="14.10" duration="92.00" routeLength="805.91" waitingTime="18.00" waitingCount="2" stopTime="0.00" timeLoss="32.98" rerouteNo="1" devices="tripinfo_veh19 routing_veh19" vType="veh_passenger" speedFactor="1.02" vaporized=""/>
-    <tripinfo id="veh22" depart="428.00" departLane="296574026#0_1" departPos="5.10" departSpeed="13.54" departDelay="0.23" arrival="467.00" arrivalLane="244739215#1_1" arrivalPos="163.36" arrivalSpeed="12.46" duration="39.00" routeLength="434.93" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="5.59" rerouteNo="1" devices="tripinfo_veh22 routing_veh22" vType="veh_passenger" speedFactor="0.97" vaporized=""/>
-    <tripinfo id="veh20" depart="389.00" departLane="171279308#0_4" departPos="5.10" departSpeed="14.03" departDelay="0.12" arrival="468.00" arrivalLane="44868250_1" arrivalPos="70.54" arrivalSpeed="13.37" duration="79.00" routeLength="881.68" waitingTime="3.00" waitingCount="1" stopTime="0.00" timeLoss="13.94" rerouteNo="1" devices="tripinfo_veh20 routing_veh20" vType="veh_passenger" speedFactor="1.01" vaporized=""/>
-    <tripinfo id="veh23" depart="448.00" departLane="171279308#0_1" departPos="5.10" departSpeed="12.36" departDelay="0.78" arrival="489.00" arrivalLane="171279308#1_1" arrivalPos="19.02" arrivalSpeed="11.19" duration="41.00" routeLength="478.40" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="2.20" rerouteNo="0" devices="tripinfo_veh23 routing_veh23" vType="veh_passenger" speedFactor="0.89" vaporized=""/>
-    <tripinfo id="veh25" depart="487.00" departLane="153772332_1" departPos="5.10" departSpeed="0.00" departDelay="0.90" arrival="540.00" arrivalLane="151667779_3" arrivalPos="140.34" arrivalSpeed="12.47" duration="53.00" routeLength="491.54" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="14.05" rerouteNo="1" devices="tripinfo_veh25 routing_veh25" vType="veh_passenger" speedFactor="0.93" vaporized=""/>
-    <tripinfo id="veh24" depart="467.00" departLane="535685740_1" departPos="5.10" departSpeed="15.72" departDelay="0.34" arrival="541.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="15.26" duration="74.00" routeLength="873.81" waitingTime="1.00" waitingCount="1" stopTime="0.00" timeLoss="17.38" rerouteNo="1" devices="tripinfo_veh24 routing_veh24" vType="veh_passenger" speedFactor="1.13" vaporized=""/>
-    <tripinfo id="veh27" depart="525.00" departLane="153729961_1" departPos="5.10" departSpeed="0.00" departDelay="0.01" arrival="565.00" arrivalLane="244739215#1_1" arrivalPos="163.36" arrivalSpeed="14.83" duration="40.00" routeLength="417.10" waitingTime="3.00" waitingCount="1" stopTime="0.00" timeLoss="13.99" rerouteNo="1" devices="tripinfo_veh27 routing_veh27" vType="veh_passenger" speedFactor="1.15" vaporized=""/>
-    <tripinfo id="veh26" depart="506.00" departLane="409870911#0_1" departPos="5.10" departSpeed="0.00" departDelay="0.45" arrival="566.00" arrivalLane="244739215#1_2" arrivalPos="163.36" arrivalSpeed="15.11" duration="60.00" routeLength="695.19" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="14.95" rerouteNo="1" devices="tripinfo_veh26 routing_veh26" vType="veh_passenger" speedFactor="1.18" vaporized=""/>
-    <personinfo id="ped18" depart="484.00" type="ped_pedestrian" speedFactor="1.10" duration="132.00" waitingTime="0.00" timeLoss="10.14" traveltime="132.00">
-        <walk depart="484.00" departPos="0.00" arrival="616.00" arrivalPos="4.43" duration="132.00" routeLength="186.57" timeLoss="10.14" maxSpeed="1.53" waitingTime="0.00"/>
-    </personinfo>
-    <personinfo id="ped11" depart="296.00" type="ped_pedestrian" speedFactor="0.83" duration="339.00" waitingTime="8.00" timeLoss="41.61" traveltime="339.00">
-        <walk depart="296.00" departPos="0.00" arrival="635.00" arrivalPos="35.27" duration="339.00" routeLength="341.04" timeLoss="41.61" maxSpeed="1.15" waitingTime="8.00"/>
-    </personinfo>
-    <tripinfo id="veh28" depart="545.00" departLane="535685740_1" departPos="5.10" departSpeed="13.96" departDelay="0.56" arrival="654.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="13.31" duration="109.00" routeLength="873.81" waitingTime="23.00" waitingCount="2" stopTime="0.00" timeLoss="45.07" rerouteNo="1" devices="tripinfo_veh28 routing_veh28" vType="veh_passenger" speedFactor="1.01" vaporized=""/>
-    <tripinfo id="veh30" depart="584.00" departLane="296574027_1" departPos="5.10" departSpeed="0.00" departDelay="0.68" arrival="689.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="16.11" duration="105.00" routeLength="843.19" waitingTime="28.00" waitingCount="3" stopTime="0.00" timeLoss="51.66" rerouteNo="1" devices="tripinfo_veh30 routing_veh30" vType="veh_passenger" speedFactor="1.17" vaporized=""/>
-    <tripinfo id="veh33" depart="642.00" departLane="296573370#0_3" departPos="5.10" departSpeed="13.52" departDelay="0.34" arrival="714.00" arrivalLane="44868250_1" arrivalPos="70.54" arrivalSpeed="13.01" duration="72.00" routeLength="634.47" waitingTime="8.00" waitingCount="2" stopTime="0.00" timeLoss="21.71" rerouteNo="1" devices="tripinfo_veh33 routing_veh33" vType="veh_passenger" speedFactor="0.97" vaporized=""/>
-    <tripinfo id="veh32" depart="623.00" departLane="154421019#1_1" departPos="5.10" departSpeed="0.00" departDelay="0.79" arrival="715.00" arrivalLane="244739215#1_1" arrivalPos="163.36" arrivalSpeed="14.15" duration="92.00" routeLength="799.30" waitingTime="15.00" waitingCount="3" stopTime="0.00" timeLoss="33.63" rerouteNo="1" devices="tripinfo_veh32 routing_veh32" vType="veh_passenger" speedFactor="1.02" vaporized=""/>
-    <tripinfo id="veh35" depart="681.00" departLane="296573370#0_1" departPos="5.10" departSpeed="16.39" departDelay="0.45" arrival="726.00" arrivalLane="171279256_1" arrivalPos="224.13" arrivalSpeed="15.89" duration="45.00" routeLength="493.35" waitingTime="8.00" waitingCount="1" stopTime="0.00" timeLoss="14.67" rerouteNo="1" devices="tripinfo_veh35 routing_veh35" vType="veh_passenger" speedFactor="1.18" vaporized=""/>
-    <tripinfo id="veh31" depart="603.00" departLane="171279308#0_3" departPos="5.10" departSpeed="13.82" departDelay="0.23" arrival="730.00" arrivalLane="337873123_0" arrivalPos="2.96" arrivalSpeed="5.83" duration="127.00" routeLength="1153.72" waitingTime="15.00" waitingCount="5" stopTime="0.00" timeLoss="41.95" rerouteNo="1" devices="tripinfo_veh31 routing_veh31" vType="veh_passenger" speedFactor="0.99" vaporized=""/>
-    <personinfo id="ped22" depart="591.00" type="ped_pedestrian" speedFactor="1.03" duration="163.00" waitingTime="16.00" timeLoss="33.13" traveltime="163.00">
-        <walk depart="591.00" departPos="0.00" arrival="754.00" arrivalPos="112.06" duration="163.00" routeLength="185.86" timeLoss="33.13" maxSpeed="1.43" waitingTime="16.00"/>
-    </personinfo>
-    <personinfo id="ped17" depart="457.00" type="ped_pedestrian" speedFactor="0.95" duration="342.00" waitingTime="11.00" timeLoss="43.56" traveltime="342.00">
-        <walk depart="457.00" departPos="0.00" arrival="799.00" arrivalPos="45.13" duration="342.00" routeLength="393.28" timeLoss="43.56" maxSpeed="1.32" waitingTime="11.00"/>
-    </personinfo>
-    <personinfo id="ped5" depart="135.00" type="ped_pedestrian" speedFactor="1.05" duration="685.00" waitingTime="18.00" timeLoss="87.24" traveltime="685.00">
-        <walk depart="135.00" departPos="0.00" arrival="820.00" arrivalPos="62.79" duration="685.00" routeLength="869.33" timeLoss="87.24" maxSpeed="1.45" waitingTime="18.00"/>
-    </personinfo>
-    <tripinfo id="veh37" depart="720.00" departLane="-44813268_1" departPos="5.10" departSpeed="0.00" departDelay="0.57" arrival="825.00" arrivalLane="244739215#0_4" arrivalPos="134.71" arrivalSpeed="13.44" duration="105.00" routeLength="933.05" waitingTime="14.00" waitingCount="2" stopTime="0.00" timeLoss="37.44" rerouteNo="1" devices="tripinfo_veh37 routing_veh37" vType="veh_passenger" speedFactor="1.04" vaporized=""/>
-    <tripinfo id="veh39" depart="759.00" departLane="171279308#0_1" departPos="5.10" departSpeed="14.49" departDelay="0.68" arrival="825.00" arrivalLane="151667779_1" arrivalPos="140.34" arrivalSpeed="14.26" duration="66.00" routeLength="778.10" waitingTime="3.00" waitingCount="1" stopTime="0.00" timeLoss="11.68" rerouteNo="1" devices="tripinfo_veh39 routing_veh39" vType="veh_passenger" speedFactor="1.04" vaporized=""/>
-    <tripinfo id="veh36" depart="700.00" departLane="171279308#0_3" departPos="5.10" departSpeed="15.17" departDelay="0.01" arrival="843.00" arrivalLane="337873123_0" arrivalPos="2.96" arrivalSpeed="7.46" duration="143.00" routeLength="1153.72" waitingTime="35.00" waitingCount="5" stopTime="0.00" timeLoss="65.09" rerouteNo="1" devices="tripinfo_veh36 routing_veh36" vType="veh_passenger" speedFactor="1.09" vaporized=""/>
-    <tripinfo id="veh41" depart="798.00" departLane="153772332_1" departPos="5.10" departSpeed="0.00" departDelay="0.79" arrival="860.00" arrivalLane="296573811#1_2" arrivalPos="25.33" arrivalSpeed="14.27" duration="62.00" routeLength="546.07" waitingTime="7.00" waitingCount="1" stopTime="0.00" timeLoss="24.41" rerouteNo="1" devices="tripinfo_veh41 routing_veh41" vType="veh_passenger" speedFactor="1.09" vaporized=""/>
-    <personinfo id="ped15" depart="403.00" type="ped_pedestrian" speedFactor="0.92" duration="490.00" waitingTime="18.00" timeLoss="65.37" traveltime="490.00">
-        <walk depart="403.00" departPos="0.00" arrival="893.00" arrivalPos="229.22" duration="490.00" routeLength="540.93" timeLoss="65.37" maxSpeed="1.27" waitingTime="18.00"/>
-    </personinfo>
-    <personinfo id="ped14" depart="376.00" type="ped_pedestrian" speedFactor="0.87" duration="525.00" waitingTime="23.00" timeLoss="75.67" traveltime="525.00">
-        <walk depart="376.00" departPos="0.00" arrival="901.00" arrivalPos="43.10" duration="525.00" routeLength="544.57" timeLoss="75.67" maxSpeed="1.21" waitingTime="23.00"/>
-    </personinfo>
-    <tripinfo id="veh42" depart="817.00" departLane="296573370#0_1" departPos="5.10" departSpeed="13.85" departDelay="0.35" arrival="947.00" arrivalLane="171279281_1" arrivalPos="52.53" arrivalSpeed="13.49" duration="130.00" routeLength="994.67" waitingTime="31.00" waitingCount="4" stopTime="0.00" timeLoss="55.78" rerouteNo="1" devices="tripinfo_veh42 routing_veh42" vType="veh_passenger" speedFactor="1.00" vaporized=""/>
-    <tripinfo id="veh44" depart="856.00" departLane="171279308#0_4" departPos="5.10" departSpeed="12.51" departDelay="0.46" arrival="959.00" arrivalLane="244739215#0_4" arrivalPos="134.71" arrivalSpeed="11.79" duration="103.00" routeLength="900.08" waitingTime="13.00" waitingCount="2" stopTime="0.00" timeLoss="29.57" rerouteNo="1" devices="tripinfo_veh44 routing_veh44" vType="veh_passenger" speedFactor="0.90" vaporized=""/>
-    <tripinfo id="veh46" depart="895.00" departLane="171279308#0_4" departPos="5.10" departSpeed="12.49" departDelay="0.57" arrival="967.00" arrivalLane="44868247_1" arrivalPos="218.69" arrivalSpeed="11.68" duration="72.00" routeLength="736.41" waitingTime="2.00" waitingCount="1" stopTime="0.00" timeLoss="11.86" rerouteNo="1" devices="tripinfo_veh46 routing_veh46" vType="veh_passenger" speedFactor="0.90" vaporized=""/>
-    <tripinfo id="veh47" depart="914.00" departLane="171279308#0_3" departPos="5.10" departSpeed="15.87" departDelay="0.12" arrival="981.00" arrivalLane="409870911#0_2" arrivalPos="21.55" arrivalSpeed="14.73" duration="67.00" routeLength="900.39" waitingTime="1.00" waitingCount="1" stopTime="0.00" timeLoss="10.00" rerouteNo="1" devices="tripinfo_veh47 routing_veh47" vType="veh_passenger" speedFactor="1.14" vaporized=""/>
-    <personinfo id="ped27" depart="726.00" type="ped_pedestrian" speedFactor="0.85" duration="283.00" waitingTime="19.00" timeLoss="48.95" traveltime="283.00">
-        <walk depart="726.00" departPos="0.00" arrival="1009.00" arrivalPos="81.68" duration="283.00" routeLength="277.91" timeLoss="48.95" maxSpeed="1.19" waitingTime="19.00"/>
-    </personinfo>
-    <tripinfo id="veh49" depart="953.00" departLane="535685740_1" departPos="5.10" departSpeed="13.47" departDelay="0.24" arrival="1027.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="12.78" duration="74.00" routeLength="873.81" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="7.42" rerouteNo="1" devices="tripinfo_veh49 routing_veh49" vType="veh_passenger" speedFactor="0.97" vaporized=""/>
-    <tripinfo id="veh45" depart="875.00" departLane="171279308#0_3" departPos="5.10" departSpeed="12.18" departDelay="0.01" arrival="1031.00" arrivalLane="171279281_1" arrivalPos="52.53" arrivalSpeed="11.24" duration="156.00" routeLength="1245.70" waitingTime="26.00" waitingCount="3" stopTime="0.00" timeLoss="51.26" rerouteNo="1" devices="tripinfo_veh45 routing_veh45" vType="veh_passenger" speedFactor="0.88" vaporized=""/>
-    <personinfo id="ped25" depart="672.00" type="ped_pedestrian" speedFactor="0.96" duration="364.00" waitingTime="4.00" timeLoss="41.35" traveltime="364.00">
-        <walk depart="672.00" departPos="0.00" arrival="1036.00" arrivalPos="26.12" duration="364.00" routeLength="428.91" timeLoss="41.35" maxSpeed="1.33" waitingTime="4.00"/>
-    </personinfo>
-    <tripinfo id="veh48" depart="934.00" departLane="171279308#0_4" departPos="5.10" departSpeed="14.22" departDelay="0.68" arrival="1036.00" arrivalLane="153772332_1" arrivalPos="14.53" arrivalSpeed="9.65" duration="102.00" routeLength="1027.65" waitingTime="12.00" waitingCount="2" stopTime="0.00" timeLoss="28.29" rerouteNo="1" devices="tripinfo_veh48 routing_veh48" vType="veh_passenger" speedFactor="1.02" vaporized=""/>
-    <personinfo id="ped26" depart="699.00" type="ped_pedestrian" speedFactor="0.85" duration="344.00" waitingTime="43.00" timeLoss="74.77" traveltime="344.00">
-        <walk depart="699.00" departPos="0.00" arrival="1043.00" arrivalPos="9.51" duration="344.00" routeLength="317.99" timeLoss="74.77" maxSpeed="1.18" waitingTime="43.00"/>
-    </personinfo>
-    <tripinfo id="veh51" depart="992.00" departLane="440992793_1" departPos="5.10" departSpeed="0.00" departDelay="0.35" arrival="1057.00" arrivalLane="171279267_4" arrivalPos="99.82" arrivalSpeed="13.91" duration="65.00" routeLength="557.15" waitingTime="3.00" waitingCount="1" stopTime="0.00" timeLoss="25.07" rerouteNo="1" devices="tripinfo_veh51 routing_veh51" vType="veh_passenger" speedFactor="1.08" vaporized=""/>
-    <tripinfo id="veh54" depart="1050.00" departLane="244739215#0_1" departPos="5.10" departSpeed="0.00" departDelay="0.02" arrival="1076.00" arrivalLane="244739215#1_1" arrivalPos="163.36" arrivalSpeed="12.43" duration="26.00" routeLength="296.97" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="4.01" rerouteNo="0" devices="tripinfo_veh54 routing_veh54" vType="veh_passenger" speedFactor="0.99" vaporized=""/>
-    <tripinfo id="veh53" depart="1031.00" departLane="535685740_1" departPos="5.10" departSpeed="14.11" departDelay="0.46" arrival="1085.00" arrivalLane="151667779_3" arrivalPos="140.34" arrivalSpeed="13.29" duration="54.00" routeLength="624.96" waitingTime="1.00" waitingCount="1" stopTime="0.00" timeLoss="8.45" rerouteNo="1" devices="tripinfo_veh53 routing_veh53" vType="veh_passenger" speedFactor="1.02" vaporized=""/>
-    <tripinfo id="veh52" depart="1012.00" departLane="154421019#1_1" departPos="5.10" departSpeed="0.00" departDelay="0.90" arrival="1110.00" arrivalLane="244739215#1_1" arrivalPos="163.36" arrivalSpeed="14.55" duration="98.00" routeLength="799.30" waitingTime="16.00" waitingCount="3" stopTime="0.00" timeLoss="43.98" rerouteNo="1" devices="tripinfo_veh52 routing_veh52" vType="veh_passenger" speedFactor="1.12" vaporized=""/>
-    <tripinfo id="veh55" depart="1070.00" departLane="171279281_1" departPos="5.10" departSpeed="0.00" departDelay="0.57" arrival="1113.00" arrivalLane="244739215#1_1" arrivalPos="163.36" arrivalSpeed="12.03" duration="43.00" routeLength="380.86" waitingTime="3.00" waitingCount="1" stopTime="0.00" timeLoss="13.76" rerouteNo="1" devices="tripinfo_veh55 routing_veh55" vType="veh_passenger" speedFactor="0.94" vaporized=""/>
-    <personinfo id="ped33" depart="887.00" type="ped_pedestrian" speedFactor="1.00" duration="231.00" waitingTime="38.00" timeLoss="61.08" traveltime="231.00">
-        <walk depart="887.00" departPos="0.00" arrival="1118.00" arrivalPos="35.27" duration="231.00" routeLength="235.05" timeLoss="61.08" maxSpeed="1.38" waitingTime="38.00"/>
-    </personinfo>
-    <personinfo id="ped29" depart="779.00" type="ped_pedestrian" speedFactor="1.02" duration="339.00" waitingTime="41.00" timeLoss="71.49" traveltime="339.00">
-        <walk depart="779.00" departPos="0.00" arrival="1118.00" arrivalPos="26.27" duration="339.00" routeLength="377.79" timeLoss="71.49" maxSpeed="1.41" waitingTime="41.00"/>
-    </personinfo>
-    <tripinfo id="veh57" depart="1109.00" departLane="296573370#1_1" departPos="5.10" departSpeed="0.00" departDelay="0.68" arrival="1141.00" arrivalLane="151667779_1" arrivalPos="140.34" arrivalSpeed="13.95" duration="32.00" routeLength="367.08" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="5.80" rerouteNo="1" devices="tripinfo_veh57 routing_veh57" vType="veh_passenger" speedFactor="1.02" vaporized=""/>
-    <tripinfo id="veh56" depart="1089.00" departLane="171279308#0_4" departPos="5.10" departSpeed="12.26" departDelay="0.13" arrival="1155.00" arrivalLane="44868247_1" arrivalPos="218.69" arrivalSpeed="11.13" duration="66.00" routeLength="736.41" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="4.67" rerouteNo="1" devices="tripinfo_veh56 routing_veh56" vType="veh_passenger" speedFactor="0.88" vaporized=""/>
-    <personinfo id="ped28" depart="752.00" type="ped_pedestrian" speedFactor="1.17" duration="451.00" waitingTime="9.00" timeLoss="54.81" traveltime="451.00">
-        <walk depart="752.00" departPos="0.00" arrival="1203.00" arrivalPos="17.45" duration="451.00" routeLength="643.21" timeLoss="54.81" maxSpeed="1.62" waitingTime="9.00"/>
-    </personinfo>
-    <personinfo id="ped36" depart="967.00" type="ped_pedestrian" speedFactor="0.91" duration="242.00" waitingTime="0.00" timeLoss="24.89" traveltime="242.00">
-        <walk depart="967.00" departPos="0.00" arrival="1209.00" arrivalPos="229.22" duration="242.00" routeLength="275.79" timeLoss="24.89" maxSpeed="1.27" waitingTime="0.00"/>
-    </personinfo>
-    <tripinfo id="veh58" depart="1128.00" departLane="535685740_1" departPos="5.10" departSpeed="13.51" departDelay="0.24" arrival="1212.00" arrivalLane="44868247_1" arrivalPos="218.69" arrivalSpeed="12.45" duration="84.00" routeLength="857.36" waitingTime="5.00" waitingCount="1" stopTime="0.00" timeLoss="17.65" rerouteNo="1" devices="tripinfo_veh58 routing_veh58" vType="veh_passenger" speedFactor="0.97" vaporized=""/>
-    <personinfo id="ped31" depart="833.00" type="ped_pedestrian" speedFactor="1.00" duration="403.00" waitingTime="22.00" timeLoss="63.36" traveltime="403.00">
-        <walk depart="833.00" departPos="0.00" arrival="1236.00" arrivalPos="22.19" duration="403.00" routeLength="473.24" timeLoss="63.36" maxSpeed="1.39" waitingTime="22.00"/>
-    </personinfo>
-    <tripinfo id="veh62" depart="1206.00" departLane="296573370#0_3" departPos="5.10" departSpeed="14.66" departDelay="0.46" arrival="1275.00" arrivalLane="244739215#1_4" arrivalPos="163.36" arrivalSpeed="13.80" duration="69.00" routeLength="820.23" waitingTime="1.00" waitingCount="1" stopTime="0.00" timeLoss="11.95" rerouteNo="1" devices="tripinfo_veh62 routing_veh62" vType="veh_passenger" speedFactor="1.06" vaporized=""/>
-    <tripinfo id="veh60" depart="1167.00" departLane="296573370#0_1" departPos="5.10" departSpeed="13.06" departDelay="0.35" arrival="1286.00" arrivalLane="171279281_1" arrivalPos="52.53" arrivalSpeed="12.75" duration="119.00" routeLength="994.67" waitingTime="13.00" waitingCount="4" stopTime="0.00" timeLoss="40.45" rerouteNo="1" devices="tripinfo_veh60 routing_veh60" vType="veh_passenger" speedFactor="0.94" vaporized=""/>
-    <personinfo id="ped30" depart="806.00" type="ped_pedestrian" speedFactor="1.10" duration="516.00" waitingTime="13.00" timeLoss="65.20" traveltime="516.00">
-        <walk depart="806.00" departPos="0.00" arrival="1322.00" arrivalPos="9.51" duration="516.00" routeLength="686.09" timeLoss="65.20" maxSpeed="1.52" waitingTime="13.00"/>
-    </personinfo>
-    <tripinfo id="veh65" depart="1264.00" departLane="-44868250_1" departPos="5.10" departSpeed="13.68" departDelay="0.13" arrival="1323.00" arrivalLane="296573811#2_2" arrivalPos="188.10" arrivalSpeed="12.99" duration="59.00" routeLength="491.72" waitingTime="11.00" waitingCount="2" stopTime="0.00" timeLoss="21.97" rerouteNo="1" devices="tripinfo_veh65 routing_veh65" vType="veh_passenger" speedFactor="0.98" vaporized=""/>
-    <tripinfo id="veh63" depart="1225.00" departLane="535685740_1" departPos="5.10" departSpeed="13.27" departDelay="0.02" arrival="1324.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="12.51" duration="99.00" routeLength="873.81" waitingTime="14.00" waitingCount="1" stopTime="0.00" timeLoss="30.93" rerouteNo="1" devices="tripinfo_veh63 routing_veh63" vType="veh_passenger" speedFactor="0.96" vaporized=""/>
-    <tripinfo id="veh68" depart="1323.00" departLane="296573370#0_3" departPos="5.10" departSpeed="13.43" departDelay="0.80" arrival="1380.00" arrivalLane="44868250_1" arrivalPos="70.54" arrivalSpeed="12.26" duration="57.00" routeLength="634.47" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="7.25" rerouteNo="1" devices="tripinfo_veh68 routing_veh68" vType="veh_passenger" speedFactor="0.97" vaporized=""/>
-    <tripinfo id="veh66" depart="1284.00" departLane="171279308#0_3" departPos="5.10" departSpeed="14.34" departDelay="0.69" arrival="1393.00" arrivalLane="153729961_1" arrivalPos="30.06" arrivalSpeed="13.80" duration="109.00" routeLength="1186.99" waitingTime="8.00" waitingCount="2" stopTime="0.00" timeLoss="23.26" rerouteNo="1" devices="tripinfo_veh66 routing_veh66" vType="veh_passenger" speedFactor="1.03" vaporized=""/>
-    <personinfo id="ped46" depart="1236.00" type="ped_pedestrian" speedFactor="1.03" duration="183.00" waitingTime="48.00" timeLoss="62.03" traveltime="183.00">
-        <walk depart="1236.00" departPos="0.00" arrival="1419.00" arrivalPos="109.34" duration="183.00" routeLength="173.81" timeLoss="62.03" maxSpeed="1.44" waitingTime="48.00"/>
-    </personinfo>
-    <personinfo id="ped34" depart="914.00" type="ped_pedestrian" speedFactor="0.91" duration="509.00" waitingTime="36.00" timeLoss="82.47" traveltime="509.00">
-        <walk depart="914.00" departPos="0.00" arrival="1423.00" arrivalPos="4.43" duration="509.00" routeLength="537.19" timeLoss="82.47" maxSpeed="1.26" waitingTime="36.00"/>
-    </personinfo>
-    <personinfo id="ped40" depart="1075.00" type="ped_pedestrian" speedFactor="1.04" duration="349.00" waitingTime="8.00" timeLoss="44.74" traveltime="349.00">
-        <walk depart="1075.00" departPos="0.00" arrival="1424.00" arrivalPos="12.66" duration="349.00" routeLength="439.48" timeLoss="44.74" maxSpeed="1.44" waitingTime="8.00"/>
-    </personinfo>
-    <personinfo id="ped21" depart="564.00" type="ped_pedestrian" speedFactor="0.90" duration="861.00" waitingTime="18.00" timeLoss="104.88" traveltime="861.00">
-        <walk depart="564.00" departPos="0.00" arrival="1425.00" arrivalPos="229.17" duration="861.00" routeLength="945.78" timeLoss="104.88" maxSpeed="1.25" waitingTime="18.00"/>
-    </personinfo>
-    <tripinfo id="veh67" depart="1303.00" departLane="296574026#0_3" departPos="5.10" departSpeed="13.64" departDelay="0.24" arrival="1438.00" arrivalLane="337873122#1_1" arrivalPos="191.97" arrivalSpeed="12.84" duration="135.00" routeLength="1217.36" waitingTime="16.00" waitingCount="4" stopTime="0.00" timeLoss="42.70" rerouteNo="1" devices="tripinfo_veh67 routing_veh67" vType="veh_passenger" speedFactor="0.98" vaporized=""/>
-    <tripinfo id="veh70" depart="1362.00" departLane="171279308#0_4" departPos="5.10" departSpeed="15.94" departDelay="0.91" arrival="1450.00" arrivalLane="244739215#1_4" arrivalPos="163.36" arrivalSpeed="15.60" duration="88.00" routeLength="1067.44" waitingTime="10.00" waitingCount="1" stopTime="0.00" timeLoss="20.45" rerouteNo="1" devices="tripinfo_veh70 routing_veh70" vType="veh_passenger" speedFactor="1.15" vaporized=""/>
-    <tripinfo id="veh72" depart="1400.00" departLane="171279308#0_4" departPos="5.10" departSpeed="13.56" departDelay="0.02" arrival="1460.00" arrivalLane="44868247_1" arrivalPos="218.69" arrivalSpeed="12.70" duration="60.00" routeLength="736.41" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="4.91" rerouteNo="1" devices="tripinfo_veh72 routing_veh72" vType="veh_passenger" speedFactor="0.98" vaporized=""/>
-    <personinfo id="ped47" depart="1263.00" type="ped_pedestrian" speedFactor="1.00" duration="203.00" waitingTime="0.00" timeLoss="-4.10" traveltime="203.00">
-        <walk depart="1263.00" departPos="0.00" arrival="1466.00" arrivalPos="44.83" duration="203.00" routeLength="287.09" timeLoss="-4.10" maxSpeed="1.39" waitingTime="0.00"/>
-    </personinfo>
-    <personinfo id="ped50" depart="1343.00" type="ped_pedestrian" speedFactor="0.89" duration="135.00" waitingTime="0.00" timeLoss="16.42" traveltime="135.00">
-        <walk depart="1343.00" departPos="0.00" arrival="1478.00" arrivalPos="9.51" duration="135.00" routeLength="146.88" timeLoss="16.42" maxSpeed="1.24" waitingTime="0.00"/>
-    </personinfo>
-    <tripinfo id="veh73" depart="1420.00" departLane="296574026#0_3" departPos="5.10" departSpeed="13.91" departDelay="0.58" arrival="1478.00" arrivalLane="151667779_4" arrivalPos="140.34" arrivalSpeed="13.90" duration="58.00" routeLength="660.40" waitingTime="1.00" waitingCount="1" stopTime="0.00" timeLoss="9.42" rerouteNo="1" devices="tripinfo_veh73 routing_veh73" vType="veh_passenger" speedFactor="1.00" vaporized=""/>
-    <tripinfo id="veh74" depart="1439.00" departLane="44761820_1" departPos="5.10" departSpeed="0.00" departDelay="0.13" arrival="1497.00" arrivalLane="244739184#2_2" arrivalPos="158.73" arrivalSpeed="14.13" duration="58.00" routeLength="404.78" waitingTime="12.00" waitingCount="2" stopTime="0.00" timeLoss="28.47" rerouteNo="1" devices="tripinfo_veh74 routing_veh74" vType="veh_passenger" speedFactor="1.04" vaporized=""/>
-    <tripinfo id="veh75" depart="1459.00" departLane="154421019#1_1" departPos="5.10" departSpeed="0.00" departDelay="0.69" arrival="1552.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="13.48" duration="93.00" routeLength="978.78" waitingTime="1.00" waitingCount="1" stopTime="0.00" timeLoss="19.72" rerouteNo="1" devices="tripinfo_veh75 routing_veh75" vType="veh_passenger" speedFactor="1.01" vaporized=""/>
-    <tripinfo id="veh78" depart="1517.00" departLane="296573370#0_3" departPos="5.10" departSpeed="14.68" departDelay="0.36" arrival="1571.00" arrivalLane="244739184#1_3" arrivalPos="52.25" arrivalSpeed="14.34" duration="54.00" routeLength="554.88" waitingTime="6.00" waitingCount="1" stopTime="0.00" timeLoss="15.08" rerouteNo="1" devices="tripinfo_veh78 routing_veh78" vType="veh_passenger" speedFactor="1.06" vaporized=""/>
-    <tripinfo id="veh76" depart="1478.00" departLane="171279308#0_3" departPos="5.10" departSpeed="14.20" departDelay="0.24" arrival="1583.00" arrivalLane="296574027_1" arrivalPos="93.65" arrivalSpeed="13.90" duration="105.00" routeLength="1003.97" waitingTime="21.00" waitingCount="1" stopTime="0.00" timeLoss="33.12" rerouteNo="1" devices="tripinfo_veh76 routing_veh76" vType="veh_passenger" speedFactor="1.02" vaporized=""/>
-    <tripinfo id="veh77" depart="1498.00" departLane="296573370#0_3" departPos="5.10" departSpeed="14.12" departDelay="0.80" arrival="1622.00" arrivalLane="44868247_1" arrivalPos="218.69" arrivalSpeed="12.98" duration="124.00" routeLength="968.97" waitingTime="33.00" waitingCount="3" stopTime="0.00" timeLoss="52.43" rerouteNo="1" devices="tripinfo_veh77 routing_veh77" vType="veh_passenger" speedFactor="1.02" vaporized=""/>
-    <tripinfo id="veh80" depart="1556.00" departLane="345309747#1_4" departPos="5.10" departSpeed="0.00" departDelay="0.47" arrival="1622.00" arrivalLane="296573811#2_2" arrivalPos="188.10" arrivalSpeed="13.81" duration="66.00" routeLength="654.20" waitingTime="6.00" waitingCount="1" stopTime="0.00" timeLoss="17.25" rerouteNo="1" devices="tripinfo_veh80 routing_veh80" vType="veh_passenger" speedFactor="1.01" vaporized=""/>
-    <personinfo id="ped48" depart="1290.00" type="ped_pedestrian" speedFactor="1.02" duration="334.00" waitingTime="43.00" timeLoss="76.47" traveltime="334.00">
-        <walk depart="1290.00" departPos="0.00" arrival="1624.00" arrivalPos="46.83" duration="334.00" routeLength="363.73" timeLoss="76.47" maxSpeed="1.41" waitingTime="43.00"/>
-    </personinfo>
-    <tripinfo id="veh81" depart="1575.00" departLane="296573370#0_1" departPos="5.10" departSpeed="12.59" departDelay="0.02" arrival="1627.00" arrivalLane="151667779_1" arrivalPos="140.34" arrivalSpeed="11.88" duration="52.00" routeLength="512.15" waitingTime="1.00" waitingCount="1" stopTime="0.00" timeLoss="10.68" rerouteNo="1" devices="tripinfo_veh81 routing_veh81" vType="veh_passenger" speedFactor="0.91" vaporized=""/>
-    <personinfo id="ped45" depart="1209.00" type="ped_pedestrian" speedFactor="1.09" duration="465.00" waitingTime="2.00" timeLoss="47.31" traveltime="465.00">
-        <walk depart="1209.00" departPos="0.00" arrival="1674.00" arrivalPos="79.36" duration="465.00" routeLength="630.54" timeLoss="47.31" maxSpeed="1.51" waitingTime="2.00"/>
-    </personinfo>
-    <personinfo id="ped57" depart="1531.00" type="ped_pedestrian" speedFactor="0.97" duration="153.00" waitingTime="0.00" timeLoss="16.02" traveltime="153.00">
-        <walk depart="1531.00" departPos="0.00" arrival="1684.00" arrivalPos="45.13" duration="153.00" routeLength="184.20" timeLoss="16.02" maxSpeed="1.34" waitingTime="0.00"/>
-    </personinfo>
-    <personinfo id="ped53" depart="1424.00" type="ped_pedestrian" speedFactor="0.83" duration="270.00" waitingTime="16.00" timeLoss="43.29" traveltime="270.00">
-        <walk depart="1424.00" departPos="0.00" arrival="1694.00" arrivalPos="67.35" duration="270.00" routeLength="262.48" timeLoss="43.29" maxSpeed="1.16" waitingTime="16.00"/>
-    </personinfo>
-    <tripinfo id="veh82" depart="1595.00" departLane="4769571_3" departPos="5.10" departSpeed="0.00" departDelay="0.58" arrival="1695.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="15.53" duration="100.00" routeLength="775.29" waitingTime="28.00" waitingCount="2" stopTime="0.00" timeLoss="47.53" rerouteNo="1" devices="tripinfo_veh82 routing_veh82" vType="veh_passenger" speedFactor="1.12" vaporized=""/>
-    <personinfo id="ped56" depart="1504.00" type="ped_pedestrian" speedFactor="1.09" duration="205.00" waitingTime="22.00" timeLoss="42.03" traveltime="205.00">
-        <walk depart="1504.00" departPos="0.00" arrival="1709.00" arrivalPos="67.36" duration="205.00" routeLength="246.94" timeLoss="42.03" maxSpeed="1.52" waitingTime="22.00"/>
-    </personinfo>
-    <tripinfo id="veh85" depart="1653.00" departLane="171279308#0_1" departPos="5.10" departSpeed="14.79" departDelay="0.25" arrival="1709.00" arrivalLane="151667779_1" arrivalPos="140.34" arrivalSpeed="13.93" duration="56.00" routeLength="778.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="2.67" rerouteNo="1" devices="tripinfo_veh85 routing_veh85" vType="veh_passenger" speedFactor="1.06" vaporized=""/>
-    <tripinfo id="veh84" depart="1634.00" departLane="171279308#0_4" departPos="5.10" departSpeed="15.24" departDelay="0.69" arrival="1710.00" arrivalLane="44868247_1" arrivalPos="218.69" arrivalSpeed="14.60" duration="76.00" routeLength="736.41" waitingTime="17.00" waitingCount="1" stopTime="0.00" timeLoss="26.76" rerouteNo="1" devices="tripinfo_veh84 routing_veh84" vType="veh_passenger" speedFactor="1.10" vaporized=""/>
-    <personinfo id="ped41" depart="1102.00" type="ped_pedestrian" speedFactor="1.02" duration="650.00" waitingTime="14.00" timeLoss="75.74" traveltime="650.00">
-        <walk depart="1102.00" departPos="0.00" arrival="1752.00" arrivalPos="65.42" duration="650.00" routeLength="815.21" timeLoss="75.74" maxSpeed="1.42" waitingTime="14.00"/>
-    </personinfo>
-    <personinfo id="ped43" depart="1155.00" type="ped_pedestrian" speedFactor="1.01" duration="612.00" waitingTime="7.00" timeLoss="68.04" traveltime="612.00">
-        <walk depart="1155.00" departPos="0.00" arrival="1767.00" arrivalPos="7.26" duration="612.00" routeLength="761.02" timeLoss="68.04" maxSpeed="1.40" waitingTime="7.00"/>
-    </personinfo>
-    <tripinfo id="veh91" depart="1770.00" departLane="535685740_1" departPos="5.10" departSpeed="14.79" departDelay="0.58" arrival="1811.00" arrivalLane="244739184#1_2" arrivalPos="52.25" arrivalSpeed="14.45" duration="41.00" routeLength="443.27" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="9.25" rerouteNo="1" devices="tripinfo_veh91 routing_veh91" vType="veh_passenger" speedFactor="1.06" vaporized=""/>
-    <tripinfo id="veh90" depart="1750.00" departLane="296573370#0_3" departPos="5.10" departSpeed="13.29" departDelay="0.03" arrival="1828.00" arrivalLane="244739215#0_4" arrivalPos="134.71" arrivalSpeed="12.33" duration="78.00" routeLength="652.87" waitingTime="13.00" waitingCount="1" stopTime="0.00" timeLoss="28.05" rerouteNo="1" devices="tripinfo_veh90 routing_veh90" vType="veh_passenger" speedFactor="0.96" vaporized=""/>
-    <tripinfo id="veh92" depart="1789.00" departLane="296574026#0_1" departPos="5.10" departSpeed="13.33" departDelay="0.14" arrival="1840.00" arrivalLane="244739215#1_1" arrivalPos="163.36" arrivalSpeed="12.13" duration="51.00" routeLength="434.93" waitingTime="9.00" waitingCount="1" stopTime="0.00" timeLoss="17.03" rerouteNo="1" devices="tripinfo_veh92 routing_veh92" vType="veh_passenger" speedFactor="0.96" vaporized=""/>
-    <personinfo id="ped65" depart="1746.00" type="ped_pedestrian" speedFactor="1.18" duration="113.00" waitingTime="12.00" timeLoss="22.48" traveltime="113.00">
-        <walk depart="1746.00" departPos="0.00" arrival="1859.00" arrivalPos="10.78" duration="113.00" routeLength="147.98" timeLoss="22.48" maxSpeed="1.63" waitingTime="12.00"/>
-    </personinfo>
-    <tripinfo id="veh94" depart="1828.00" departLane="535685740_1" departPos="5.10" departSpeed="12.03" departDelay="0.25" arrival="1883.00" arrivalLane="244739184#1_2" arrivalPos="52.25" arrivalSpeed="11.81" duration="55.00" routeLength="443.27" waitingTime="4.00" waitingCount="1" stopTime="0.00" timeLoss="16.08" rerouteNo="1" devices="tripinfo_veh94 routing_veh94" vType="veh_passenger" speedFactor="0.87" vaporized=""/>
-    <personinfo id="ped55" depart="1478.00" type="ped_pedestrian" speedFactor="0.92" duration="439.00" waitingTime="11.00" timeLoss="56.53" traveltime="439.00">
-        <walk depart="1478.00" departPos="0.00" arrival="1917.00" arrivalPos="45.13" duration="439.00" routeLength="489.46" timeLoss="56.53" maxSpeed="1.28" waitingTime="11.00"/>
-    </personinfo>
-    <tripinfo id="veh93" depart="1809.00" departLane="535685740_1" departPos="5.10" departSpeed="12.89" departDelay="0.69" arrival="1919.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="11.59" duration="110.00" routeLength="873.81" waitingTime="24.00" waitingCount="2" stopTime="0.00" timeLoss="41.14" rerouteNo="1" devices="tripinfo_veh93 routing_veh93" vType="veh_passenger" speedFactor="0.93" vaporized=""/>
-    <tripinfo id="veh97" depart="1887.00" departLane="244739184#2_2" departPos="5.10" departSpeed="0.00" departDelay="0.92" arrival="1919.00" arrivalLane="296573811#2_2" arrivalPos="188.10" arrivalSpeed="14.66" duration="32.00" routeLength="412.13" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="4.04" rerouteNo="1" devices="tripinfo_veh97 routing_veh97" vType="veh_passenger" speedFactor="1.10" vaporized=""/>
-    <tripinfo id="veh95" depart="1848.00" departLane="154421019#1_1" departPos="5.10" departSpeed="0.00" departDelay="0.81" arrival="1921.00" arrivalLane="244739215#1_1" arrivalPos="163.36" arrivalSpeed="15.12" duration="73.00" routeLength="799.30" waitingTime="1.00" waitingCount="1" stopTime="0.00" timeLoss="18.28" rerouteNo="1" devices="tripinfo_veh95 routing_veh95" vType="veh_passenger" speedFactor="1.10" vaporized=""/>
-    <personinfo id="ped62" depart="1666.00" type="ped_pedestrian" speedFactor="1.07" duration="260.00" waitingTime="9.00" timeLoss="34.63" traveltime="260.00">
-        <walk depart="1666.00" departPos="0.00" arrival="1926.00" arrivalPos="62.79" duration="260.00" routeLength="335.77" timeLoss="34.63" maxSpeed="1.49" waitingTime="9.00"/>
-    </personinfo>
-    <tripinfo id="veh96" depart="1867.00" departLane="296574026#0_1" departPos="5.10" departSpeed="14.02" departDelay="0.36" arrival="1926.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="12.87" duration="59.00" routeLength="633.50" waitingTime="4.00" waitingCount="1" stopTime="0.00" timeLoss="13.61" rerouteNo="1" devices="tripinfo_veh96 routing_veh96" vType="veh_passenger" speedFactor="1.01" vaporized=""/>
-    <personinfo id="ped59" depart="1585.00" type="ped_pedestrian" speedFactor="0.89" duration="385.00" waitingTime="24.00" timeLoss="62.89" traveltime="385.00">
-        <walk depart="1585.00" departPos="0.00" arrival="1970.00" arrivalPos="46.35" duration="385.00" routeLength="399.90" timeLoss="62.89" maxSpeed="1.24" waitingTime="24.00"/>
-    </personinfo>
-    <personinfo id="ped69" depart="1854.00" type="ped_pedestrian" speedFactor="0.99" duration="122.00" waitingTime="18.00" timeLoss="29.77" traveltime="122.00">
-        <walk depart="1854.00" departPos="0.00" arrival="1976.00" arrivalPos="49.91" duration="122.00" routeLength="127.00" timeLoss="29.77" maxSpeed="1.38" waitingTime="18.00"/>
-    </personinfo>
-    <personinfo id="ped58" depart="1558.00" type="ped_pedestrian" speedFactor="0.95" duration="424.00" waitingTime="1.00" timeLoss="43.92" traveltime="424.00">
-        <walk depart="1558.00" departPos="0.00" arrival="1982.00" arrivalPos="109.34" duration="424.00" routeLength="502.82" timeLoss="43.92" maxSpeed="1.32" waitingTime="1.00"/>
-    </personinfo>
-    <tripinfo id="veh101" depart="1964.00" departLane="296574026#0_1" departPos="5.10" departSpeed="15.32" departDelay="0.14" arrival="1998.00" arrivalLane="244739215#1_1" arrivalPos="163.36" arrivalSpeed="15.30" duration="34.00" routeLength="434.93" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="4.11" rerouteNo="1" devices="tripinfo_veh101 routing_veh101" vType="veh_passenger" speedFactor="1.10" vaporized=""/>
-    <personinfo id="ped68" depart="1827.00" type="ped_pedestrian" speedFactor="1.00" duration="187.00" waitingTime="46.00" timeLoss="61.92" traveltime="187.00">
-        <walk depart="1827.00" departPos="0.00" arrival="2014.00" arrivalPos="26.12" duration="187.00" routeLength="174.46" timeLoss="61.92" maxSpeed="1.39" waitingTime="46.00"/>
-    </personinfo>
-    <tripinfo id="veh99" depart="1925.00" departLane="-44813268_1" departPos="5.10" departSpeed="0.00" departDelay="0.03" arrival="2046.00" arrivalLane="44868247_1" arrivalPos="218.69" arrivalSpeed="12.32" duration="121.00" routeLength="1249.15" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="18.67" rerouteNo="1" devices="tripinfo_veh99 routing_veh99" vType="veh_passenger" speedFactor="0.92" vaporized=""/>
-    <personinfo id="ped64" depart="1719.00" type="ped_pedestrian" speedFactor="1.03" duration="329.00" waitingTime="5.00" timeLoss="38.13" traveltime="329.00">
-        <walk depart="1719.00" departPos="0.00" arrival="2048.00" arrivalPos="94.05" duration="329.00" routeLength="417.92" timeLoss="38.13" maxSpeed="1.44" waitingTime="5.00"/>
-    </personinfo>
-    <tripinfo id="veh103" depart="2003.00" departLane="171279256_3" departPos="5.10" departSpeed="0.00" departDelay="0.25" arrival="2051.00" arrivalLane="244739215#1_4" arrivalPos="163.36" arrivalSpeed="13.55" duration="48.00" routeLength="545.91" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="8.90" rerouteNo="1" devices="tripinfo_veh103 routing_veh103" vType="veh_passenger" speedFactor="1.02" vaporized=""/>
-    <tripinfo id="veh102" depart="1984.00" departLane="171279308#0_4" departPos="5.10" departSpeed="14.33" departDelay="0.70" arrival="2076.00" arrivalLane="244739215#1_4" arrivalPos="163.36" arrivalSpeed="13.84" duration="92.00" routeLength="1067.44" waitingTime="3.00" waitingCount="1" stopTime="0.00" timeLoss="16.11" rerouteNo="1" devices="tripinfo_veh102 routing_veh102" vType="veh_passenger" speedFactor="1.03" vaporized=""/>
-    <tripinfo id="veh104" depart="2023.00" departLane="171279308#0_1" departPos="5.10" departSpeed="14.74" departDelay="0.81" arrival="2082.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="14.36" duration="59.00" routeLength="711.28" waitingTime="1.00" waitingCount="1" stopTime="0.00" timeLoss="9.42" rerouteNo="1" devices="tripinfo_veh104 routing_veh104" vType="veh_passenger" speedFactor="1.06" vaporized=""/>
-    <personinfo id="ped70" depart="1880.00" type="ped_pedestrian" speedFactor="1.07" duration="222.00" waitingTime="12.00" timeLoss="35.19" traveltime="222.00">
-        <walk depart="1880.00" departPos="0.00" arrival="2102.00" arrivalPos="112.06" duration="222.00" routeLength="277.86" timeLoss="35.19" maxSpeed="1.49" waitingTime="12.00"/>
-    </personinfo>
-    <tripinfo id="veh105" depart="2042.00" departLane="296573370#0_1" departPos="5.10" departSpeed="16.01" departDelay="0.36" arrival="2125.00" arrivalLane="171279281_1" arrivalPos="52.53" arrivalSpeed="14.96" duration="83.00" routeLength="994.67" waitingTime="7.00" waitingCount="1" stopTime="0.00" timeLoss="18.42" rerouteNo="1" devices="tripinfo_veh105 routing_veh105" vType="veh_passenger" speedFactor="1.15" vaporized=""/>
-    <tripinfo id="veh108" depart="2100.00" departLane="296574026#0_1" departPos="5.10" departSpeed="15.53" departDelay="0.03" arrival="2133.00" arrivalLane="244739215#1_1" arrivalPos="163.36" arrivalSpeed="14.54" duration="33.00" routeLength="434.93" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="3.90" rerouteNo="1" devices="tripinfo_veh108 routing_veh108" vType="veh_passenger" speedFactor="1.12" vaporized=""/>
-    <tripinfo id="veh106" depart="2062.00" departLane="296573370#0_3" departPos="5.10" departSpeed="14.34" departDelay="0.92" arrival="2150.00" arrivalLane="44868247_1" arrivalPos="218.69" arrivalSpeed="14.09" duration="88.00" routeLength="968.97" waitingTime="3.00" waitingCount="1" stopTime="0.00" timeLoss="18.04" rerouteNo="1" devices="tripinfo_veh106 routing_veh106" vType="veh_passenger" speedFactor="1.03" vaporized=""/>
-    <tripinfo id="veh110" depart="2139.00" departLane="171279308#0_1" departPos="5.10" departSpeed="14.34" departDelay="0.14" arrival="2186.00" arrivalLane="296573811#1_1" arrivalPos="25.33" arrivalSpeed="13.57" duration="47.00" routeLength="516.96" waitingTime="2.00" waitingCount="1" stopTime="0.00" timeLoss="9.05" rerouteNo="1" devices="tripinfo_veh110 routing_veh110" vType="veh_passenger" speedFactor="1.03" vaporized=""/>
-    <tripinfo id="veh107" depart="2081.00" departLane="153772332_1" departPos="5.10" departSpeed="0.00" departDelay="0.48" arrival="2190.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="10.30" duration="109.00" routeLength="740.39" waitingTime="24.00" waitingCount="1" stopTime="0.00" timeLoss="42.53" rerouteNo="1" devices="tripinfo_veh107 routing_veh107" vType="veh_passenger" speedFactor="0.82" vaporized=""/>
-    <tripinfo id="veh109" depart="2120.00" departLane="171279308#0_1" departPos="5.10" departSpeed="14.01" departDelay="0.59" arrival="2213.00" arrivalLane="151667779_1" arrivalPos="140.34" arrivalSpeed="13.54" duration="93.00" routeLength="778.10" waitingTime="24.00" waitingCount="2" stopTime="0.00" timeLoss="37.17" rerouteNo="1" devices="tripinfo_veh109 routing_veh109" vType="veh_passenger" speedFactor="1.01" vaporized=""/>
-    <personinfo id="ped72" depart="1934.00" type="ped_pedestrian" speedFactor="0.94" duration="284.00" waitingTime="50.00" timeLoss="75.40" traveltime="284.00">
-        <walk depart="1934.00" departPos="0.00" arrival="2218.00" arrivalPos="67.35" duration="284.00" routeLength="272.78" timeLoss="75.40" maxSpeed="1.31" waitingTime="50.00"/>
-    </personinfo>
-    <tripinfo id="veh112" depart="2178.00" departLane="296574026#0_3" departPos="5.10" departSpeed="15.55" departDelay="0.25" arrival="2233.00" arrivalLane="151667779_3" arrivalPos="140.34" arrivalSpeed="14.58" duration="55.00" routeLength="660.40" waitingTime="1.00" waitingCount="1" stopTime="0.00" timeLoss="11.77" rerouteNo="1" devices="tripinfo_veh112 routing_veh112" vType="veh_passenger" speedFactor="1.12" vaporized=""/>
-    <tripinfo id="veh114" depart="2217.00" departLane="296573370#0_1" departPos="5.10" departSpeed="13.94" departDelay="0.37" arrival="2276.00" arrivalLane="151667779_1" arrivalPos="140.34" arrivalSpeed="12.65" duration="59.00" routeLength="512.15" waitingTime="9.00" waitingCount="2" stopTime="0.00" timeLoss="21.51" rerouteNo="1" devices="tripinfo_veh114 routing_veh114" vType="veh_passenger" speedFactor="1.00" vaporized=""/>
-    <tripinfo id="veh113" depart="2198.00" departLane="154421019#1_1" departPos="5.10" departSpeed="0.00" departDelay="0.81" arrival="2277.00" arrivalLane="244739215#1_1" arrivalPos="163.36" arrivalSpeed="13.68" duration="79.00" routeLength="799.30" waitingTime="6.00" waitingCount="1" stopTime="0.00" timeLoss="19.05" rerouteNo="1" devices="tripinfo_veh113 routing_veh113" vType="veh_passenger" speedFactor="1.02" vaporized=""/>
-    <tripinfo id="veh111" depart="2159.00" departLane="171279308#0_3" departPos="5.10" departSpeed="14.05" departDelay="0.70" arrival="2278.00" arrivalLane="44761820_1" arrivalPos="52.22" arrivalSpeed="13.74" duration="119.00" routeLength="1142.45" waitingTime="19.00" waitingCount="2" stopTime="0.00" timeLoss="36.36" rerouteNo="1" devices="tripinfo_veh111 routing_veh111" vType="veh_passenger" speedFactor="1.01" vaporized=""/>
-    <personinfo id="ped81" depart="2176.00" type="ped_pedestrian" speedFactor="1.13" duration="134.00" waitingTime="25.00" timeLoss="37.13" traveltime="134.00">
-        <walk depart="2176.00" departPos="0.00" arrival="2310.00" arrivalPos="109.34" duration="134.00" routeLength="151.90" timeLoss="37.13" maxSpeed="1.57" waitingTime="25.00"/>
-    </personinfo>
-    <tripinfo id="veh116" depart="2256.00" departLane="337873123_3" departPos="2.96" departSpeed="0.00" departDelay="0.48" arrival="2335.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="13.19" duration="79.00" routeLength="602.27" waitingTime="14.00" waitingCount="2" stopTime="0.00" timeLoss="32.25" rerouteNo="1" devices="tripinfo_veh116 routing_veh116" vType="veh_passenger" speedFactor="0.95" vaporized=""/>
-    <tripinfo id="veh119" depart="2314.00" departLane="296573370#0_3" departPos="5.10" departSpeed="15.47" departDelay="0.15" arrival="2384.00" arrivalLane="244739184#1_3" arrivalPos="52.25" arrivalSpeed="14.23" duration="70.00" routeLength="554.88" waitingTime="18.00" waitingCount="2" stopTime="0.00" timeLoss="32.16" rerouteNo="1" devices="tripinfo_veh119 routing_veh119" vType="veh_passenger" speedFactor="1.11" vaporized=""/>
-    <personinfo id="ped77" depart="2068.00" type="ped_pedestrian" speedFactor="1.04" duration="341.00" waitingTime="0.00" timeLoss="34.00" traveltime="341.00">
-        <walk depart="2068.00" departPos="0.00" arrival="2409.00" arrivalPos="26.12" duration="341.00" routeLength="442.33" timeLoss="34.00" maxSpeed="1.44" waitingTime="0.00"/>
-    </personinfo>
-    <personinfo id="ped80" depart="2149.00" type="ped_pedestrian" speedFactor="1.23" duration="265.00" waitingTime="19.00" timeLoss="44.50" traveltime="265.00">
-        <walk depart="2149.00" departPos="0.00" arrival="2414.00" arrivalPos="35.27" duration="265.00" routeLength="375.46" timeLoss="44.50" maxSpeed="1.70" waitingTime="19.00"/>
-    </personinfo>
-    <tripinfo id="veh120" depart="2334.00" departLane="171279308#0_3" departPos="5.10" departSpeed="16.17" departDelay="0.70" arrival="2422.00" arrivalLane="337873123_0" arrivalPos="2.96" arrivalSpeed="8.66" duration="88.00" routeLength="1153.72" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="14.50" rerouteNo="1" devices="tripinfo_veh120 routing_veh120" vType="veh_passenger" speedFactor="1.16" vaporized=""/>
-    <personinfo id="ped73" depart="1961.00" type="ped_pedestrian" speedFactor="1.07" duration="471.00" waitingTime="3.00" timeLoss="50.32" traveltime="471.00">
-        <walk depart="1961.00" departPos="0.00" arrival="2432.00" arrivalPos="7.26" duration="471.00" routeLength="624.19" timeLoss="50.32" maxSpeed="1.48" waitingTime="3.00"/>
-    </personinfo>
-    <tripinfo id="veh122" depart="2373.00" departLane="296573370#1_1" departPos="5.10" departSpeed="0.00" departDelay="0.81" arrival="2443.00" arrivalLane="153772332_1" arrivalPos="14.53" arrivalSpeed="10.17" duration="70.00" routeLength="631.55" waitingTime="6.00" waitingCount="2" stopTime="0.00" timeLoss="21.50" rerouteNo="1" devices="tripinfo_veh122 routing_veh122" vType="veh_passenger" speedFactor="0.97" vaporized=""/>
-    <tripinfo id="veh121" depart="2353.00" departLane="171279308#0_4" departPos="5.10" departSpeed="13.01" departDelay="0.26" arrival="2444.00" arrivalLane="244739215#0_4" arrivalPos="134.71" arrivalSpeed="12.05" duration="91.00" routeLength="903.90" waitingTime="6.00" waitingCount="1" stopTime="0.00" timeLoss="20.14" rerouteNo="1" devices="tripinfo_veh121 routing_veh121" vType="veh_passenger" speedFactor="0.94" vaporized=""/>
-    <personinfo id="ped63" depart="1692.00" type="ped_pedestrian" speedFactor="1.01" duration="783.00" waitingTime="24.00" timeLoss="101.86" traveltime="783.00">
-        <walk depart="1692.00" departPos="0.00" arrival="2475.00" arrivalPos="4.43" duration="783.00" routeLength="959.28" timeLoss="101.86" maxSpeed="1.41" waitingTime="24.00"/>
-    </personinfo>
-    <personinfo id="ped86" depart="2310.00" type="ped_pedestrian" speedFactor="1.14" duration="181.00" waitingTime="0.00" timeLoss="19.24" traveltime="181.00">
-        <walk depart="2310.00" departPos="0.00" arrival="2491.00" arrivalPos="35.27" duration="181.00" routeLength="256.30" timeLoss="19.24" maxSpeed="1.58" waitingTime="0.00"/>
-    </personinfo>
-    <personinfo id="ped75" depart="2015.00" type="ped_pedestrian" speedFactor="0.96" duration="492.00" waitingTime="8.00" timeLoss="58.62" traveltime="492.00">
-        <walk depart="2015.00" departPos="0.00" arrival="2507.00" arrivalPos="46.35" duration="492.00" routeLength="577.65" timeLoss="58.62" maxSpeed="1.33" waitingTime="8.00"/>
-    </personinfo>
-    <tripinfo id="veh123" depart="2392.00" departLane="171279308#0_3" departPos="5.10" departSpeed="14.44" departDelay="0.37" arrival="2511.00" arrivalLane="440992793_1" arrivalPos="18.76" arrivalSpeed="13.58" duration="119.00" routeLength="1082.02" waitingTime="21.00" waitingCount="3" stopTime="0.00" timeLoss="42.36" rerouteNo="1" devices="tripinfo_veh123 routing_veh123" vType="veh_passenger" speedFactor="1.04" vaporized=""/>
-    <tripinfo id="veh127" depart="2470.00" departLane="296573370#1_1" departPos="5.10" departSpeed="0.00" departDelay="0.59" arrival="2551.00" arrivalLane="296574027_1" arrivalPos="93.65" arrivalSpeed="12.27" duration="81.00" routeLength="607.87" waitingTime="17.00" waitingCount="2" stopTime="0.00" timeLoss="34.29" rerouteNo="1" devices="tripinfo_veh127 routing_veh127" vType="veh_passenger" speedFactor="0.96" vaporized=""/>
-    <tripinfo id="veh129" depart="2509.00" departLane="296573370#0_1" departPos="5.10" departSpeed="14.88" departDelay="0.70" arrival="2569.00" arrivalLane="151667779_1" arrivalPos="140.34" arrivalSpeed="14.29" duration="60.00" routeLength="512.15" waitingTime="11.00" waitingCount="2" stopTime="0.00" timeLoss="25.16" rerouteNo="1" devices="tripinfo_veh129 routing_veh129" vType="veh_passenger" speedFactor="1.07" vaporized=""/>
-    <tripinfo id="veh130" depart="2528.00" departLane="171279308#1_4" departPos="5.10" departSpeed="0.00" departDelay="0.26" arrival="2586.00" arrivalLane="409870911#0_2" arrivalPos="21.55" arrivalSpeed="12.75" duration="58.00" routeLength="432.09" waitingTime="14.00" waitingCount="1" stopTime="0.00" timeLoss="24.22" rerouteNo="1" devices="tripinfo_veh130 routing_veh130" vType="veh_passenger" speedFactor="0.93" vaporized=""/>
-    <personinfo id="ped90" depart="2418.00" type="ped_pedestrian" speedFactor="1.18" duration="182.00" waitingTime="12.00" timeLoss="31.60" traveltime="182.00">
-        <walk depart="2418.00" departPos="0.00" arrival="2600.00" arrivalPos="65.42" duration="182.00" routeLength="246.29" timeLoss="31.60" maxSpeed="1.64" waitingTime="12.00"/>
-    </personinfo>
-    <tripinfo id="veh128" depart="2489.00" departLane="171279308#0_3" departPos="5.10" departSpeed="13.95" departDelay="0.15" arrival="2622.00" arrivalLane="171279281_1" arrivalPos="52.53" arrivalSpeed="13.45" duration="133.00" routeLength="1245.70" waitingTime="18.00" waitingCount="1" stopTime="0.00" timeLoss="41.74" rerouteNo="1" devices="tripinfo_veh128 routing_veh128" vType="veh_passenger" speedFactor="1.00" vaporized=""/>
-    <personinfo id="ped89" depart="2391.00" type="ped_pedestrian" speedFactor="1.00" duration="234.00" waitingTime="29.00" timeLoss="52.35" traveltime="234.00">
-        <walk depart="2391.00" departPos="0.00" arrival="2625.00" arrivalPos="81.68" duration="234.00" routeLength="252.85" timeLoss="52.35" maxSpeed="1.39" waitingTime="29.00"/>
-    </personinfo>
-    <tripinfo id="veh133" depart="2587.00" departLane="244739184#2_1" departPos="5.10" departSpeed="0.00" departDelay="0.93" arrival="2630.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="14.37" duration="43.00" routeLength="412.13" waitingTime="5.00" waitingCount="1" stopTime="0.00" timeLoss="14.61" rerouteNo="1" devices="tripinfo_veh133 routing_veh133" vType="veh_passenger" speedFactor="1.08" vaporized=""/>
-    <tripinfo id="veh132" depart="2567.00" departLane="296574026#0_3" departPos="5.10" departSpeed="15.61" departDelay="0.37" arrival="2633.00" arrivalLane="151667779_4" arrivalPos="140.34" arrivalSpeed="15.25" duration="66.00" routeLength="660.40" waitingTime="14.00" waitingCount="1" stopTime="0.00" timeLoss="22.77" rerouteNo="1" devices="tripinfo_veh132 routing_veh132" vType="veh_passenger" speedFactor="1.12" vaporized=""/>
-    <tripinfo id="veh131" depart="2548.00" departLane="296573370#0_1" departPos="5.10" departSpeed="14.79" departDelay="0.82" arrival="2635.00" arrivalLane="153772332_1" arrivalPos="14.53" arrivalSpeed="9.61" duration="87.00" routeLength="776.62" waitingTime="13.00" waitingCount="3" stopTime="0.00" timeLoss="33.12" rerouteNo="1" devices="tripinfo_veh131 routing_veh131" vType="veh_passenger" speedFactor="1.06" vaporized=""/>
-    <personinfo id="ped84" depart="2256.00" type="ped_pedestrian" speedFactor="0.73" duration="398.00" waitingTime="14.00" timeLoss="52.58" traveltime="398.00">
-        <walk depart="2256.00" departPos="0.00" arrival="2654.00" arrivalPos="67.35" duration="398.00" routeLength="351.94" timeLoss="52.58" maxSpeed="1.02" waitingTime="14.00"/>
-    </personinfo>
-    <personinfo id="ped98" depart="2632.00" type="ped_pedestrian" speedFactor="0.89" duration="36.00" waitingTime="0.00" timeLoss="3.89" traveltime="36.00">
-        <walk depart="2632.00" departPos="0.00" arrival="2668.00" arrivalPos="35.27" duration="36.00" routeLength="39.82" timeLoss="3.89" maxSpeed="1.24" waitingTime="0.00"/>
-    </personinfo>
-    <personinfo id="ped97" depart="2606.00" type="ped_pedestrian" speedFactor="0.90" duration="90.00" waitingTime="18.00" timeLoss="26.68" traveltime="90.00">
-        <walk depart="2606.00" departPos="0.00" arrival="2696.00" arrivalPos="26.27" duration="90.00" routeLength="78.82" timeLoss="26.68" maxSpeed="1.24" waitingTime="18.00"/>
-    </personinfo>
-    <tripinfo id="veh135" depart="2625.00" departLane="171279308#0_1" departPos="5.10" departSpeed="15.65" departDelay="0.04" arrival="2697.00" arrivalLane="151667779_1" arrivalPos="140.34" arrivalSpeed="14.66" duration="72.00" routeLength="778.10" waitingTime="12.00" waitingCount="1" stopTime="0.00" timeLoss="22.17" rerouteNo="1" devices="tripinfo_veh135 routing_veh135" vType="veh_passenger" speedFactor="1.13" vaporized=""/>
-    <tripinfo id="veh136" depart="2645.00" departLane="-44868250_1" departPos="5.10" departSpeed="14.61" departDelay="0.59" arrival="2704.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="14.18" duration="59.00" routeLength="491.72" waitingTime="14.00" waitingCount="1" stopTime="0.00" timeLoss="24.58" rerouteNo="1" devices="tripinfo_veh136 routing_veh136" vType="veh_passenger" speedFactor="1.05" vaporized=""/>
-    <tripinfo id="veh134" depart="2606.00" departLane="171279308#0_4" departPos="5.10" departSpeed="13.79" departDelay="0.48" arrival="2714.00" arrivalLane="244739215#1_4" arrivalPos="163.36" arrivalSpeed="12.66" duration="108.00" routeLength="1071.26" waitingTime="15.00" waitingCount="2" stopTime="0.00" timeLoss="29.13" rerouteNo="1" devices="tripinfo_veh134 routing_veh134" vType="veh_passenger" speedFactor="0.99" vaporized=""/>
-    <personinfo id="ped91" depart="2444.00" type="ped_pedestrian" speedFactor="1.08" duration="282.00" waitingTime="6.00" timeLoss="34.82" traveltime="282.00">
-        <walk depart="2444.00" departPos="0.00" arrival="2726.00" arrivalPos="10.78" duration="282.00" routeLength="370.35" timeLoss="34.82" maxSpeed="1.50" waitingTime="6.00"/>
-    </personinfo>
-    <personinfo id="ped94" depart="2525.00" type="ped_pedestrian" speedFactor="1.14" duration="201.00" waitingTime="0.00" timeLoss="-3.55" traveltime="201.00">
-        <walk depart="2525.00" departPos="0.00" arrival="2726.00" arrivalPos="44.83" duration="201.00" routeLength="324.47" timeLoss="-3.55" maxSpeed="1.59" waitingTime="0.00"/>
-    </personinfo>
-    <tripinfo id="veh137" depart="2664.00" departLane="535685740_1" departPos="5.10" departSpeed="12.70" departDelay="0.15" arrival="2730.00" arrivalLane="244739215#1_1" arrivalPos="163.36" arrivalSpeed="12.04" duration="66.00" routeLength="694.33" waitingTime="4.00" waitingCount="1" stopTime="0.00" timeLoss="10.51" rerouteNo="1" devices="tripinfo_veh137 routing_veh137" vType="veh_passenger" speedFactor="0.91" vaporized=""/>
-    <tripinfo id="veh140" depart="2723.00" departLane="171279256_1" departPos="5.10" departSpeed="0.00" departDelay="0.82" arrival="2754.00" arrivalLane="409870911#0_1" arrivalPos="21.55" arrivalSpeed="13.64" duration="31.00" routeLength="375.04" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="4.16" rerouteNo="1" devices="tripinfo_veh140 routing_veh140" vType="veh_passenger" speedFactor="1.03" vaporized=""/>
-    <tripinfo id="veh139" depart="2703.00" departLane="535685740_1" departPos="5.10" departSpeed="13.95" departDelay="0.26" arrival="2807.00" arrivalLane="171279267_4" arrivalPos="99.82" arrivalSpeed="12.73" duration="104.00" routeLength="740.71" waitingTime="26.00" waitingCount="3" stopTime="0.00" timeLoss="48.13" rerouteNo="1" devices="tripinfo_veh139 routing_veh139" vType="veh_passenger" speedFactor="1.00" vaporized=""/>
-    <tripinfo id="veh141" depart="2742.00" departLane="171279308#0_3" departPos="5.10" departSpeed="13.66" departDelay="0.37" arrival="2829.00" arrivalLane="409870911#0_1" arrivalPos="21.55" arrivalSpeed="13.44" duration="87.00" routeLength="900.39" waitingTime="11.00" waitingCount="1" stopTime="0.00" timeLoss="20.18" rerouteNo="1" devices="tripinfo_veh141 routing_veh141" vType="veh_passenger" speedFactor="0.98" vaporized=""/>
-    <tripinfo id="veh142" depart="2762.00" departLane="535685740_1" departPos="5.10" departSpeed="13.06" departDelay="0.93" arrival="2831.00" arrivalLane="244739215#1_1" arrivalPos="163.36" arrivalSpeed="12.28" duration="69.00" routeLength="694.33" waitingTime="1.00" waitingCount="1" stopTime="0.00" timeLoss="14.54" rerouteNo="1" devices="tripinfo_veh142 routing_veh142" vType="veh_passenger" speedFactor="0.94" vaporized=""/>
-    <tripinfo id="veh144" depart="2800.00" departLane="409870911#0_1" departPos="5.10" departSpeed="0.00" departDelay="0.04" arrival="2858.00" arrivalLane="244739215#1_1" arrivalPos="163.36" arrivalSpeed="15.01" duration="58.00" routeLength="695.19" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="9.31" rerouteNo="1" devices="tripinfo_veh144 routing_veh144" vType="veh_passenger" speedFactor="1.09" vaporized=""/>
-    <tripinfo id="veh145" depart="2820.00" departLane="296573370#0_3" departPos="5.10" departSpeed="15.14" departDelay="0.60" arrival="2892.00" arrivalLane="244739215#1_4" arrivalPos="163.36" arrivalSpeed="14.66" duration="72.00" routeLength="820.23" waitingTime="9.00" waitingCount="1" stopTime="0.00" timeLoss="17.24" rerouteNo="1" devices="tripinfo_veh145 routing_veh145" vType="veh_passenger" speedFactor="1.09" vaporized=""/>
-    <tripinfo id="veh146" depart="2839.00" departLane="296573370#0_3" departPos="5.10" departSpeed="14.32" departDelay="0.15" arrival="2920.00" arrivalLane="244739215#1_4" arrivalPos="163.36" arrivalSpeed="14.07" duration="81.00" routeLength="820.23" waitingTime="11.00" waitingCount="1" stopTime="0.00" timeLoss="22.16" rerouteNo="1" devices="tripinfo_veh146 routing_veh146" vType="veh_passenger" speedFactor="1.03" vaporized=""/>
-    <personinfo id="ped87" depart="2337.00" type="ped_pedestrian" speedFactor="0.89" duration="631.00" waitingTime="41.00" timeLoss="103.93" traveltime="631.00">
-        <walk depart="2337.00" departPos="0.00" arrival="2968.00" arrivalPos="45.13" duration="631.00" routeLength="649.17" timeLoss="103.93" maxSpeed="1.23" waitingTime="41.00"/>
-    </personinfo>
-    <tripinfo id="veh149" depart="2898.00" departLane="296573370#0_1" departPos="5.10" departSpeed="15.05" departDelay="0.82" arrival="2968.00" arrivalLane="296574027_1" arrivalPos="93.65" arrivalSpeed="14.54" duration="70.00" routeLength="752.94" waitingTime="8.00" waitingCount="1" stopTime="0.00" timeLoss="18.55" rerouteNo="1" devices="tripinfo_veh149 routing_veh149" vType="veh_passenger" speedFactor="1.08" vaporized=""/>
-    <personinfo id="ped96" depart="2579.00" type="ped_pedestrian" speedFactor="0.88" duration="391.00" waitingTime="0.00" timeLoss="39.39" traveltime="391.00">
-        <walk depart="2579.00" departPos="0.00" arrival="2970.00" arrivalPos="79.36" duration="391.00" routeLength="429.06" timeLoss="39.39" maxSpeed="1.22" waitingTime="0.00"/>
-    </personinfo>
-    <personinfo id="ped93" depart="2498.00" type="ped_pedestrian" speedFactor="0.91" duration="473.00" waitingTime="9.00" timeLoss="56.53" traveltime="473.00">
-        <walk depart="2498.00" departPos="0.00" arrival="2971.00" arrivalPos="229.17" duration="473.00" routeLength="526.19" timeLoss="56.53" maxSpeed="1.26" waitingTime="9.00"/>
-    </personinfo>
-    <personinfo id="ped102" depart="2740.00" type="ped_pedestrian" speedFactor="1.14" duration="236.00" waitingTime="15.00" timeLoss="38.49" traveltime="236.00">
-        <walk depart="2740.00" departPos="0.00" arrival="2976.00" arrivalPos="17.45" duration="236.00" routeLength="313.27" timeLoss="38.49" maxSpeed="1.59" waitingTime="15.00"/>
-    </personinfo>
-    <personinfo id="ped112" depart="3008.00" type="ped_pedestrian" speedFactor="1.08" duration="29.00" waitingTime="0.00" timeLoss="2.50" traveltime="29.00">
-        <walk depart="3008.00" departPos="0.00" arrival="3037.00" arrivalPos="35.27" duration="29.00" routeLength="39.82" timeLoss="2.50" maxSpeed="1.50" waitingTime="0.00"/>
-    </personinfo>
-    <tripinfo id="veh154" depart="2995.00" departLane="296574026#0_1" departPos="5.10" departSpeed="14.79" departDelay="0.60" arrival="3065.00" arrivalLane="296573811#1_1" arrivalPos="25.33" arrivalSpeed="13.58" duration="70.00" routeLength="439.18" waitingTime="28.00" waitingCount="2" stopTime="0.00" timeLoss="40.00" rerouteNo="1" devices="tripinfo_veh154 routing_veh154" vType="veh_passenger" speedFactor="1.06" vaporized=""/>
-    <tripinfo id="veh155" depart="3014.00" departLane="296573370#1_3" departPos="5.10" departSpeed="0.00" departDelay="0.16" arrival="3067.00" arrivalLane="244739215#1_4" arrivalPos="163.36" arrivalSpeed="14.24" duration="53.00" routeLength="675.16" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="8.27" rerouteNo="1" devices="tripinfo_veh155 routing_veh155" vType="veh_passenger" speedFactor="1.10" vaporized=""/>
-    <tripinfo id="veh156" depart="3034.00" departLane="345309747#1_1" departPos="5.10" departSpeed="0.00" departDelay="0.71" arrival="3085.00" arrivalLane="244739215#1_1" arrivalPos="163.36" arrivalSpeed="11.92" duration="51.00" routeLength="477.34" waitingTime="3.00" waitingCount="1" stopTime="0.00" timeLoss="13.46" rerouteNo="1" devices="tripinfo_veh156 routing_veh156" vType="veh_passenger" speedFactor="0.94" vaporized=""/>
-    <personinfo id="ped108" depart="2901.00" type="ped_pedestrian" speedFactor="1.03" duration="201.00" waitingTime="6.00" timeLoss="27.34" traveltime="201.00">
-        <walk depart="2901.00" departPos="0.00" arrival="3102.00" arrivalPos="112.06" duration="201.00" routeLength="247.51" timeLoss="27.34" maxSpeed="1.43" waitingTime="6.00"/>
-    </personinfo>
-    <personinfo id="ped113" depart="3035.00" type="ped_pedestrian" speedFactor="1.10" duration="117.00" waitingTime="0.00" timeLoss="11.30" traveltime="117.00">
-        <walk depart="3035.00" departPos="0.00" arrival="3152.00" arrivalPos="49.91" duration="117.00" routeLength="160.85" timeLoss="11.30" maxSpeed="1.52" waitingTime="0.00"/>
-    </personinfo>
-    <tripinfo id="veh158" depart="3073.00" departLane="171279308#0_3" departPos="5.10" departSpeed="14.99" departDelay="0.82" arrival="3197.00" arrivalLane="153729961_1" arrivalPos="30.06" arrivalSpeed="13.97" duration="124.00" routeLength="1186.99" waitingTime="13.00" waitingCount="2" stopTime="0.00" timeLoss="42.75" rerouteNo="1" devices="tripinfo_veh158 routing_veh158" vType="veh_passenger" speedFactor="1.08" vaporized=""/>
-    <tripinfo id="veh157" depart="3053.00" departLane="171279308#0_3" departPos="5.10" departSpeed="12.72" departDelay="0.27" arrival="3202.00" arrivalLane="153729961_1" arrivalPos="30.06" arrivalSpeed="12.05" duration="149.00" routeLength="1186.99" waitingTime="26.00" waitingCount="3" stopTime="0.00" timeLoss="52.24" rerouteNo="1" devices="tripinfo_veh157 routing_veh157" vType="veh_passenger" speedFactor="0.92" vaporized=""/>
-    <personinfo id="ped103" depart="2767.00" type="ped_pedestrian" speedFactor="0.96" duration="437.00" waitingTime="0.00" timeLoss="44.32" traveltime="437.00">
-        <walk depart="2767.00" departPos="0.00" arrival="3204.00" arrivalPos="109.34" duration="437.00" routeLength="521.33" timeLoss="44.32" maxSpeed="1.33" waitingTime="0.00"/>
-    </personinfo>
-    <tripinfo id="veh162" depart="3150.00" departLane="171279308#0_1" departPos="5.10" departSpeed="13.49" departDelay="0.05" arrival="3224.00" arrivalLane="151667779_1" arrivalPos="140.34" arrivalSpeed="13.01" duration="74.00" routeLength="778.10" waitingTime="8.00" waitingCount="1" stopTime="0.00" timeLoss="15.69" rerouteNo="1" devices="tripinfo_veh162 routing_veh162" vType="veh_passenger" speedFactor="0.97" vaporized=""/>
-    <tripinfo id="veh161" depart="3131.00" departLane="535685740_1" departPos="5.10" departSpeed="12.38" departDelay="0.49" arrival="3233.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="11.97" duration="102.00" routeLength="873.81" waitingTime="9.00" waitingCount="2" stopTime="0.00" timeLoss="29.38" rerouteNo="1" devices="tripinfo_veh161 routing_veh161" vType="veh_passenger" speedFactor="0.89" vaporized=""/>
-    <personinfo id="ped107" depart="2874.00" type="ped_pedestrian" speedFactor="0.92" duration="364.00" waitingTime="14.00" timeLoss="52.14" traveltime="364.00">
-        <walk depart="2874.00" departPos="0.00" arrival="3238.00" arrivalPos="81.68" duration="364.00" routeLength="398.19" timeLoss="52.14" maxSpeed="1.28" waitingTime="14.00"/>
-    </personinfo>
-    <tripinfo id="veh164" depart="3189.00" departLane="296573370#1_3" departPos="5.10" departSpeed="0.00" departDelay="0.16" arrival="3242.00" arrivalLane="244739184#1_3" arrivalPos="52.25" arrivalSpeed="11.68" duration="53.00" routeLength="409.81" waitingTime="6.00" waitingCount="1" stopTime="0.00" timeLoss="18.38" rerouteNo="1" devices="tripinfo_veh164 routing_veh164" vType="veh_passenger" speedFactor="0.90" vaporized=""/>
-    <tripinfo id="veh165" depart="3209.00" departLane="535685740_1" departPos="5.10" departSpeed="12.89" departDelay="0.71" arrival="3306.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="11.81" duration="97.00" routeLength="873.81" waitingTime="11.00" waitingCount="1" stopTime="0.00" timeLoss="27.66" rerouteNo="1" devices="tripinfo_veh165 routing_veh165" vType="veh_passenger" speedFactor="0.93" vaporized=""/>
-    <tripinfo id="veh163" depart="3170.00" departLane="171279308#0_3" departPos="5.10" departSpeed="13.49" departDelay="0.60" arrival="3319.00" arrivalLane="171279281_1" arrivalPos="52.53" arrivalSpeed="13.34" duration="149.00" routeLength="1245.70" waitingTime="25.00" waitingCount="4" stopTime="0.00" timeLoss="54.49" rerouteNo="1" devices="tripinfo_veh163 routing_veh163" vType="veh_passenger" speedFactor="0.97" vaporized=""/>
-    <personinfo id="ped121" depart="3250.00" type="ped_pedestrian" speedFactor="1.02" duration="77.00" waitingTime="6.00" timeLoss="12.97" traveltime="77.00">
-        <walk depart="3250.00" departPos="0.00" arrival="3327.00" arrivalPos="17.45" duration="77.00" routeLength="90.87" timeLoss="12.97" maxSpeed="1.42" waitingTime="6.00"/>
-    </personinfo>
-    <tripinfo id="veh168" depart="3267.00" departLane="296573370#0_3" departPos="5.10" departSpeed="14.31" departDelay="0.38" arrival="3345.00" arrivalLane="244739215#1_4" arrivalPos="163.36" arrivalSpeed="13.94" duration="78.00" routeLength="820.23" waitingTime="10.00" waitingCount="1" stopTime="0.00" timeLoss="19.99" rerouteNo="1" devices="tripinfo_veh168 routing_veh168" vType="veh_passenger" speedFactor="1.03" vaporized=""/>
-    <tripinfo id="veh170" depart="3306.00" departLane="44761820_1" departPos="5.10" departSpeed="0.00" departDelay="0.49" arrival="3356.00" arrivalLane="244739215#1_1" arrivalPos="163.36" arrivalSpeed="13.78" duration="50.00" routeLength="483.80" waitingTime="4.00" waitingCount="1" stopTime="0.00" timeLoss="16.18" rerouteNo="1" devices="tripinfo_veh170 routing_veh170" vType="veh_passenger" speedFactor="1.06" vaporized=""/>
-    <tripinfo id="veh169" depart="3287.00" departLane="535685740_1" departPos="5.10" departSpeed="12.12" departDelay="0.94" arrival="3364.00" arrivalLane="296573811#1_1" arrivalPos="25.33" arrivalSpeed="12.07" duration="77.00" routeLength="679.49" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="19.24" rerouteNo="1" devices="tripinfo_veh169 routing_veh169" vType="veh_passenger" speedFactor="0.87" vaporized=""/>
-    <tripinfo id="veh172" depart="3345.00" departLane="535685740_1" departPos="5.10" departSpeed="13.16" departDelay="0.61" arrival="3419.00" arrivalLane="244739215#0_1" arrivalPos="134.71" arrivalSpeed="12.99" duration="74.00" routeLength="526.97" waitingTime="18.00" waitingCount="2" stopTime="0.00" timeLoss="32.65" rerouteNo="1" devices="tripinfo_veh172 routing_veh172" vType="veh_passenger" speedFactor="0.95" vaporized=""/>
-    <tripinfo id="veh171" depart="3325.00" departLane="296573370#0_3" departPos="5.10" departSpeed="11.50" departDelay="0.05" arrival="3423.00" arrivalLane="244739215#1_3" arrivalPos="163.36" arrivalSpeed="10.66" duration="98.00" routeLength="820.23" waitingTime="12.00" waitingCount="2" stopTime="0.00" timeLoss="25.37" rerouteNo="1" devices="tripinfo_veh171 routing_veh171" vType="veh_passenger" speedFactor="0.83" vaporized=""/>
-    <tripinfo id="veh175" depart="3403.00" departLane="296574026#0_1" departPos="5.10" departSpeed="15.40" departDelay="0.27" arrival="3436.00" arrivalLane="244739184#2_1" arrivalPos="158.73" arrivalSpeed="14.98" duration="33.00" routeLength="375.00" waitingTime="1.00" waitingCount="1" stopTime="0.00" timeLoss="8.01" rerouteNo="1" devices="tripinfo_veh175 routing_veh175" vType="veh_passenger" speedFactor="1.11" vaporized=""/>
-    <personinfo id="ped114" depart="3062.00" type="ped_pedestrian" speedFactor="1.07" duration="395.00" waitingTime="43.00" timeLoss="80.98" traveltime="395.00">
-        <walk depart="3062.00" departPos="0.00" arrival="3457.00" arrivalPos="109.34" duration="395.00" routeLength="465.70" timeLoss="80.98" maxSpeed="1.48" waitingTime="43.00"/>
-    </personinfo>
-    <personinfo id="ped118" depart="3169.00" type="ped_pedestrian" speedFactor="1.00" duration="293.00" waitingTime="0.00" timeLoss="29.71" traveltime="293.00">
-        <walk depart="3169.00" departPos="0.00" arrival="3462.00" arrivalPos="49.89" duration="293.00" routeLength="365.28" timeLoss="29.71" maxSpeed="1.39" waitingTime="0.00"/>
-    </personinfo>
-    <tripinfo id="veh174" depart="3384.00" departLane="-44813268_1" departPos="5.10" departSpeed="0.00" departDelay="0.72" arrival="3477.00" arrivalLane="244739215#1_4" arrivalPos="163.36" arrivalSpeed="14.04" duration="93.00" routeLength="1100.41" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="13.72" rerouteNo="1" devices="tripinfo_veh174 routing_veh174" vType="veh_passenger" speedFactor="1.03" vaporized=""/>
-    <personinfo id="ped111" depart="2981.00" type="ped_pedestrian" speedFactor="1.03" duration="498.00" waitingTime="54.00" timeLoss="103.87" traveltime="498.00">
-        <walk depart="2981.00" departPos="0.00" arrival="3479.00" arrivalPos="9.51" duration="498.00" routeLength="563.66" timeLoss="103.87" maxSpeed="1.43" waitingTime="54.00"/>
-    </personinfo>
-    <personinfo id="ped124" depart="3331.00" type="ped_pedestrian" speedFactor="1.00" duration="177.00" waitingTime="26.00" timeLoss="46.98" traveltime="177.00">
-        <walk depart="3331.00" departPos="0.00" arrival="3508.00" arrivalPos="79.36" duration="177.00" routeLength="181.20" timeLoss="46.98" maxSpeed="1.39" waitingTime="26.00"/>
-    </personinfo>
-    <tripinfo id="veh173" depart="3364.00" departLane="171279308#0_3" departPos="5.10" departSpeed="12.15" departDelay="0.16" arrival="3515.00" arrivalLane="171279281_1" arrivalPos="52.53" arrivalSpeed="11.37" duration="151.00" routeLength="1245.70" waitingTime="20.00" waitingCount="4" stopTime="0.00" timeLoss="46.40" rerouteNo="1" devices="tripinfo_veh173 routing_veh173" vType="veh_passenger" speedFactor="0.87" vaporized=""/>
-    <tripinfo id="veh177" depart="3442.00" departLane="345309747#1_4" departPos="5.10" departSpeed="0.00" departDelay="0.38" arrival="3529.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="14.51" duration="87.00" routeLength="654.20" waitingTime="23.00" waitingCount="2" stopTime="0.00" timeLoss="40.95" rerouteNo="1" devices="tripinfo_veh177 routing_veh177" vType="veh_passenger" speedFactor="1.07" vaporized=""/>
-    <tripinfo id="veh180" depart="3500.00" departLane="296573370#0_1" departPos="5.10" departSpeed="14.40" departDelay="0.05" arrival="3540.00" arrivalLane="151667779_1" arrivalPos="140.34" arrivalSpeed="14.06" duration="40.00" routeLength="512.15" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="3.87" rerouteNo="1" devices="tripinfo_veh180 routing_veh180" vType="veh_passenger" speedFactor="1.04" vaporized=""/>
-    <tripinfo id="veh181" depart="3520.00" departLane="171279308#0_1" departPos="5.10" departSpeed="13.93" departDelay="0.61" arrival="3557.00" arrivalLane="171279308#1_1" arrivalPos="19.02" arrivalSpeed="13.86" duration="37.00" routeLength="478.40" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="1.78" rerouteNo="0" devices="tripinfo_veh181 routing_veh181" vType="veh_passenger" speedFactor="1.00" vaporized=""/>
-    <tripinfo id="veh179" depart="3481.00" departLane="535685740_1" departPos="5.10" departSpeed="15.35" departDelay="0.50" arrival="3565.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="14.33" duration="84.00" routeLength="873.81" waitingTime="3.00" waitingCount="1" stopTime="0.00" timeLoss="25.95" rerouteNo="1" devices="tripinfo_veh179 routing_veh179" vType="veh_passenger" speedFactor="1.10" vaporized=""/>
-    <tripinfo id="veh182" depart="3539.00" departLane="153772332_1" departPos="5.10" departSpeed="0.00" departDelay="0.16" arrival="3579.00" arrivalLane="44868250_1" arrivalPos="70.54" arrivalSpeed="14.61" duration="40.00" routeLength="389.44" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="11.57" rerouteNo="1" devices="tripinfo_veh182 routing_veh182" vType="veh_passenger" speedFactor="1.10" vaporized=""/>
-    <tripinfo id="veh178" depart="3462.00" departLane="171279308#0_3" departPos="5.10" departSpeed="13.67" departDelay="0.94" arrival="3606.00" arrivalLane="153729961_1" arrivalPos="30.06" arrivalSpeed="12.46" duration="144.00" routeLength="1186.99" waitingTime="29.00" waitingCount="4" stopTime="0.00" timeLoss="54.95" rerouteNo="1" devices="tripinfo_veh178 routing_veh178" vType="veh_passenger" speedFactor="0.98" vaporized=""/>
-    <personinfo id="ped132" depart="3545.00" type="ped_pedestrian" speedFactor="1.09" duration="113.00" waitingTime="0.00" timeLoss="10.78" traveltime="113.00">
-        <walk depart="3545.00" departPos="0.00" arrival="3658.00" arrivalPos="79.36" duration="113.00" routeLength="154.45" timeLoss="10.78" maxSpeed="1.51" waitingTime="0.00"/>
-    </personinfo>
-    <personinfo id="ped120" depart="3223.00" type="ped_pedestrian" speedFactor="0.84" duration="445.00" waitingTime="5.00" timeLoss="49.43" traveltime="445.00">
-        <walk depart="3223.00" departPos="0.00" arrival="3668.00" arrivalPos="9.51" duration="445.00" routeLength="462.15" timeLoss="49.43" maxSpeed="1.17" waitingTime="5.00"/>
-    </personinfo>
-    <tripinfo id="veh185" depart="3598.00" departLane="296573370#0_1" departPos="5.10" departSpeed="11.56" departDelay="0.83" arrival="3716.00" arrivalLane="345309747#1_1" arrivalPos="41.54" arrivalSpeed="8.71" duration="118.00" routeLength="955.18" waitingTime="13.00" waitingCount="2" stopTime="0.00" timeLoss="31.18" rerouteNo="1" devices="tripinfo_veh185 routing_veh185" vType="veh_passenger" speedFactor="0.83" vaporized=""/>
-    <personinfo id="ped131" depart="3519.00" type="ped_pedestrian" speedFactor="0.96" duration="245.00" waitingTime="11.00" timeLoss="35.02" traveltime="245.00">
-        <walk depart="3519.00" departPos="0.00" arrival="3764.00" arrivalPos="12.66" duration="245.00" routeLength="280.55" timeLoss="35.02" maxSpeed="1.34" waitingTime="11.00"/>
-    </personinfo>
-    <personinfo id="ped125" depart="3357.00" type="ped_pedestrian" speedFactor="0.97" duration="427.00" waitingTime="30.00" timeLoss="43.65" traveltime="427.00">
-        <walk depart="3357.00" departPos="0.00" arrival="3784.00" arrivalPos="44.83" duration="427.00" routeLength="517.16" timeLoss="43.65" maxSpeed="1.35" waitingTime="30.00"/>
+    <tripinfo id="veh0" depart="0.00" departLane="296574026#0_3" departPos="5.10" departSpeed="14.72" departDelay="0.00" arrival="69.00" arrivalLane="151667779_2" arrivalPos="141.85" arrivalSpeed="13.53" duration="69.00" routeLength="660.31" waitingTime="8.00" waitingCount="2" stopTime="0.00" timeLoss="23.00" rerouteNo="1" devices="tripinfo_veh0 routing_veh0" vType="veh_passenger" speedFactor="1.06" vaporized=""/>
+    <tripinfo id="veh2" depart="39.00" departLane="171279308#0_1" departPos="5.10" departSpeed="13.03" departDelay="0.11" arrival="109.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="11.98" duration="70.00" routeLength="711.28" waitingTime="5.00" waitingCount="1" stopTime="0.00" timeLoss="14.42" rerouteNo="1" devices="tripinfo_veh2 routing_veh2" vType="veh_passenger" speedFactor="0.94" vaporized=""/>
+    <tripinfo id="veh3" depart="59.00" departLane="296574026#0_1" departPos="5.10" departSpeed="11.90" departDelay="0.67" arrival="136.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="11.61" duration="77.00" routeLength="633.50" waitingTime="10.00" waitingCount="2" stopTime="0.00" timeLoss="23.00" rerouteNo="1" devices="tripinfo_veh3 routing_veh3" vType="veh_passenger" speedFactor="0.86" vaporized=""/>
+    <tripinfo id="veh1" depart="20.00" departLane="171279308#0_3" departPos="5.10" departSpeed="13.03" departDelay="0.56" arrival="147.00" arrivalLane="171279281_1" arrivalPos="52.53" arrivalSpeed="12.13" duration="127.00" routeLength="1243.66" waitingTime="15.00" waitingCount="1" stopTime="0.00" timeLoss="29.14" rerouteNo="1" devices="tripinfo_veh1 routing_veh1" vType="veh_passenger" speedFactor="0.94" vaporized=""/>
+    <tripinfo id="veh4" depart="78.00" departLane="171279308#0_1" departPos="5.10" departSpeed="15.15" departDelay="0.22" arrival="147.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="14.56" duration="69.00" routeLength="711.28" waitingTime="9.00" waitingCount="1" stopTime="0.00" timeLoss="21.10" rerouteNo="1" devices="tripinfo_veh4 routing_veh4" vType="veh_passenger" speedFactor="1.09" vaporized=""/>
+    <personinfo id="ped0" depart="46.00" type="regular" speedFactor="0.83" duration="106.00" waitingTime="2.00" timeLoss="13.49" traveltime="106.00">
+        <walk depart="46.00" departPos="26.01" arrival="152.00" arrivalPos="50.39" duration="106.00" routeLength="106.86" timeLoss="13.49" maxSpeed="1.16" waitingTime="2.00"/>
+    </personinfo>
+    <tripinfo id="veh6" depart="117.00" departLane="171279308#1_3" departPos="5.10" departSpeed="8.71" departDelay="0.34" arrival="168.00" arrivalLane="154421019#1_1" arrivalPos="92.70" arrivalSpeed="12.98" duration="51.00" routeLength="402.95" waitingTime="9.00" waitingCount="2" stopTime="0.00" timeLoss="22.53" rerouteNo="1" devices="tripinfo_veh6 routing_veh6" vType="veh_passenger" speedFactor="1.03" vaporized=""/>
+    <personinfo id="ePed0" depart="46.00" type="elderly" speedFactor="1.08" duration="152.00" waitingTime="7.00" timeLoss="22.16" traveltime="152.00">
+        <walk depart="46.00" departPos="1.52" arrival="198.00" arrivalPos="54.52" duration="152.00" routeLength="97.70" timeLoss="22.16" maxSpeed="0.75" waitingTime="7.00"/>
+    </personinfo>
+    <tripinfo id="veh8" depart="156.00" departLane="153772332_0" departPos="5.10" departSpeed="13.89" departDelay="0.45" arrival="202.00" arrivalLane="151667779_2" arrivalPos="141.85" arrivalSpeed="14.82" duration="46.00" routeLength="494.55" waitingTime="2.00" waitingCount="1" stopTime="0.00" timeLoss="12.96" rerouteNo="1" devices="tripinfo_veh8 routing_veh8" vType="veh_passenger" speedFactor="1.12" vaporized=""/>
+    <tripinfo id="veh7" depart="137.00" departLane="535685740_0" departPos="5.10" departSpeed="14.54" departDelay="0.89" arrival="223.00" arrivalLane="244739215#1_1" arrivalPos="161.40" arrivalSpeed="13.97" duration="86.00" routeLength="692.77" waitingTime="17.00" waitingCount="2" stopTime="0.00" timeLoss="37.35" rerouteNo="1" devices="tripinfo_veh7 routing_veh7" vType="veh_passenger" speedFactor="1.05" vaporized=""/>
+    <personinfo id="mPed0" depart="46.00" type="mobility_aid" speedFactor="0.89" duration="209.00" waitingTime="14.00" timeLoss="34.25" traveltime="209.00">
+        <walk depart="46.00" departPos="9.23" arrival="255.00" arrivalPos="52.33" duration="209.00" routeLength="107.60" timeLoss="34.25" maxSpeed="0.62" waitingTime="14.00"/>
+    </personinfo>
+    <tripinfo id="veh11" depart="214.00" departLane="296573370#1_3" departPos="5.10" departSpeed="13.77" departDelay="0.11" arrival="261.00" arrivalLane="44868250_1" arrivalPos="70.54" arrivalSpeed="12.69" duration="47.00" routeLength="491.55" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="9.28" rerouteNo="1" devices="tripinfo_veh11 routing_veh11" vType="veh_passenger" speedFactor="0.99" vaporized=""/>
+    <tripinfo id="veh12" depart="234.00" departLane="244739184#2_1" departPos="5.10" departSpeed="12.87" departDelay="0.67" arrival="283.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="12.34" duration="49.00" routeLength="412.13" waitingTime="9.00" waitingCount="1" stopTime="0.00" timeLoss="16.08" rerouteNo="1" devices="tripinfo_veh12 routing_veh12" vType="veh_passenger" speedFactor="0.93" vaporized=""/>
+    <tripinfo id="veh15" depart="292.00" departLane="296574026#0_1" departPos="5.10" departSpeed="14.42" departDelay="0.34" arrival="328.00" arrivalLane="244739215#1_1" arrivalPos="161.40" arrivalSpeed="13.54" duration="36.00" routeLength="434.93" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="4.66" rerouteNo="1" devices="tripinfo_veh15 routing_veh15" vType="veh_passenger" speedFactor="1.04" vaporized=""/>
+    <tripinfo id="veh14" depart="273.00" departLane="171279308#0_4" departPos="5.10" departSpeed="15.17" departDelay="0.78" arrival="350.00" arrivalLane="244739184#2_3" arrivalPos="158.73" arrivalSpeed="13.98" duration="77.00" routeLength="974.13" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="11.60" rerouteNo="1" devices="tripinfo_veh14 routing_veh14" vType="veh_passenger" speedFactor="1.09" vaporized=""/>
+    <personinfo id="ped10" depart="371.00" type="regular" speedFactor="1.06" duration="10.00" waitingTime="0.00" timeLoss="2.20" traveltime="10.00">
+        <walk depart="371.00" departPos="1.71" arrival="381.00" arrivalPos="1.99" duration="10.00" routeLength="11.44" timeLoss="2.20" maxSpeed="1.47" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="mPed10" depart="371.00" type="mobility_aid" speedFactor="1.02" duration="13.00" waitingTime="0.00" timeLoss="1.37" traveltime="13.00">
+        <walk depart="371.00" departPos="8.23" arrival="384.00" arrivalPos="4.77" duration="13.00" routeLength="8.26" timeLoss="1.37" maxSpeed="0.71" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="ePed10" depart="371.00" type="elderly" speedFactor="1.14" duration="15.00" waitingTime="0.00" timeLoss="2.19" traveltime="15.00">
+        <walk depart="371.00" departPos="3.02" arrival="386.00" arrivalPos="1.46" duration="15.00" routeLength="10.17" timeLoss="2.19" maxSpeed="0.79" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="ped2" depart="166.00" type="regular" speedFactor="0.95" duration="225.00" waitingTime="31.00" timeLoss="51.45" traveltime="225.00">
+        <walk depart="166.00" departPos="53.68" arrival="391.00" arrivalPos="11.57" duration="225.00" routeLength="228.89" timeLoss="51.45" maxSpeed="1.32" waitingTime="31.00"/>
+    </personinfo>
+    <tripinfo id="veh16" depart="312.00" departLane="171279308#0_4" departPos="5.10" departSpeed="14.49" departDelay="0.89" arrival="397.00" arrivalLane="44868250_1" arrivalPos="70.54" arrivalSpeed="13.47" duration="85.00" routeLength="881.68" waitingTime="12.00" waitingCount="1" stopTime="0.00" timeLoss="22.10" rerouteNo="1" devices="tripinfo_veh16 routing_veh16" vType="veh_passenger" speedFactor="1.04" vaporized=""/>
+    <personinfo id="ped4" depart="177.00" type="regular" speedFactor="1.18" duration="224.00" waitingTime="0.00" timeLoss="23.84" traveltime="224.00">
+        <walk depart="177.00" departPos="0.46" arrival="401.00" arrivalPos="36.42" duration="224.00" routeLength="327.92" timeLoss="23.84" maxSpeed="1.64" waitingTime="0.00"/>
+    </personinfo>
+    <tripinfo id="veh18" depart="350.00" departLane="171279308#0_1" departPos="5.10" departSpeed="15.11" departDelay="0.01" arrival="404.00" arrivalLane="151667779_0" arrivalPos="141.85" arrivalSpeed="14.80" duration="54.00" routeLength="778.01" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="2.20" rerouteNo="1" devices="tripinfo_veh18 routing_veh18" vType="veh_passenger" speedFactor="1.09" vaporized=""/>
+    <tripinfo id="veh19" depart="370.00" departLane="171279308#0_4" departPos="5.10" departSpeed="13.85" departDelay="0.56" arrival="452.00" arrivalLane="244739184#1_3" arrivalPos="52.25" arrivalSpeed="12.78" duration="82.00" routeLength="805.91" waitingTime="10.00" waitingCount="1" stopTime="0.00" timeLoss="22.29" rerouteNo="1" devices="tripinfo_veh19 routing_veh19" vType="veh_passenger" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="veh22" depart="428.00" departLane="296574026#0_1" departPos="5.10" departSpeed="12.18" departDelay="0.23" arrival="471.00" arrivalLane="244739215#1_1" arrivalPos="161.40" arrivalSpeed="11.06" duration="43.00" routeLength="434.93" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="5.75" rerouteNo="1" devices="tripinfo_veh22 routing_veh22" vType="veh_passenger" speedFactor="0.88" vaporized=""/>
+    <personinfo id="ped8" depart="353.00" type="regular" speedFactor="1.02" duration="120.00" waitingTime="22.00" timeLoss="33.48" traveltime="120.00">
+        <walk depart="353.00" departPos="8.28" arrival="473.00" arrivalPos="56.56" duration="120.00" routeLength="122.92" timeLoss="33.48" maxSpeed="1.42" waitingTime="22.00"/>
+    </personinfo>
+    <personinfo id="mPed2" depart="166.00" type="mobility_aid" speedFactor="1.02" duration="319.00" waitingTime="11.00" timeLoss="43.14" traveltime="319.00">
+        <walk depart="166.00" departPos="28.65" arrival="485.00" arrivalPos="3.21" duration="319.00" routeLength="195.50" timeLoss="43.14" maxSpeed="0.71" waitingTime="11.00"/>
+    </personinfo>
+    <tripinfo id="veh23" depart="448.00" departLane="171279308#0_1" departPos="5.10" departSpeed="11.81" departDelay="0.78" arrival="492.00" arrivalLane="171279308#1_1" arrivalPos="19.02" arrivalSpeed="11.03" duration="44.00" routeLength="478.40" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="2.67" rerouteNo="0" devices="tripinfo_veh23 routing_veh23" vType="veh_passenger" speedFactor="0.85" vaporized=""/>
+    <tripinfo id="veh20" depart="389.00" departLane="171279308#0_4" departPos="5.10" departSpeed="12.51" departDelay="0.12" arrival="494.00" arrivalLane="44868250_1" arrivalPos="70.54" arrivalSpeed="11.42" duration="105.00" routeLength="881.68" waitingTime="20.00" waitingCount="1" stopTime="0.00" timeLoss="31.92" rerouteNo="1" devices="tripinfo_veh20 routing_veh20" vType="veh_passenger" speedFactor="0.90" vaporized=""/>
+    <personinfo id="ped1" depart="124.00" type="regular" speedFactor="0.87" duration="393.00" waitingTime="49.00" timeLoss="85.07" traveltime="393.00">
+        <walk depart="124.00" departPos="4.72" arrival="517.00" arrivalPos="19.47" duration="393.00" routeLength="373.49" timeLoss="85.07" maxSpeed="1.21" waitingTime="49.00"/>
+    </personinfo>
+    <personinfo id="ePed13" depart="430.00" type="elderly" speedFactor="1.12" duration="91.00" waitingTime="0.00" timeLoss="10.63" traveltime="91.00">
+        <walk depart="430.00" departPos="79.10" arrival="521.00" arrivalPos="4.65" duration="91.00" routeLength="62.52" timeLoss="10.63" maxSpeed="0.78" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="ePed2" depart="166.00" type="elderly" speedFactor="1.16" duration="361.00" waitingTime="29.00" timeLoss="64.27" traveltime="361.00">
+        <walk depart="166.00" departPos="63.24" arrival="527.00" arrivalPos="11.97" duration="361.00" routeLength="238.85" timeLoss="64.27" maxSpeed="0.80" waitingTime="29.00"/>
+    </personinfo>
+    <personinfo id="ped13" depart="430.00" type="regular" speedFactor="1.01" duration="98.00" waitingTime="0.00" timeLoss="10.86" traveltime="98.00">
+        <walk depart="430.00" departPos="7.86" arrival="528.00" arrivalPos="16.41" duration="98.00" routeLength="122.01" timeLoss="10.86" maxSpeed="1.40" waitingTime="0.00"/>
+    </personinfo>
+    <tripinfo id="veh25" depart="487.00" departLane="153772332_0" departPos="5.10" departSpeed="13.89" departDelay="0.90" arrival="540.00" arrivalLane="151667779_3" arrivalPos="141.85" arrivalSpeed="15.44" duration="53.00" routeLength="487.48" waitingTime="11.00" waitingCount="1" stopTime="0.00" timeLoss="20.45" rerouteNo="1" devices="tripinfo_veh25 routing_veh25" vType="veh_passenger" speedFactor="1.12" vaporized=""/>
+    <personinfo id="ped5" depart="252.00" type="regular" speedFactor="1.01" duration="293.00" waitingTime="29.00" timeLoss="57.67" traveltime="293.00">
+        <walk depart="252.00" departPos="5.72" arrival="545.00" arrivalPos="32.14" duration="293.00" routeLength="328.82" timeLoss="57.67" maxSpeed="1.40" waitingTime="29.00"/>
+    </personinfo>
+    <personinfo id="ped3" depart="176.00" type="regular" speedFactor="1.13" duration="379.00" waitingTime="6.00" timeLoss="43.18" traveltime="379.00">
+        <walk depart="176.00" departPos="17.50" arrival="555.00" arrivalPos="21.47" duration="379.00" routeLength="528.31" timeLoss="43.18" maxSpeed="1.57" waitingTime="6.00"/>
+    </personinfo>
+    <personinfo id="mPed13" depart="430.00" type="mobility_aid" speedFactor="1.06" duration="126.00" waitingTime="0.00" timeLoss="11.92" traveltime="126.00">
+        <walk depart="430.00" departPos="28.79" arrival="556.00" arrivalPos="33.69" duration="126.00" routeLength="83.79" timeLoss="11.92" maxSpeed="0.73" waitingTime="0.00"/>
+    </personinfo>
+    <tripinfo id="veh27" depart="525.00" departLane="153729961_0" departPos="5.10" departSpeed="13.89" departDelay="0.01" arrival="566.00" arrivalLane="244739215#1_1" arrivalPos="161.40" arrivalSpeed="13.70" duration="41.00" routeLength="408.81" waitingTime="7.00" waitingCount="1" stopTime="0.00" timeLoss="12.98" rerouteNo="1" devices="tripinfo_veh27 routing_veh27" vType="veh_passenger" speedFactor="1.06" vaporized=""/>
+    <tripinfo id="veh24" depart="467.00" departLane="535685740_0" departPos="5.10" departSpeed="12.59" departDelay="0.34" arrival="579.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="11.49" duration="112.00" routeLength="869.63" waitingTime="24.00" waitingCount="2" stopTime="0.00" timeLoss="41.58" rerouteNo="1" devices="tripinfo_veh24 routing_veh24" vType="veh_passenger" speedFactor="0.91" vaporized=""/>
+    <tripinfo id="veh26" depart="506.00" departLane="409870911#0_1" departPos="5.10" departSpeed="13.89" departDelay="0.45" arrival="587.00" arrivalLane="244739215#1_1" arrivalPos="161.40" arrivalSpeed="14.98" duration="81.00" routeLength="693.15" waitingTime="11.00" waitingCount="3" stopTime="0.00" timeLoss="32.77" rerouteNo="1" devices="tripinfo_veh26 routing_veh26" vType="veh_passenger" speedFactor="1.10" vaporized=""/>
+    <personinfo id="ePed8" depart="353.00" type="elderly" speedFactor="1.00" duration="279.00" waitingTime="17.00" timeLoss="45.35" traveltime="279.00">
+        <walk depart="353.00" departPos="49.64" arrival="632.00" arrivalPos="57.92" duration="279.00" routeLength="162.91" timeLoss="45.35" maxSpeed="0.70" waitingTime="17.00"/>
+    </personinfo>
+    <personinfo id="ped14" depart="496.00" type="regular" speedFactor="1.03" duration="141.00" waitingTime="25.00" timeLoss="36.45" traveltime="141.00">
+        <walk depart="496.00" departPos="68.70" arrival="637.00" arrivalPos="100.82" duration="141.00" routeLength="150.34" timeLoss="36.45" maxSpeed="1.44" waitingTime="25.00"/>
+    </personinfo>
+    <personinfo id="ped6" depart="304.00" type="regular" speedFactor="0.88" duration="335.00" waitingTime="40.00" timeLoss="72.42" traveltime="335.00">
+        <walk depart="304.00" departPos="17.20" arrival="639.00" arrivalPos="44.77" duration="335.00" routeLength="322.03" timeLoss="72.42" maxSpeed="1.23" waitingTime="40.00"/>
+    </personinfo>
+    <tripinfo id="veh28" depart="545.00" departLane="535685740_0" departPos="5.10" departSpeed="13.29" departDelay="0.56" arrival="658.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="12.81" duration="113.00" routeLength="869.63" waitingTime="31.00" waitingCount="2" stopTime="0.00" timeLoss="45.76" rerouteNo="1" devices="tripinfo_veh28 routing_veh28" vType="veh_passenger" speedFactor="0.96" vaporized=""/>
+    <personinfo id="ped18" depart="584.00" type="regular" speedFactor="1.06" duration="82.00" waitingTime="0.00" timeLoss="8.78" traveltime="82.00">
+        <walk depart="584.00" departPos="40.07" arrival="666.00" arrivalPos="72.08" duration="82.00" routeLength="107.98" timeLoss="8.78" maxSpeed="1.47" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="ePed14" depart="496.00" type="elderly" speedFactor="0.99" duration="175.00" waitingTime="5.00" timeLoss="23.57" traveltime="175.00">
+        <walk depart="496.00" departPos="45.19" arrival="671.00" arrivalPos="134.06" duration="175.00" routeLength="103.88" timeLoss="23.57" maxSpeed="0.69" waitingTime="5.00"/>
+    </personinfo>
+    <tripinfo id="veh30" depart="584.00" departLane="296574027_1" departPos="5.10" departSpeed="13.45" departDelay="0.68" arrival="688.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="13.44" duration="104.00" routeLength="838.53" waitingTime="22.00" waitingCount="2" stopTime="0.00" timeLoss="39.40" rerouteNo="1" devices="tripinfo_veh30 routing_veh30" vType="veh_passenger" speedFactor="0.97" vaporized=""/>
+    <tripinfo id="veh33" depart="642.00" departLane="296573370#0_3" departPos="5.10" departSpeed="14.90" departDelay="0.34" arrival="705.00" arrivalLane="44868250_1" arrivalPos="70.54" arrivalSpeed="14.38" duration="63.00" routeLength="634.46" waitingTime="5.00" waitingCount="1" stopTime="0.00" timeLoss="17.23" rerouteNo="1" devices="tripinfo_veh33 routing_veh33" vType="veh_passenger" speedFactor="1.07" vaporized=""/>
+    <personinfo id="mPed8" depart="353.00" type="mobility_aid" speedFactor="0.98" duration="355.00" waitingTime="11.00" timeLoss="46.33" traveltime="355.00">
+        <walk depart="353.00" departPos="51.61" arrival="708.00" arrivalPos="13.44" duration="355.00" routeLength="209.36" timeLoss="46.33" maxSpeed="0.68" waitingTime="11.00"/>
+    </personinfo>
+    <tripinfo id="veh31" depart="603.00" departLane="171279308#0_3" departPos="5.10" departSpeed="13.23" departDelay="0.23" arrival="717.00" arrivalLane="337873123_0" arrivalPos="5.09" arrivalSpeed="8.03" duration="114.00" routeLength="1155.15" waitingTime="9.00" waitingCount="2" stopTime="0.00" timeLoss="24.20" rerouteNo="1" devices="tripinfo_veh31 routing_veh31" vType="veh_passenger" speedFactor="0.95" vaporized=""/>
+    <personinfo id="mPed3" depart="176.00" type="mobility_aid" speedFactor="1.18" duration="547.00" waitingTime="5.00" timeLoss="59.82" traveltime="547.00">
+        <walk depart="176.00" departPos="92.97" arrival="723.00" arrivalPos="225.82" duration="547.00" routeLength="399.44" timeLoss="59.82" maxSpeed="0.82" waitingTime="5.00"/>
+    </personinfo>
+    <tripinfo id="veh35" depart="681.00" departLane="296573370#0_1" departPos="5.10" departSpeed="14.08" departDelay="0.45" arrival="725.00" arrivalLane="171279256_1" arrivalPos="224.13" arrivalSpeed="12.91" duration="44.00" routeLength="493.34" waitingTime="1.00" waitingCount="1" stopTime="0.00" timeLoss="8.53" rerouteNo="1" devices="tripinfo_veh35 routing_veh35" vType="veh_passenger" speedFactor="1.01" vaporized=""/>
+    <tripinfo id="veh32" depart="623.00" departLane="154421019#1_1" departPos="5.10" departSpeed="12.42" departDelay="0.79" arrival="730.00" arrivalLane="244739215#1_1" arrivalPos="161.40" arrivalSpeed="12.34" duration="107.00" routeLength="797.26" waitingTime="23.00" waitingCount="3" stopTime="0.00" timeLoss="40.35" rerouteNo="1" devices="tripinfo_veh32 routing_veh32" vType="veh_passenger" speedFactor="0.89" vaporized=""/>
+    <personinfo id="mPed18" depart="584.00" type="mobility_aid" speedFactor="1.23" duration="148.00" waitingTime="0.00" timeLoss="15.51" traveltime="148.00">
+        <walk depart="584.00" departPos="44.11" arrival="732.00" arrivalPos="81.03" duration="148.00" routeLength="112.89" timeLoss="15.51" maxSpeed="0.85" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="mPed6" depart="304.00" type="mobility_aid" speedFactor="1.02" duration="462.00" waitingTime="23.00" timeLoss="67.77" traveltime="462.00">
+        <walk depart="304.00" departPos="0.61" arrival="766.00" arrivalPos="61.29" duration="462.00" routeLength="278.62" timeLoss="67.77" maxSpeed="0.71" waitingTime="23.00"/>
+    </personinfo>
+    <personinfo id="ped21" depart="677.00" type="regular" speedFactor="1.06" duration="89.00" waitingTime="16.00" timeLoss="25.11" traveltime="89.00">
+        <walk depart="677.00" departPos="45.55" arrival="766.00" arrivalPos="128.53" duration="89.00" routeLength="94.54" timeLoss="25.11" maxSpeed="1.48" waitingTime="16.00"/>
+    </personinfo>
+    <personinfo id="ePed6" depart="304.00" type="elderly" speedFactor="1.17" duration="496.00" waitingTime="12.00" timeLoss="72.86" traveltime="496.00">
+        <walk depart="304.00" departPos="31.45" arrival="800.00" arrivalPos="37.29" duration="496.00" routeLength="343.75" timeLoss="72.86" maxSpeed="0.81" waitingTime="12.00"/>
+    </personinfo>
+    <personinfo id="mPed1" depart="124.00" type="mobility_aid" speedFactor="0.99" duration="677.00" waitingTime="21.00" timeLoss="90.65" traveltime="677.00">
+        <walk depart="124.00" departPos="29.43" arrival="801.00" arrivalPos="12.27" duration="677.00" routeLength="405.39" timeLoss="90.65" maxSpeed="0.69" waitingTime="21.00"/>
+    </personinfo>
+    <personinfo id="ePed18" depart="584.00" type="elderly" speedFactor="1.10" duration="221.00" waitingTime="0.00" timeLoss="20.37" traveltime="221.00">
+        <walk depart="584.00" departPos="10.72" arrival="805.00" arrivalPos="87.63" duration="221.00" routeLength="152.88" timeLoss="20.37" maxSpeed="0.76" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="ePed4" depart="177.00" type="elderly" speedFactor="0.89" duration="633.00" waitingTime="2.00" timeLoss="62.78" traveltime="633.00">
+        <walk depart="177.00" departPos="1.26" arrival="810.00" arrivalPos="61.86" duration="633.00" routeLength="352.55" timeLoss="62.78" maxSpeed="0.62" waitingTime="2.00"/>
+    </personinfo>
+    <personinfo id="ped23" depart="743.00" type="regular" speedFactor="0.91" duration="69.00" waitingTime="0.00" timeLoss="8.06" traveltime="69.00">
+        <walk depart="743.00" departPos="12.11" arrival="812.00" arrivalPos="6.80" duration="69.00" routeLength="77.06" timeLoss="8.06" maxSpeed="1.26" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="ped7" depart="305.00" type="regular" speedFactor="0.91" duration="510.00" waitingTime="23.00" timeLoss="72.97" traveltime="510.00">
+        <walk depart="305.00" departPos="59.93" arrival="815.00" arrivalPos="6.15" duration="510.00" routeLength="555.59" timeLoss="72.97" maxSpeed="1.27" waitingTime="23.00"/>
+    </personinfo>
+    <tripinfo id="veh39" depart="759.00" departLane="171279308#0_1" departPos="5.10" departSpeed="15.47" departDelay="0.68" arrival="824.00" arrivalLane="151667779_0" arrivalPos="141.85" arrivalSpeed="14.64" duration="65.00" routeLength="778.01" waitingTime="6.00" waitingCount="1" stopTime="0.00" timeLoss="14.54" rerouteNo="1" devices="tripinfo_veh39 routing_veh39" vType="veh_passenger" speedFactor="1.11" vaporized=""/>
+    <tripinfo id="veh37" depart="720.00" departLane="-44813268_0" departPos="5.10" departSpeed="13.24" departDelay="0.57" arrival="828.00" arrivalLane="244739215#0_4" arrivalPos="134.51" arrivalSpeed="12.24" duration="108.00" routeLength="934.26" waitingTime="13.00" waitingCount="2" stopTime="0.00" timeLoss="35.09" rerouteNo="1" devices="tripinfo_veh37 routing_veh37" vType="veh_passenger" speedFactor="0.95" vaporized=""/>
+    <personinfo id="mPed14" depart="496.00" type="mobility_aid" speedFactor="1.01" duration="339.00" waitingTime="12.00" timeLoss="46.59" traveltime="339.00">
+        <walk depart="496.00" departPos="19.63" arrival="835.00" arrivalPos="1.79" duration="339.00" routeLength="205.24" timeLoss="46.59" maxSpeed="0.70" waitingTime="12.00"/>
+    </personinfo>
+    <personinfo id="ePed5" depart="252.00" type="elderly" speedFactor="0.83" duration="586.00" waitingTime="23.00" timeLoss="80.33" traveltime="586.00">
+        <walk depart="252.00" departPos="0.41" arrival="838.00" arrivalPos="7.93" duration="586.00" routeLength="290.18" timeLoss="80.33" maxSpeed="0.57" waitingTime="23.00"/>
+    </personinfo>
+    <personinfo id="ePed1" depart="124.00" type="elderly" speedFactor="0.94" duration="714.00" waitingTime="6.00" timeLoss="76.32" traveltime="714.00">
+        <walk depart="124.00" departPos="40.32" arrival="838.00" arrivalPos="3.52" duration="714.00" routeLength="417.22" timeLoss="76.32" maxSpeed="0.65" waitingTime="6.00"/>
+    </personinfo>
+    <personinfo id="ePed3" depart="176.00" type="elderly" speedFactor="1.01" duration="667.00" waitingTime="4.00" timeLoss="69.09" traveltime="667.00">
+        <walk depart="176.00" departPos="204.49" arrival="843.00" arrivalPos="316.99" duration="667.00" routeLength="419.78" timeLoss="69.09" maxSpeed="0.70" waitingTime="4.00"/>
+    </personinfo>
+    <personinfo id="mPed23" depart="743.00" type="mobility_aid" speedFactor="1.03" duration="102.00" waitingTime="0.00" timeLoss="9.51" traveltime="102.00">
+        <walk depart="743.00" departPos="4.28" arrival="845.00" arrivalPos="3.75" duration="102.00" routeLength="66.18" timeLoss="9.51" maxSpeed="0.72" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="mPed21" depart="677.00" type="mobility_aid" speedFactor="1.05" duration="169.00" waitingTime="4.00" timeLoss="32.14" traveltime="169.00">
+        <walk depart="677.00" departPos="31.21" arrival="846.00" arrivalPos="108.67" duration="169.00" routeLength="100.05" timeLoss="32.14" maxSpeed="0.73" waitingTime="4.00"/>
+    </personinfo>
+    <tripinfo id="veh36" depart="700.00" departLane="171279308#0_3" departPos="5.10" departSpeed="13.94" departDelay="0.01" arrival="853.00" arrivalLane="337873123_0" arrivalPos="5.09" arrivalSpeed="7.96" duration="153.00" routeLength="1155.15" waitingTime="39.00" waitingCount="5" stopTime="0.00" timeLoss="68.26" rerouteNo="1" devices="tripinfo_veh36 routing_veh36" vType="veh_passenger" speedFactor="1.00" vaporized=""/>
+    <personinfo id="mPed5" depart="252.00" type="mobility_aid" speedFactor="0.96" duration="604.00" waitingTime="36.00" timeLoss="123.11" traveltime="604.00">
+        <walk depart="252.00" departPos="1.49" arrival="856.00" arrivalPos="36.55" duration="604.00" routeLength="319.88" timeLoss="123.11" maxSpeed="0.67" waitingTime="36.00"/>
+    </personinfo>
+    <tripinfo id="veh41" depart="798.00" departLane="153772332_0" departPos="5.10" departSpeed="13.89" departDelay="0.79" arrival="859.00" arrivalLane="296573811#1_2" arrivalPos="25.33" arrivalSpeed="15.20" duration="61.00" routeLength="541.88" waitingTime="10.00" waitingCount="2" stopTime="0.00" timeLoss="25.78" rerouteNo="1" devices="tripinfo_veh41 routing_veh41" vType="veh_passenger" speedFactor="1.16" vaporized=""/>
+    <personinfo id="ePed23" depart="743.00" type="elderly" speedFactor="1.04" duration="122.00" waitingTime="0.00" timeLoss="12.67" traveltime="122.00">
+        <walk depart="743.00" departPos="19.98" arrival="865.00" arrivalPos="0.88" duration="122.00" routeLength="79.02" timeLoss="12.67" maxSpeed="0.72" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="mPed4" depart="177.00" type="mobility_aid" speedFactor="0.90" duration="718.00" waitingTime="5.00" timeLoss="78.23" traveltime="718.00">
+        <walk depart="177.00" departPos="1.24" arrival="895.00" arrivalPos="109.74" duration="718.00" routeLength="400.44" timeLoss="78.23" maxSpeed="0.63" waitingTime="5.00"/>
+    </personinfo>
+    <personinfo id="ped15" depart="529.00" type="regular" speedFactor="1.07" duration="390.00" waitingTime="30.00" timeLoss="69.10" traveltime="390.00">
+        <walk depart="529.00" departPos="154.57" arrival="919.00" arrivalPos="3.15" duration="390.00" routeLength="477.68" timeLoss="69.10" maxSpeed="1.49" waitingTime="30.00"/>
+    </personinfo>
+    <personinfo id="ePed21" depart="677.00" type="elderly" speedFactor="0.89" duration="246.00" waitingTime="2.00" timeLoss="25.76" traveltime="246.00">
+        <walk depart="677.00" departPos="28.60" arrival="923.00" arrivalPos="70.37" duration="246.00" routeLength="135.74" timeLoss="25.76" maxSpeed="0.62" waitingTime="2.00"/>
+    </personinfo>
+    <tripinfo id="veh42" depart="817.00" departLane="296573370#0_1" departPos="5.10" departSpeed="13.01" departDelay="0.35" arrival="932.00" arrivalLane="171279281_1" arrivalPos="52.53" arrivalSpeed="12.79" duration="115.00" routeLength="992.62" waitingTime="16.00" waitingCount="2" stopTime="0.00" timeLoss="36.34" rerouteNo="1" devices="tripinfo_veh42 routing_veh42" vType="veh_passenger" speedFactor="0.94" vaporized=""/>
+    <tripinfo id="veh44" depart="856.00" departLane="171279308#0_4" departPos="5.10" departSpeed="15.68" departDelay="0.46" arrival="936.00" arrivalLane="244739215#0_4" arrivalPos="134.51" arrivalSpeed="14.58" duration="80.00" routeLength="903.70" waitingTime="11.00" waitingCount="1" stopTime="0.00" timeLoss="21.60" rerouteNo="1" devices="tripinfo_veh44 routing_veh44" vType="veh_passenger" speedFactor="1.13" vaporized=""/>
+    <personinfo id="ped9" depart="355.00" type="regular" speedFactor="0.97" duration="603.00" waitingTime="7.00" timeLoss="69.18" traveltime="603.00">
+        <walk depart="355.00" departPos="52.56" arrival="958.00" arrivalPos="55.69" duration="603.00" routeLength="721.90" timeLoss="69.18" maxSpeed="1.35" waitingTime="7.00"/>
+    </personinfo>
+    <tripinfo id="veh46" depart="895.00" departLane="171279308#0_4" departPos="5.10" departSpeed="12.40" departDelay="0.57" arrival="965.00" arrivalLane="44868247_1" arrivalPos="218.69" arrivalSpeed="11.43" duration="70.00" routeLength="736.41" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="9.63" rerouteNo="1" devices="tripinfo_veh46 routing_veh46" vType="veh_passenger" speedFactor="0.89" vaporized=""/>
+    <personinfo id="ePed9" depart="355.00" type="elderly" speedFactor="1.00" duration="613.00" waitingTime="0.00" timeLoss="62.14" traveltime="613.00">
+        <walk depart="355.00" departPos="406.64" arrival="968.00" arrivalPos="69.20" duration="613.00" routeLength="381.32" timeLoss="62.14" maxSpeed="0.69" waitingTime="0.00"/>
+    </personinfo>
+    <tripinfo id="veh47" depart="914.00" departLane="171279308#0_3" departPos="5.10" departSpeed="15.86" departDelay="0.12" arrival="985.00" arrivalLane="409870911#0_1" arrivalPos="21.55" arrivalSpeed="14.91" duration="71.00" routeLength="900.39" waitingTime="5.00" waitingCount="1" stopTime="0.00" timeLoss="13.99" rerouteNo="1" devices="tripinfo_veh47 routing_veh47" vType="veh_passenger" speedFactor="1.14" vaporized=""/>
+    <personinfo id="ped12" depart="424.00" type="regular" speedFactor="1.03" duration="565.00" waitingTime="66.00" timeLoss="119.18" traveltime="565.00">
+        <walk depart="424.00" departPos="89.04" arrival="989.00" arrivalPos="44.85" duration="565.00" routeLength="639.82" timeLoss="119.18" maxSpeed="1.44" waitingTime="66.00"/>
+    </personinfo>
+    <personinfo id="ped22" depart="697.00" type="regular" speedFactor="1.18" duration="305.00" waitingTime="17.00" timeLoss="45.92" traveltime="305.00">
+        <walk depart="697.00" departPos="53.86" arrival="1002.00" arrivalPos="31.71" duration="305.00" routeLength="424.58" timeLoss="45.92" maxSpeed="1.64" waitingTime="17.00"/>
+    </personinfo>
+    <personinfo id="ped29" depart="974.00" type="regular" speedFactor="1.11" duration="61.00" waitingTime="0.00" timeLoss="5.83" traveltime="61.00">
+        <walk depart="974.00" departPos="18.94" arrival="1035.00" arrivalPos="101.42" duration="61.00" routeLength="85.01" timeLoss="5.83" maxSpeed="1.54" waitingTime="0.00"/>
+    </personinfo>
+    <tripinfo id="veh48" depart="934.00" departLane="171279308#0_3" departPos="5.10" departSpeed="13.28" departDelay="0.68" arrival="1036.00" arrivalLane="153772332_0" arrivalPos="14.68" arrivalSpeed="9.17" duration="102.00" routeLength="1027.33" waitingTime="6.00" waitingCount="2" stopTime="0.00" timeLoss="22.50" rerouteNo="1" devices="tripinfo_veh48 routing_veh48" vType="veh_passenger" speedFactor="0.96" vaporized=""/>
+    <tripinfo id="veh45" depart="875.00" departLane="171279308#0_3" departPos="5.10" departSpeed="10.19" departDelay="0.01" arrival="1041.00" arrivalLane="171279281_1" arrivalPos="52.53" arrivalSpeed="9.81" duration="166.00" routeLength="1243.66" waitingTime="17.00" waitingCount="3" stopTime="0.00" timeLoss="40.92" rerouteNo="1" devices="tripinfo_veh45 routing_veh45" vType="veh_passenger" speedFactor="0.73" vaporized=""/>
+    <personinfo id="ePed7" depart="305.00" type="elderly" speedFactor="1.10" duration="761.00" waitingTime="25.00" timeLoss="105.22" traveltime="761.00">
+        <walk depart="305.00" departPos="8.53" arrival="1066.00" arrivalPos="10.90" duration="761.00" routeLength="499.43" timeLoss="105.22" maxSpeed="0.76" waitingTime="25.00"/>
+    </personinfo>
+    <tripinfo id="veh49" depart="953.00" departLane="535685740_0" departPos="5.10" departSpeed="12.77" departDelay="0.24" arrival="1066.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="12.03" duration="113.00" routeLength="869.63" waitingTime="19.00" waitingCount="2" stopTime="0.00" timeLoss="42.62" rerouteNo="1" devices="tripinfo_veh49 routing_veh49" vType="veh_passenger" speedFactor="0.92" vaporized=""/>
+    <tripinfo id="veh54" depart="1050.00" departLane="244739215#0_1" departPos="5.10" departSpeed="13.89" departDelay="0.02" arrival="1072.00" arrivalLane="244739215#1_1" arrivalPos="161.40" arrivalSpeed="13.68" duration="22.00" routeLength="296.97" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="1.06" rerouteNo="0" devices="tripinfo_veh54 routing_veh54" vType="veh_passenger" speedFactor="1.06" vaporized=""/>
+    <tripinfo id="veh51" depart="992.00" departLane="440992793_0" departPos="5.10" departSpeed="13.89" departDelay="0.35" arrival="1087.00" arrivalLane="171279267_4" arrivalPos="100.90" arrivalSpeed="14.22" duration="95.00" routeLength="560.23" waitingTime="38.00" waitingCount="2" stopTime="0.00" timeLoss="56.26" rerouteNo="1" devices="tripinfo_veh51 routing_veh51" vType="veh_passenger" speedFactor="1.09" vaporized=""/>
+    <personinfo id="ped19" depart="604.00" type="regular" speedFactor="1.03" duration="487.00" waitingTime="39.00" timeLoss="87.56" traveltime="487.00">
+        <walk depart="604.00" departPos="60.42" arrival="1091.00" arrivalPos="5.93" duration="487.00" routeLength="573.10" timeLoss="87.56" maxSpeed="1.43" waitingTime="39.00"/>
+    </personinfo>
+    <tripinfo id="veh53" depart="1031.00" departLane="535685740_0" departPos="5.10" departSpeed="15.05" departDelay="0.46" arrival="1094.00" arrivalLane="151667779_2" arrivalPos="141.85" arrivalSpeed="14.18" duration="63.00" routeLength="627.98" waitingTime="7.00" waitingCount="2" stopTime="0.00" timeLoss="19.65" rerouteNo="1" devices="tripinfo_veh53 routing_veh53" vType="veh_passenger" speedFactor="1.08" vaporized=""/>
+    <personinfo id="ped24" depart="744.00" type="regular" speedFactor="0.88" duration="352.00" waitingTime="17.00" timeLoss="52.01" traveltime="352.00">
+        <walk depart="744.00" departPos="56.90" arrival="1096.00" arrivalPos="4.99" duration="352.00" routeLength="366.37" timeLoss="52.01" maxSpeed="1.22" waitingTime="17.00"/>
+    </personinfo>
+    <personinfo id="mPed7" depart="305.00" type="mobility_aid" speedFactor="1.15" duration="800.00" waitingTime="20.00" timeLoss="98.83" traveltime="800.00">
+        <walk depart="305.00" departPos="65.71" arrival="1105.00" arrivalPos="8.18" duration="800.00" routeLength="559.34" timeLoss="98.83" maxSpeed="0.80" waitingTime="20.00"/>
+    </personinfo>
+    <tripinfo id="veh55" depart="1070.00" departLane="171279281_1" departPos="5.10" departSpeed="13.89" departDelay="0.57" arrival="1105.00" arrivalLane="244739215#1_1" arrivalPos="161.40" arrivalSpeed="14.38" duration="35.00" routeLength="380.86" waitingTime="2.00" waitingCount="1" stopTime="0.00" timeLoss="9.34" rerouteNo="1" devices="tripinfo_veh55 routing_veh55" vType="veh_passenger" speedFactor="1.10" vaporized=""/>
+    <personinfo id="ped20" depart="665.00" type="regular" speedFactor="1.12" duration="451.00" waitingTime="7.00" timeLoss="52.38" traveltime="451.00">
+        <walk depart="665.00" departPos="26.78" arrival="1116.00" arrivalPos="125.71" duration="451.00" routeLength="619.68" timeLoss="52.38" maxSpeed="1.55" waitingTime="7.00"/>
+    </personinfo>
+    <personinfo id="ped11" depart="380.00" type="regular" speedFactor="0.98" duration="751.00" waitingTime="25.00" timeLoss="101.88" traveltime="751.00">
+        <walk depart="380.00" departPos="389.94" arrival="1131.00" arrivalPos="10.31" duration="751.00" routeLength="888.65" timeLoss="101.88" maxSpeed="1.37" waitingTime="25.00"/>
+    </personinfo>
+    <tripinfo id="veh52" depart="1013.00" departLane="154421019#1_1" departPos="5.10" departSpeed="12.48" departDelay="1.90" arrival="1131.00" arrivalLane="244739215#1_1" arrivalPos="161.40" arrivalSpeed="13.07" duration="118.00" routeLength="797.26" waitingTime="33.00" waitingCount="5" stopTime="0.00" timeLoss="60.33" rerouteNo="1" devices="tripinfo_veh52 routing_veh52" vType="veh_passenger" speedFactor="1.03" vaporized=""/>
+    <tripinfo id="veh57" depart="1109.00" departLane="296573370#1_1" departPos="5.10" departSpeed="13.89" departDelay="0.68" arrival="1137.00" arrivalLane="151667779_0" arrivalPos="141.85" arrivalSpeed="16.75" duration="28.00" routeLength="369.14" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="5.75" rerouteNo="1" devices="tripinfo_veh57 routing_veh57" vType="veh_passenger" speedFactor="1.24" vaporized=""/>
+    <personinfo id="ped30" depart="999.00" type="regular" speedFactor="1.02" duration="149.00" waitingTime="2.00" timeLoss="16.90" traveltime="149.00">
+        <walk depart="999.00" departPos="37.47" arrival="1148.00" arrivalPos="20.11" duration="149.00" routeLength="187.64" timeLoss="16.90" maxSpeed="1.42" waitingTime="2.00"/>
+    </personinfo>
+    <tripinfo id="veh56" depart="1089.00" departLane="171279308#0_4" departPos="5.10" departSpeed="14.25" departDelay="0.13" arrival="1148.00" arrivalLane="44868247_1" arrivalPos="218.69" arrivalSpeed="13.54" duration="59.00" routeLength="736.41" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="6.31" rerouteNo="1" devices="tripinfo_veh56 routing_veh56" vType="veh_passenger" speedFactor="1.03" vaporized=""/>
+    <personinfo id="mPed29" depart="974.00" type="mobility_aid" speedFactor="1.07" duration="213.00" waitingTime="0.00" timeLoss="23.32" traveltime="213.00">
+        <walk depart="974.00" departPos="122.37" arrival="1187.00" arrivalPos="148.74" duration="213.00" routeLength="141.12" timeLoss="23.32" maxSpeed="0.74" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="ped32" depart="1061.00" type="regular" speedFactor="0.98" duration="140.00" waitingTime="0.00" timeLoss="13.31" traveltime="140.00">
+        <walk depart="1061.00" departPos="83.11" arrival="1201.00" arrivalPos="9.14" duration="140.00" routeLength="173.35" timeLoss="13.31" maxSpeed="1.37" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="ped38" depart="1185.00" type="regular" speedFactor="1.30" duration="25.00" waitingTime="1.00" timeLoss="4.05" traveltime="25.00">
+        <walk depart="1185.00" departPos="87.92" arrival="1210.00" arrivalPos="20.98" duration="25.00" routeLength="37.85" timeLoss="4.05" maxSpeed="1.81" waitingTime="1.00"/>
+    </personinfo>
+    <personinfo id="ped17" depart="568.00" type="regular" speedFactor="1.03" duration="670.00" waitingTime="63.00" timeLoss="126.14" traveltime="670.00">
+        <walk depart="568.00" departPos="4.50" arrival="1238.00" arrivalPos="128.42" duration="670.00" routeLength="779.70" timeLoss="126.14" maxSpeed="1.43" waitingTime="63.00"/>
+    </personinfo>
+    <personinfo id="ePed15" depart="529.00" type="elderly" speedFactor="1.06" duration="710.00" waitingTime="24.00" timeLoss="107.26" traveltime="710.00">
+        <walk depart="529.00" departPos="119.33" arrival="1239.00" arrivalPos="6.76" duration="710.00" routeLength="446.05" timeLoss="107.26" maxSpeed="0.74" waitingTime="24.00"/>
+    </personinfo>
+    <personinfo id="ePed22" depart="697.00" type="elderly" speedFactor="0.97" duration="543.00" waitingTime="30.00" timeLoss="79.74" traveltime="543.00">
+        <walk depart="697.00" departPos="160.11" arrival="1240.00" arrivalPos="24.65" duration="543.00" routeLength="311.27" timeLoss="79.74" maxSpeed="0.67" waitingTime="30.00"/>
+    </personinfo>
+    <personinfo id="ePed38" depart="1185.00" type="elderly" speedFactor="1.01" duration="58.00" waitingTime="1.00" timeLoss="7.49" traveltime="58.00">
+        <walk depart="1185.00" departPos="76.66" arrival="1243.00" arrivalPos="7.42" duration="58.00" routeLength="35.56" timeLoss="7.49" maxSpeed="0.70" waitingTime="1.00"/>
+    </personinfo>
+    <tripinfo id="veh58" depart="1128.00" departLane="535685740_0" departPos="5.10" departSpeed="15.41" departDelay="0.24" arrival="1246.00" arrivalLane="44868247_1" arrivalPos="218.69" arrivalSpeed="14.40" duration="118.00" routeLength="853.18" waitingTime="34.00" waitingCount="4" stopTime="0.00" timeLoss="59.80" rerouteNo="1" devices="tripinfo_veh58 routing_veh58" vType="veh_passenger" speedFactor="1.11" vaporized=""/>
+    <personinfo id="ped33" depart="1083.00" type="regular" speedFactor="1.10" duration="170.00" waitingTime="12.00" timeLoss="28.51" traveltime="170.00">
+        <walk depart="1083.00" departPos="110.48" arrival="1253.00" arrivalPos="3.99" duration="170.00" routeLength="217.28" timeLoss="28.51" maxSpeed="1.54" waitingTime="12.00"/>
+    </personinfo>
+    <tripinfo id="veh62" depart="1206.00" departLane="296573370#0_3" departPos="5.10" departSpeed="13.82" departDelay="0.46" arrival="1271.00" arrivalLane="244739215#1_4" arrivalPos="161.40" arrivalSpeed="12.89" duration="65.00" routeLength="820.22" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="4.86" rerouteNo="1" devices="tripinfo_veh62 routing_veh62" vType="veh_passenger" speedFactor="0.99" vaporized=""/>
+    <personinfo id="ped31" depart="1042.00" type="regular" speedFactor="0.97" duration="236.00" waitingTime="21.00" timeLoss="47.17" traveltime="236.00">
+        <walk depart="1042.00" departPos="75.61" arrival="1278.00" arrivalPos="26.64" duration="236.00" routeLength="254.94" timeLoss="47.17" maxSpeed="1.35" waitingTime="21.00"/>
+    </personinfo>
+    <personinfo id="mPed32" depart="1061.00" type="mobility_aid" speedFactor="1.06" duration="236.00" waitingTime="0.00" timeLoss="22.58" traveltime="236.00">
+        <walk depart="1061.00" departPos="94.57" arrival="1297.00" arrivalPos="5.12" duration="236.00" routeLength="157.88" timeLoss="22.58" maxSpeed="0.74" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="ped28" depart="973.00" type="regular" speedFactor="0.87" duration="327.00" waitingTime="37.00" timeLoss="69.37" traveltime="327.00">
+        <walk depart="973.00" departPos="12.72" arrival="1300.00" arrivalPos="30.96" duration="327.00" routeLength="313.30" timeLoss="69.37" maxSpeed="1.22" waitingTime="37.00"/>
+    </personinfo>
+    <personinfo id="mPed15" depart="529.00" type="mobility_aid" speedFactor="1.01" duration="775.00" waitingTime="2.00" timeLoss="84.48" traveltime="775.00">
+        <walk depart="529.00" departPos="157.30" arrival="1304.00" arrivalPos="6.64" duration="775.00" routeLength="483.90" timeLoss="84.48" maxSpeed="0.70" waitingTime="2.00"/>
+    </personinfo>
+    <personinfo id="mPed22" depart="697.00" type="mobility_aid" speedFactor="0.91" duration="607.00" waitingTime="2.00" timeLoss="64.25" traveltime="607.00">
+        <walk depart="697.00" departPos="140.19" arrival="1304.00" arrivalPos="38.39" duration="607.00" routeLength="344.92" timeLoss="64.25" maxSpeed="0.64" waitingTime="2.00"/>
+    </personinfo>
+    <personinfo id="ePed12" depart="424.00" type="elderly" speedFactor="1.08" duration="881.00" waitingTime="52.00" timeLoss="172.53" traveltime="881.00">
+        <walk depart="424.00" departPos="46.04" arrival="1305.00" arrivalPos="2.19" duration="881.00" routeLength="533.01" timeLoss="172.53" maxSpeed="0.75" waitingTime="52.00"/>
+    </personinfo>
+    <tripinfo id="veh60" depart="1167.00" departLane="296573370#0_1" departPos="5.10" departSpeed="15.17" departDelay="0.35" arrival="1306.00" arrivalLane="171279281_1" arrivalPos="52.53" arrivalSpeed="14.89" duration="139.00" routeLength="992.62" waitingTime="39.00" waitingCount="4" stopTime="0.00" timeLoss="71.75" rerouteNo="1" devices="tripinfo_veh60 routing_veh60" vType="veh_passenger" speedFactor="1.09" vaporized=""/>
+    <personinfo id="ePed30" depart="999.00" type="elderly" speedFactor="0.90" duration="314.00" waitingTime="4.00" timeLoss="34.85" traveltime="314.00">
+        <walk depart="999.00" departPos="13.30" arrival="1313.00" arrivalPos="8.68" duration="314.00" routeLength="174.90" timeLoss="34.85" maxSpeed="0.63" waitingTime="4.00"/>
+    </personinfo>
+    <personinfo id="ePed24" depart="744.00" type="elderly" speedFactor="1.00" duration="570.00" waitingTime="18.00" timeLoss="76.42" traveltime="570.00">
+        <walk depart="744.00" departPos="39.72" arrival="1314.00" arrivalPos="0.42" duration="570.00" routeLength="344.62" timeLoss="76.42" maxSpeed="0.70" waitingTime="18.00"/>
+    </personinfo>
+    <tripinfo id="veh65" depart="1264.00" departLane="-44868250_1" departPos="5.10" departSpeed="15.85" departDelay="0.13" arrival="1318.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="15.32" duration="54.00" routeLength="491.72" waitingTime="11.00" waitingCount="1" stopTime="0.00" timeLoss="22.38" rerouteNo="1" devices="tripinfo_veh65 routing_veh65" vType="veh_passenger" speedFactor="1.14" vaporized=""/>
+    <personinfo id="ped16" depart="544.00" type="regular" speedFactor="0.94" duration="775.00" waitingTime="6.00" timeLoss="85.83" traveltime="775.00">
+        <walk depart="544.00" departPos="186.40" arrival="1319.00" arrivalPos="3.19" duration="775.00" routeLength="901.91" timeLoss="85.83" maxSpeed="1.31" waitingTime="6.00"/>
+    </personinfo>
+    <tripinfo id="veh63" depart="1225.00" departLane="535685740_0" departPos="5.10" departSpeed="14.45" departDelay="0.02" arrival="1319.00" arrivalLane="296573811#2_2" arrivalPos="188.10" arrivalSpeed="14.00" duration="94.00" routeLength="869.63" waitingTime="8.00" waitingCount="2" stopTime="0.00" timeLoss="32.43" rerouteNo="1" devices="tripinfo_veh63 routing_veh63" vType="veh_passenger" speedFactor="1.04" vaporized=""/>
+    <personinfo id="ped35" depart="1155.00" type="regular" speedFactor="0.99" duration="170.00" waitingTime="0.00" timeLoss="16.98" traveltime="170.00">
+        <walk depart="1155.00" departPos="26.14" arrival="1325.00" arrivalPos="16.36" duration="170.00" routeLength="210.04" timeLoss="16.98" maxSpeed="1.37" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="ePed29" depart="974.00" type="elderly" speedFactor="0.97" duration="367.00" waitingTime="0.00" timeLoss="37.40" traveltime="367.00">
+        <walk depart="974.00" departPos="77.88" arrival="1341.00" arrivalPos="22.84" duration="367.00" routeLength="222.54" timeLoss="37.40" maxSpeed="0.68" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="mPed20" depart="665.00" type="mobility_aid" speedFactor="1.02" duration="680.00" waitingTime="19.00" timeLoss="85.86" traveltime="680.00">
+        <walk depart="665.00" departPos="17.20" arrival="1345.00" arrivalPos="335.77" duration="680.00" routeLength="419.20" timeLoss="85.86" maxSpeed="0.71" waitingTime="19.00"/>
+    </personinfo>
+    <personinfo id="mPed30" depart="999.00" type="mobility_aid" speedFactor="0.91" duration="347.00" waitingTime="0.00" timeLoss="36.81" traveltime="347.00">
+        <walk depart="999.00" departPos="46.37" arrival="1346.00" arrivalPos="20.40" duration="347.00" routeLength="196.25" timeLoss="36.81" maxSpeed="0.63" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="mPed38" depart="1185.00" type="mobility_aid" speedFactor="0.85" duration="198.00" waitingTime="0.00" timeLoss="19.41" traveltime="198.00">
+        <walk depart="1185.00" departPos="6.29" arrival="1383.00" arrivalPos="7.57" duration="198.00" routeLength="106.07" timeLoss="19.41" maxSpeed="0.59" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="ePed32" depart="1061.00" type="elderly" speedFactor="1.07" duration="326.00" waitingTime="0.00" timeLoss="33.51" traveltime="326.00">
+        <walk depart="1061.00" departPos="32.17" arrival="1387.00" arrivalPos="1.91" duration="326.00" routeLength="217.06" timeLoss="33.51" maxSpeed="0.74" waitingTime="0.00"/>
+    </personinfo>
+    <tripinfo id="veh68" depart="1323.00" departLane="296573370#0_3" departPos="5.10" departSpeed="10.53" departDelay="0.80" arrival="1400.00" arrivalLane="44868250_1" arrivalPos="70.54" arrivalSpeed="9.37" duration="77.00" routeLength="634.46" waitingTime="3.00" waitingCount="2" stopTime="0.00" timeLoss="13.70" rerouteNo="1" devices="tripinfo_veh68 routing_veh68" vType="veh_passenger" speedFactor="0.76" vaporized=""/>
+    <personinfo id="ePed19" depart="604.00" type="elderly" speedFactor="1.18" duration="815.00" waitingTime="27.00" timeLoss="108.42" traveltime="815.00">
+        <walk depart="604.00" departPos="48.11" arrival="1419.00" arrivalPos="3.56" duration="815.00" routeLength="578.04" timeLoss="108.42" maxSpeed="0.82" waitingTime="27.00"/>
+    </personinfo>
+    <tripinfo id="veh67" depart="1303.00" departLane="296574026#0_3" departPos="5.10" departSpeed="14.15" departDelay="0.24" arrival="1419.00" arrivalLane="337873122#1_0" arrivalPos="192.18" arrivalSpeed="13.60" duration="116.00" routeLength="1218.19" waitingTime="6.00" waitingCount="2" stopTime="0.00" timeLoss="27.58" rerouteNo="1" devices="tripinfo_veh67 routing_veh67" vType="veh_passenger" speedFactor="1.02" vaporized=""/>
+    <personinfo id="mPed35" depart="1155.00" type="mobility_aid" speedFactor="1.26" duration="276.00" waitingTime="0.00" timeLoss="26.97" traveltime="276.00">
+        <walk depart="1155.00" departPos="37.46" arrival="1431.00" arrivalPos="36.10" duration="276.00" routeLength="218.46" timeLoss="26.97" maxSpeed="0.88" waitingTime="0.00"/>
+    </personinfo>
+    <tripinfo id="veh66" depart="1284.00" departLane="171279308#0_3" departPos="5.10" departSpeed="13.47" departDelay="0.69" arrival="1441.00" arrivalLane="153729961_0" arrivalPos="22.13" arrivalSpeed="12.80" duration="157.00" routeLength="1185.31" waitingTime="40.00" waitingCount="3" stopTime="0.00" timeLoss="66.49" rerouteNo="1" devices="tripinfo_veh66 routing_veh66" vType="veh_passenger" speedFactor="0.97" vaporized=""/>
+    <personinfo id="ped41" depart="1256.00" type="regular" speedFactor="0.96" duration="186.00" waitingTime="1.00" timeLoss="19.21" traveltime="186.00">
+        <walk depart="1256.00" departPos="66.59" arrival="1442.00" arrivalPos="112.31" duration="186.00" routeLength="221.89" timeLoss="19.21" maxSpeed="1.33" waitingTime="1.00"/>
+    </personinfo>
+    <personinfo id="ped39" depart="1221.00" type="regular" speedFactor="0.84" duration="222.00" waitingTime="21.00" timeLoss="43.48" traveltime="222.00">
+        <walk depart="1221.00" departPos="16.17" arrival="1443.00" arrivalPos="117.66" duration="222.00" routeLength="207.50" timeLoss="43.48" maxSpeed="1.16" waitingTime="21.00"/>
+    </personinfo>
+    <personinfo id="mPed31" depart="1042.00" type="mobility_aid" speedFactor="1.15" duration="408.00" waitingTime="10.00" timeLoss="49.98" traveltime="408.00">
+        <walk depart="1042.00" departPos="2.29" arrival="1450.00" arrivalPos="18.62" duration="408.00" routeLength="285.62" timeLoss="49.98" maxSpeed="0.80" waitingTime="10.00"/>
+    </personinfo>
+    <personinfo id="mPed19" depart="604.00" type="mobility_aid" speedFactor="1.01" duration="847.00" waitingTime="20.00" timeLoss="105.87" traveltime="847.00">
+        <walk depart="604.00" departPos="0.82" arrival="1451.00" arrivalPos="5.38" duration="847.00" routeLength="521.11" timeLoss="105.87" maxSpeed="0.70" waitingTime="20.00"/>
+    </personinfo>
+    <personinfo id="ped25" depart="903.00" type="regular" speedFactor="0.99" duration="561.00" waitingTime="36.00" timeLoss="88.94" traveltime="561.00">
+        <walk depart="903.00" departPos="6.47" arrival="1464.00" arrivalPos="128.62" duration="561.00" routeLength="651.44" timeLoss="88.94" maxSpeed="1.38" waitingTime="36.00"/>
+    </personinfo>
+    <personinfo id="mPed12" depart="424.00" type="mobility_aid" speedFactor="0.92" duration="1050.00" waitingTime="48.00" timeLoss="149.28" traveltime="1050.00">
+        <walk depart="424.00" departPos="42.30" arrival="1474.00" arrivalPos="49.71" duration="1050.00" routeLength="576.79" timeLoss="149.28" maxSpeed="0.64" waitingTime="48.00"/>
+    </personinfo>
+    <tripinfo id="veh70" depart="1362.00" departLane="171279308#0_4" departPos="5.10" departSpeed="14.41" departDelay="0.91" arrival="1476.00" arrivalLane="244739215#1_4" arrivalPos="161.40" arrivalSpeed="13.16" duration="114.00" routeLength="1067.44" waitingTime="22.00" waitingCount="2" stopTime="0.00" timeLoss="39.09" rerouteNo="1" devices="tripinfo_veh70 routing_veh70" vType="veh_passenger" speedFactor="1.04" vaporized=""/>
+    <personinfo id="mPed24" depart="744.00" type="mobility_aid" speedFactor="0.94" duration="735.00" waitingTime="22.00" timeLoss="91.16" traveltime="735.00">
+        <walk depart="744.00" departPos="113.33" arrival="1479.00" arrivalPos="2.90" duration="735.00" routeLength="420.71" timeLoss="91.16" maxSpeed="0.65" waitingTime="22.00"/>
+    </personinfo>
+    <tripinfo id="veh73" depart="1420.00" departLane="296574026#0_3" departPos="5.10" departSpeed="12.36" departDelay="0.58" arrival="1480.00" arrivalLane="151667779_3" arrivalPos="141.85" arrivalSpeed="11.32" duration="60.00" routeLength="660.31" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="4.81" rerouteNo="1" devices="tripinfo_veh73 routing_veh73" vType="veh_passenger" speedFactor="0.89" vaporized=""/>
+    <personinfo id="mPed28" depart="973.00" type="mobility_aid" speedFactor="0.97" duration="514.00" waitingTime="54.00" timeLoss="101.77" traveltime="514.00">
+        <walk depart="973.00" departPos="19.62" arrival="1487.00" arrivalPos="73.55" duration="514.00" routeLength="277.62" timeLoss="101.77" maxSpeed="0.67" waitingTime="54.00"/>
+    </personinfo>
+    <tripinfo id="veh72" depart="1400.00" departLane="171279308#0_4" departPos="5.10" departSpeed="13.60" departDelay="0.02" arrival="1487.00" arrivalLane="44868247_1" arrivalPos="218.69" arrivalSpeed="12.77" duration="87.00" routeLength="736.41" waitingTime="22.00" waitingCount="1" stopTime="0.00" timeLoss="32.22" rerouteNo="1" devices="tripinfo_veh72 routing_veh72" vType="veh_passenger" speedFactor="0.98" vaporized=""/>
+    <tripinfo id="veh74" depart="1439.00" departLane="44761820_0" departPos="5.10" departSpeed="13.89" departDelay="0.13" arrival="1490.00" arrivalLane="244739184#2_2" arrivalPos="158.73" arrivalSpeed="14.22" duration="51.00" routeLength="400.56" waitingTime="12.00" waitingCount="1" stopTime="0.00" timeLoss="23.57" rerouteNo="1" devices="tripinfo_veh74 routing_veh74" vType="veh_passenger" speedFactor="1.10" vaporized=""/>
+    <personinfo id="ePed31" depart="1042.00" type="elderly" speedFactor="1.10" duration="451.00" waitingTime="16.00" timeLoss="60.63" traveltime="451.00">
+        <walk depart="1042.00" departPos="20.83" arrival="1493.00" arrivalPos="14.18" duration="451.00" routeLength="297.27" timeLoss="60.63" maxSpeed="0.76" waitingTime="16.00"/>
+    </personinfo>
+    <personinfo id="ePed33" depart="1083.00" type="elderly" speedFactor="0.84" duration="419.00" waitingTime="6.00" timeLoss="48.86" traveltime="419.00">
+        <walk depart="1083.00" departPos="112.80" arrival="1502.00" arrivalPos="2.55" duration="419.00" routeLength="216.40" timeLoss="48.86" maxSpeed="0.58" waitingTime="6.00"/>
+    </personinfo>
+    <personinfo id="mPed9" depart="355.00" type="mobility_aid" speedFactor="1.04" duration="1151.00" waitingTime="0.00" timeLoss="115.20" traveltime="1151.00">
+        <walk depart="355.00" departPos="5.34" arrival="1506.00" arrivalPos="37.27" duration="1151.00" routeLength="750.69" timeLoss="115.20" maxSpeed="0.72" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="ePed35" depart="1155.00" type="elderly" speedFactor="1.04" duration="379.00" waitingTime="0.00" timeLoss="37.96" traveltime="379.00">
+        <walk depart="1155.00" departPos="7.35" arrival="1534.00" arrivalPos="34.34" duration="379.00" routeLength="246.81" timeLoss="37.96" maxSpeed="0.72" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="ePed28" depart="973.00" type="elderly" speedFactor="1.08" duration="562.00" waitingTime="22.00" timeLoss="98.28" traveltime="562.00">
+        <walk depart="973.00" departPos="26.27" arrival="1535.00" arrivalPos="10.07" duration="562.00" routeLength="347.74" timeLoss="98.28" maxSpeed="0.75" waitingTime="22.00"/>
+    </personinfo>
+    <personinfo id="ped26" depart="926.00" type="regular" speedFactor="0.87" duration="615.00" waitingTime="46.00" timeLoss="109.37" traveltime="615.00">
+        <walk depart="926.00" departPos="6.56" arrival="1541.00" arrivalPos="86.76" duration="615.00" routeLength="613.42" timeLoss="109.37" maxSpeed="1.21" waitingTime="46.00"/>
+    </personinfo>
+    <personinfo id="ped46" depart="1470.00" type="regular" speedFactor="1.05" duration="82.00" waitingTime="0.00" timeLoss="8.35" traveltime="82.00">
+        <walk depart="1470.00" departPos="0.73" arrival="1552.00" arrivalPos="21.36" duration="82.00" routeLength="107.25" timeLoss="8.35" maxSpeed="1.46" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="ped40" depart="1237.00" type="regular" speedFactor="1.13" duration="316.00" waitingTime="1.00" timeLoss="32.94" traveltime="316.00">
+        <walk depart="1237.00" departPos="20.13" arrival="1553.00" arrivalPos="20.62" duration="316.00" routeLength="445.32" timeLoss="32.94" maxSpeed="1.57" waitingTime="1.00"/>
+    </personinfo>
+    <personinfo id="ped36" depart="1158.00" type="regular" speedFactor="0.88" duration="409.00" waitingTime="0.00" timeLoss="40.65" traveltime="409.00">
+        <walk depart="1158.00" departPos="84.88" arrival="1567.00" arrivalPos="11.08" duration="409.00" routeLength="450.16" timeLoss="40.65" maxSpeed="1.22" waitingTime="0.00"/>
+    </personinfo>
+    <tripinfo id="veh78" depart="1517.00" departLane="296573370#0_3" departPos="5.10" departSpeed="15.75" departDelay="0.36" arrival="1573.00" arrivalLane="244739184#1_3" arrivalPos="52.25" arrivalSpeed="14.23" duration="56.00" routeLength="554.87" waitingTime="8.00" waitingCount="1" stopTime="0.00" timeLoss="19.70" rerouteNo="1" devices="tripinfo_veh78 routing_veh78" vType="veh_passenger" speedFactor="1.13" vaporized=""/>
+    <personinfo id="ePed20" depart="665.00" type="elderly" speedFactor="1.00" duration="914.00" waitingTime="4.00" timeLoss="95.74" traveltime="914.00">
+        <walk depart="665.00" departPos="50.92" arrival="1579.00" arrivalPos="150.12" duration="914.00" routeLength="571.13" timeLoss="95.74" maxSpeed="0.70" waitingTime="4.00"/>
+    </personinfo>
+    <personinfo id="ePed17" depart="568.00" type="elderly" speedFactor="1.10" duration="1027.00" waitingTime="14.00" timeLoss="157.85" traveltime="1027.00">
+        <walk depart="568.00" departPos="3.38" arrival="1595.00" arrivalPos="34.56" duration="1027.00" routeLength="663.56" timeLoss="157.85" maxSpeed="0.76" waitingTime="14.00"/>
+    </personinfo>
+    <tripinfo id="veh76" depart="1478.00" departLane="171279308#0_3" departPos="5.10" departSpeed="13.47" departDelay="0.24" arrival="1597.00" arrivalLane="296574027_1" arrivalPos="94.65" arrivalSpeed="13.14" duration="119.00" routeLength="1004.97" waitingTime="28.00" waitingCount="2" stopTime="0.00" timeLoss="43.75" rerouteNo="1" devices="tripinfo_veh76 routing_veh76" vType="veh_passenger" speedFactor="0.97" vaporized=""/>
+    <personinfo id="mPed33" depart="1083.00" type="mobility_aid" speedFactor="0.97" duration="532.00" waitingTime="1.00" timeLoss="54.15" traveltime="532.00">
+        <walk depart="1083.00" departPos="6.35" arrival="1615.00" arrivalPos="3.59" duration="532.00" routeLength="321.81" timeLoss="54.15" maxSpeed="0.67" waitingTime="1.00"/>
+    </personinfo>
+    <tripinfo id="veh75" depart="1459.00" departLane="154421019#1_1" departPos="5.10" departSpeed="13.89" departDelay="0.69" arrival="1618.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="15.37" duration="159.00" routeLength="974.12" waitingTime="40.00" waitingCount="5" stopTime="0.00" timeLoss="98.44" rerouteNo="1" devices="tripinfo_veh75 routing_veh75" vType="veh_passenger" speedFactor="1.19" vaporized=""/>
+    <personinfo id="ped37" depart="1163.00" type="regular" speedFactor="0.96" duration="458.00" waitingTime="22.00" timeLoss="65.53" traveltime="458.00">
+        <walk depart="1163.00" departPos="9.71" arrival="1621.00" arrivalPos="42.13" duration="458.00" routeLength="525.84" timeLoss="65.53" maxSpeed="1.34" waitingTime="22.00"/>
+    </personinfo>
+    <personinfo id="ped44" depart="1459.00" type="regular" speedFactor="0.96" duration="163.00" waitingTime="19.00" timeLoss="34.63" traveltime="163.00">
+        <walk depart="1459.00" departPos="16.98" arrival="1622.00" arrivalPos="41.65" duration="163.00" routeLength="170.66" timeLoss="34.63" maxSpeed="1.33" waitingTime="19.00"/>
+    </personinfo>
+    <tripinfo id="veh77" depart="1498.00" departLane="296573370#0_3" departPos="5.10" departSpeed="13.45" departDelay="0.80" arrival="1624.00" arrivalLane="44868247_1" arrivalPos="218.69" arrivalSpeed="12.41" duration="126.00" routeLength="968.96" waitingTime="30.00" waitingCount="3" stopTime="0.00" timeLoss="50.52" rerouteNo="1" devices="tripinfo_veh77 routing_veh77" vType="veh_passenger" speedFactor="0.97" vaporized=""/>
+    <personinfo id="ped27" depart="935.00" type="regular" speedFactor="0.83" duration="691.00" waitingTime="12.00" timeLoss="80.86" traveltime="691.00">
+        <walk depart="935.00" departPos="63.50" arrival="1626.00" arrivalPos="1.23" duration="691.00" routeLength="701.97" timeLoss="80.86" maxSpeed="1.15" waitingTime="12.00"/>
+    </personinfo>
+    <personinfo id="ePed46" depart="1470.00" type="elderly" speedFactor="1.16" duration="168.00" waitingTime="0.00" timeLoss="16.65" traveltime="168.00">
+        <walk depart="1470.00" departPos="2.46" arrival="1638.00" arrivalPos="5.16" duration="168.00" routeLength="121.72" timeLoss="16.65" maxSpeed="0.80" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="ePed39" depart="1221.00" type="elderly" speedFactor="0.99" duration="418.00" waitingTime="33.00" timeLoss="74.65" traveltime="418.00">
+        <walk depart="1221.00" departPos="17.85" arrival="1639.00" arrivalPos="18.54" duration="418.00" routeLength="236.17" timeLoss="74.65" maxSpeed="0.69" waitingTime="33.00"/>
+    </personinfo>
+    <personinfo id="mPed39" depart="1221.00" type="mobility_aid" speedFactor="0.87" duration="425.00" waitingTime="12.00" timeLoss="53.98" traveltime="425.00">
+        <walk depart="1221.00" departPos="12.14" arrival="1646.00" arrivalPos="96.49" duration="425.00" routeLength="224.65" timeLoss="53.98" maxSpeed="0.61" waitingTime="12.00"/>
+    </personinfo>
+    <tripinfo id="veh81" depart="1575.00" departLane="296573370#0_1" departPos="5.10" departSpeed="12.14" departDelay="0.02" arrival="1647.00" arrivalLane="151667779_0" arrivalPos="141.85" arrivalSpeed="11.32" duration="72.00" routeLength="512.05" waitingTime="20.00" waitingCount="2" stopTime="0.00" timeLoss="29.50" rerouteNo="1" devices="tripinfo_veh81 routing_veh81" vType="veh_passenger" speedFactor="0.87" vaporized=""/>
+    <personinfo id="mPed46" depart="1470.00" type="mobility_aid" speedFactor="1.13" duration="179.00" waitingTime="0.00" timeLoss="17.31" traveltime="179.00">
+        <walk depart="1470.00" departPos="1.69" arrival="1649.00" arrivalPos="0.47" duration="179.00" routeLength="127.18" timeLoss="17.31" maxSpeed="0.79" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="ped42" depart="1293.00" type="regular" speedFactor="0.96" duration="362.00" waitingTime="19.00" timeLoss="53.87" traveltime="362.00">
+        <walk depart="1293.00" departPos="25.28" arrival="1655.00" arrivalPos="3.96" duration="362.00" routeLength="413.06" timeLoss="53.87" maxSpeed="1.34" waitingTime="19.00"/>
+    </personinfo>
+    <tripinfo id="veh80" depart="1556.00" departLane="345309747#1_3" departPos="5.10" departSpeed="11.11" departDelay="0.47" arrival="1655.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="15.90" duration="99.00" routeLength="648.84" waitingTime="36.00" waitingCount="3" stopTime="0.00" timeLoss="57.26" rerouteNo="1" devices="tripinfo_veh80 routing_veh80" vType="veh_passenger" speedFactor="1.16" vaporized=""/>
+    <personinfo id="ePed41" depart="1256.00" type="elderly" speedFactor="0.97" duration="418.00" waitingTime="0.00" timeLoss="42.75" traveltime="418.00">
+        <walk depart="1256.00" departPos="133.99" arrival="1674.00" arrivalPos="13.14" duration="418.00" routeLength="253.65" timeLoss="42.75" maxSpeed="0.68" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="mPed44" depart="1459.00" type="mobility_aid" speedFactor="1.07" duration="228.00" waitingTime="13.00" timeLoss="33.71" traveltime="228.00">
+        <walk depart="1459.00" departPos="0.38" arrival="1687.00" arrivalPos="84.00" duration="228.00" routeLength="144.90" timeLoss="33.71" maxSpeed="0.75" waitingTime="13.00"/>
+    </personinfo>
+    <personinfo id="ePed44" depart="1459.00" type="elderly" speedFactor="0.96" duration="232.00" waitingTime="0.00" timeLoss="22.78" traveltime="232.00">
+        <walk depart="1459.00" departPos="17.45" arrival="1691.00" arrivalPos="71.97" duration="232.00" routeLength="139.86" timeLoss="22.78" maxSpeed="0.67" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="mPed17" depart="568.00" type="mobility_aid" speedFactor="1.04" duration="1124.00" waitingTime="28.00" timeLoss="142.06" traveltime="1124.00">
+        <walk depart="568.00" departPos="1.52" arrival="1692.00" arrivalPos="80.84" duration="1124.00" routeLength="707.97" timeLoss="142.06" maxSpeed="0.72" waitingTime="28.00"/>
+    </personinfo>
+    <tripinfo id="veh82" depart="1595.00" departLane="4769571_2" departPos="5.10" departSpeed="12.04" departDelay="0.58" arrival="1698.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="11.86" duration="103.00" routeLength="775.40" waitingTime="19.00" waitingCount="2" stopTime="0.00" timeLoss="35.26" rerouteNo="1" devices="tripinfo_veh82 routing_veh82" vType="veh_passenger" speedFactor="0.87" vaporized=""/>
+    <tripinfo id="veh84" depart="1634.00" departLane="171279308#0_4" departPos="5.10" departSpeed="11.45" departDelay="0.69" arrival="1714.00" arrivalLane="44868247_1" arrivalPos="218.69" arrivalSpeed="10.96" duration="80.00" routeLength="736.41" waitingTime="4.00" waitingCount="1" stopTime="0.00" timeLoss="14.16" rerouteNo="1" devices="tripinfo_veh84 routing_veh84" vType="veh_passenger" speedFactor="0.82" vaporized=""/>
+    <personinfo id="ped45" depart="1465.00" type="regular" speedFactor="0.99" duration="251.00" waitingTime="2.00" timeLoss="27.75" traveltime="251.00">
+        <walk depart="1465.00" departPos="75.31" arrival="1716.00" arrivalPos="31.22" duration="251.00" routeLength="306.32" timeLoss="27.75" maxSpeed="1.37" waitingTime="2.00"/>
+    </personinfo>
+    <tripinfo id="veh85" depart="1653.00" departLane="171279308#0_1" departPos="5.10" departSpeed="13.02" departDelay="0.25" arrival="1731.00" arrivalLane="151667779_0" arrivalPos="141.85" arrivalSpeed="11.97" duration="78.00" routeLength="778.01" waitingTime="9.00" waitingCount="1" stopTime="0.00" timeLoss="17.37" rerouteNo="1" devices="tripinfo_veh85 routing_veh85" vType="veh_passenger" speedFactor="0.94" vaporized=""/>
+    <personinfo id="ped34" depart="1127.00" type="regular" speedFactor="0.93" duration="608.00" waitingTime="5.00" timeLoss="66.61" traveltime="608.00">
+        <walk depart="1127.00" departPos="64.93" arrival="1735.00" arrivalPos="91.71" duration="608.00" routeLength="701.36" timeLoss="66.61" maxSpeed="1.30" waitingTime="5.00"/>
+    </personinfo>
+    <personinfo id="ped50" depart="1627.00" type="regular" speedFactor="0.86" duration="114.00" waitingTime="0.00" timeLoss="12.20" traveltime="114.00">
+        <walk depart="1627.00" departPos="10.16" arrival="1741.00" arrivalPos="14.14" duration="114.00" routeLength="122.21" timeLoss="12.20" maxSpeed="1.20" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="mPed16" depart="544.00" type="mobility_aid" speedFactor="1.07" duration="1203.00" waitingTime="42.00" timeLoss="157.83" traveltime="1203.00">
+        <walk depart="544.00" departPos="78.48" arrival="1747.00" arrivalPos="21.18" duration="1203.00" routeLength="776.00" timeLoss="157.83" maxSpeed="0.74" waitingTime="42.00"/>
+    </personinfo>
+    <personinfo id="mPed41" depart="1256.00" type="mobility_aid" speedFactor="0.99" duration="535.00" waitingTime="6.00" timeLoss="58.44" traveltime="535.00">
+        <walk depart="1256.00" departPos="18.20" arrival="1791.00" arrivalPos="53.67" duration="535.00" routeLength="328.92" timeLoss="58.44" maxSpeed="0.69" waitingTime="6.00"/>
+    </personinfo>
+    <personinfo id="ped48" depart="1579.00" type="regular" speedFactor="1.02" duration="221.00" waitingTime="0.00" timeLoss="23.26" traveltime="221.00">
+        <walk depart="1579.00" departPos="29.87" arrival="1800.00" arrivalPos="118.13" duration="221.00" routeLength="280.90" timeLoss="23.26" maxSpeed="1.42" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="ePed50" depart="1627.00" type="elderly" speedFactor="0.96" duration="182.00" waitingTime="0.00" timeLoss="20.20" traveltime="182.00">
+        <walk depart="1627.00" departPos="1.90" arrival="1809.00" arrivalPos="20.50" duration="182.00" routeLength="107.60" timeLoss="20.20" maxSpeed="0.67" waitingTime="0.00"/>
+    </personinfo>
+    <tripinfo id="veh90" depart="1750.00" departLane="296573370#0_3" departPos="5.10" departSpeed="13.99" departDelay="0.03" arrival="1821.00" arrivalLane="244739215#0_4" arrivalPos="134.51" arrivalSpeed="13.45" duration="71.00" routeLength="652.66" waitingTime="14.00" waitingCount="1" stopTime="0.00" timeLoss="22.98" rerouteNo="1" devices="tripinfo_veh90 routing_veh90" vType="veh_passenger" speedFactor="1.01" vaporized=""/>
+    <tripinfo id="veh91" depart="1770.00" departLane="535685740_0" departPos="5.10" departSpeed="11.95" departDelay="0.58" arrival="1831.00" arrivalLane="244739184#1_2" arrivalPos="52.25" arrivalSpeed="10.95" duration="61.00" routeLength="439.09" waitingTime="13.00" waitingCount="1" stopTime="0.00" timeLoss="22.17" rerouteNo="1" devices="tripinfo_veh91 routing_veh91" vType="veh_passenger" speedFactor="0.86" vaporized=""/>
+    <tripinfo id="veh92" depart="1789.00" departLane="296574026#0_1" departPos="5.10" departSpeed="16.49" departDelay="0.14" arrival="1832.00" arrivalLane="244739215#1_1" arrivalPos="161.40" arrivalSpeed="15.58" duration="43.00" routeLength="434.93" waitingTime="7.00" waitingCount="1" stopTime="0.00" timeLoss="15.39" rerouteNo="1" devices="tripinfo_veh92 routing_veh92" vType="veh_passenger" speedFactor="1.19" vaporized=""/>
+    <personinfo id="mPed50" depart="1627.00" type="mobility_aid" speedFactor="0.97" duration="226.00" waitingTime="0.00" timeLoss="24.08" traveltime="226.00">
+        <walk depart="1627.00" departPos="10.44" arrival="1853.00" arrivalPos="0.38" duration="226.00" routeLength="136.27" timeLoss="24.08" maxSpeed="0.67" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="ped49" depart="1582.00" type="regular" speedFactor="1.17" duration="278.00" waitingTime="0.00" timeLoss="29.11" traveltime="278.00">
+        <walk depart="1582.00" departPos="35.74" arrival="1860.00" arrivalPos="17.16" duration="278.00" routeLength="404.11" timeLoss="29.11" maxSpeed="1.62" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="ped43" depart="1417.00" type="regular" speedFactor="1.04" duration="445.00" waitingTime="14.00" timeLoss="58.30" traveltime="445.00">
+        <walk depart="1417.00" departPos="38.97" arrival="1862.00" arrivalPos="0.56" duration="445.00" routeLength="560.51" timeLoss="58.30" maxSpeed="1.45" waitingTime="14.00"/>
+    </personinfo>
+    <personinfo id="ePed42" depart="1293.00" type="elderly" speedFactor="1.14" duration="574.00" waitingTime="15.00" timeLoss="71.91" traveltime="574.00">
+        <walk depart="1293.00" departPos="9.55" arrival="1867.00" arrivalPos="4.37" duration="574.00" routeLength="397.74" timeLoss="71.91" maxSpeed="0.79" waitingTime="15.00"/>
+    </personinfo>
+    <personinfo id="ePed26" depart="926.00" type="elderly" speedFactor="1.08" duration="944.00" waitingTime="12.00" timeLoss="108.29" traveltime="944.00">
+        <walk depart="926.00" departPos="7.80" arrival="1870.00" arrivalPos="103.02" duration="944.00" routeLength="628.45" timeLoss="108.29" maxSpeed="0.75" waitingTime="12.00"/>
+    </personinfo>
+    <tripinfo id="veh94" depart="1828.00" departLane="535685740_0" departPos="5.10" departSpeed="16.69" departDelay="0.25" arrival="1904.00" arrivalLane="244739184#1_2" arrivalPos="52.25" arrivalSpeed="14.30" duration="76.00" routeLength="439.09" waitingTime="25.00" waitingCount="3" stopTime="0.00" timeLoss="48.34" rerouteNo="1" devices="tripinfo_veh94 routing_veh94" vType="veh_passenger" speedFactor="1.20" vaporized=""/>
+    <tripinfo id="veh97" depart="1887.00" departLane="244739184#2_2" departPos="5.10" departSpeed="13.89" departDelay="0.92" arrival="1915.00" arrivalLane="296573811#2_2" arrivalPos="188.10" arrivalSpeed="15.22" duration="28.00" routeLength="412.13" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="1.16" rerouteNo="1" devices="tripinfo_veh97 routing_veh97" vType="veh_passenger" speedFactor="1.12" vaporized=""/>
+    <tripinfo id="veh93" depart="1809.00" departLane="535685740_0" departPos="5.10" departSpeed="13.18" departDelay="0.69" arrival="1918.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="13.18" duration="109.00" routeLength="869.63" waitingTime="17.00" waitingCount="3" stopTime="0.00" timeLoss="41.29" rerouteNo="1" devices="tripinfo_veh93 routing_veh93" vType="veh_passenger" speedFactor="0.95" vaporized=""/>
+    <personinfo id="ped53" depart="1715.00" type="regular" speedFactor="0.82" duration="206.00" waitingTime="0.00" timeLoss="20.01" traveltime="206.00">
+        <walk depart="1715.00" departPos="126.33" arrival="1921.00" arrivalPos="48.60" duration="206.00" routeLength="212.51" timeLoss="20.01" maxSpeed="1.14" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="mPed45" depart="1465.00" type="mobility_aid" speedFactor="1.15" duration="471.00" waitingTime="18.00" timeLoss="64.05" traveltime="471.00">
+        <walk depart="1465.00" departPos="56.18" arrival="1936.00" arrivalPos="31.24" duration="471.00" routeLength="325.43" timeLoss="64.05" maxSpeed="0.80" waitingTime="18.00"/>
+    </personinfo>
+    <personinfo id="ePed25" depart="903.00" type="elderly" speedFactor="0.93" duration="1044.00" waitingTime="14.00" timeLoss="118.28" traveltime="1044.00">
+        <walk depart="903.00" departPos="5.97" arrival="1947.00" arrivalPos="188.34" duration="1044.00" routeLength="596.41" timeLoss="118.28" maxSpeed="0.64" waitingTime="14.00"/>
+    </personinfo>
+    <tripinfo id="veh95" depart="1848.00" departLane="154421019#1_1" departPos="5.10" departSpeed="12.56" departDelay="0.81" arrival="1952.00" arrivalLane="244739215#1_1" arrivalPos="161.40" arrivalSpeed="11.61" duration="104.00" routeLength="797.26" waitingTime="1.00" waitingCount="1" stopTime="0.00" timeLoss="37.69" rerouteNo="1" devices="tripinfo_veh95 routing_veh95" vType="veh_passenger" speedFactor="0.90" vaporized=""/>
+    <personinfo id="ped47" depart="1553.00" type="regular" speedFactor="0.90" duration="402.00" waitingTime="0.00" timeLoss="45.31" traveltime="402.00">
+        <walk depart="1553.00" departPos="0.40" arrival="1955.00" arrivalPos="0.46" duration="402.00" routeLength="448.00" timeLoss="45.31" maxSpeed="1.26" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="ePed36" depart="1158.00" type="elderly" speedFactor="1.10" duration="797.00" waitingTime="0.00" timeLoss="81.87" traveltime="797.00">
+        <walk depart="1158.00" departPos="38.08" arrival="1955.00" arrivalPos="58.55" duration="797.00" routeLength="544.43" timeLoss="81.87" maxSpeed="0.76" waitingTime="0.00"/>
+    </personinfo>
+    <tripinfo id="veh96" depart="1867.00" departLane="296574026#0_1" departPos="5.10" departSpeed="13.80" departDelay="0.36" arrival="1955.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="12.81" duration="88.00" routeLength="633.50" waitingTime="28.00" waitingCount="2" stopTime="0.00" timeLoss="41.78" rerouteNo="1" devices="tripinfo_veh96 routing_veh96" vType="veh_passenger" speedFactor="0.99" vaporized=""/>
+    <personinfo id="ePed37" depart="1163.00" type="elderly" speedFactor="1.13" duration="798.00" waitingTime="19.00" timeLoss="99.81" traveltime="798.00">
+        <walk depart="1163.00" departPos="1.40" arrival="1961.00" arrivalPos="12.50" duration="798.00" routeLength="547.16" timeLoss="99.81" maxSpeed="0.78" waitingTime="19.00"/>
+    </personinfo>
+    <personinfo id="ped54" depart="1743.00" type="regular" speedFactor="0.81" duration="225.00" waitingTime="0.00" timeLoss="23.90" traveltime="225.00">
+        <walk depart="1743.00" departPos="50.38" arrival="1968.00" arrivalPos="3.37" duration="225.00" routeLength="226.78" timeLoss="23.90" maxSpeed="1.13" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="mPed40" depart="1237.00" type="mobility_aid" speedFactor="0.99" duration="752.00" waitingTime="9.00" timeLoss="83.18" traveltime="752.00">
+        <walk depart="1237.00" departPos="19.74" arrival="1989.00" arrivalPos="35.14" duration="752.00" routeLength="460.23" timeLoss="83.18" maxSpeed="0.69" waitingTime="9.00"/>
+    </personinfo>
+    <personinfo id="mPed37" depart="1163.00" type="mobility_aid" speedFactor="1.05" duration="841.00" waitingTime="2.00" timeLoss="86.74" traveltime="841.00">
+        <walk depart="1163.00" departPos="10.02" arrival="2004.00" arrivalPos="17.18" duration="841.00" routeLength="551.10" timeLoss="86.74" maxSpeed="0.73" waitingTime="2.00"/>
+    </personinfo>
+    <personinfo id="ped56" depart="1903.00" type="regular" speedFactor="0.84" duration="109.00" waitingTime="11.00" timeLoss="21.58" traveltime="109.00">
+        <walk depart="1903.00" departPos="77.32" arrival="2012.00" arrivalPos="4.86" duration="109.00" routeLength="102.50" timeLoss="21.58" maxSpeed="1.17" waitingTime="11.00"/>
+    </personinfo>
+    <personinfo id="ePed40" depart="1237.00" type="elderly" speedFactor="1.01" duration="776.00" waitingTime="5.00" timeLoss="86.07" traveltime="776.00">
+        <walk depart="1237.00" departPos="16.71" arrival="2013.00" arrivalPos="51.72" duration="776.00" routeLength="484.63" timeLoss="86.07" maxSpeed="0.70" waitingTime="5.00"/>
+    </personinfo>
+    <tripinfo id="veh101" depart="1964.00" departLane="296574026#0_1" departPos="5.10" departSpeed="13.83" departDelay="0.14" arrival="2013.00" arrivalLane="244739215#1_1" arrivalPos="161.40" arrivalSpeed="13.35" duration="49.00" routeLength="434.93" waitingTime="10.00" waitingCount="1" stopTime="0.00" timeLoss="15.99" rerouteNo="1" devices="tripinfo_veh101 routing_veh101" vType="veh_passenger" speedFactor="1.00" vaporized=""/>
+    <personinfo id="mPed26" depart="926.00" type="mobility_aid" speedFactor="1.00" duration="1097.00" waitingTime="5.00" timeLoss="114.63" traveltime="1097.00">
+        <walk depart="926.00" departPos="4.59" arrival="2023.00" arrivalPos="156.02" duration="1097.00" routeLength="684.66" timeLoss="114.63" maxSpeed="0.70" waitingTime="5.00"/>
+    </personinfo>
+    <personinfo id="ePed16" depart="544.00" type="elderly" speedFactor="0.93" duration="1480.00" waitingTime="27.00" timeLoss="171.47" traveltime="1480.00">
+        <walk depart="544.00" departPos="126.07" arrival="2024.00" arrivalPos="1.08" duration="1480.00" routeLength="843.68" timeLoss="171.47" maxSpeed="0.64" waitingTime="27.00"/>
+    </personinfo>
+    <tripinfo id="veh99" depart="1925.00" departLane="-44813268_0" departPos="5.10" departSpeed="13.89" departDelay="0.03" arrival="2034.00" arrivalLane="44868247_1" arrivalPos="218.69" arrivalSpeed="14.76" duration="109.00" routeLength="1250.56" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="24.04" rerouteNo="1" devices="tripinfo_veh99 routing_veh99" vType="veh_passenger" speedFactor="1.11" vaporized=""/>
+    <tripinfo id="veh103" depart="2003.00" departLane="171279256_3" departPos="5.10" departSpeed="13.89" departDelay="0.25" arrival="2045.00" arrivalLane="244739215#1_4" arrivalPos="161.40" arrivalSpeed="15.58" duration="42.00" routeLength="545.91" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="8.17" rerouteNo="1" devices="tripinfo_veh103 routing_veh103" vType="veh_passenger" speedFactor="1.19" vaporized=""/>
+    <personinfo id="ePed45" depart="1465.00" type="elderly" speedFactor="0.98" duration="582.00" waitingTime="16.00" timeLoss="74.89" traveltime="582.00">
+        <walk depart="1465.00" departPos="35.62" arrival="2047.00" arrivalPos="30.61" duration="582.00" routeLength="346.63" timeLoss="74.89" maxSpeed="0.68" waitingTime="16.00"/>
+    </personinfo>
+    <personinfo id="mPed48" depart="1579.00" type="mobility_aid" speedFactor="0.90" duration="479.00" waitingTime="0.00" timeLoss="47.00" traveltime="479.00">
+        <walk depart="1579.00" departPos="30.70" arrival="2058.00" arrivalPos="130.25" duration="479.00" routeLength="269.61" timeLoss="47.00" maxSpeed="0.62" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="mPed42" depart="1293.00" type="mobility_aid" speedFactor="0.95" duration="773.00" waitingTime="22.00" timeLoss="99.10" traveltime="773.00">
+        <walk depart="1293.00" departPos="45.81" arrival="2066.00" arrivalPos="5.67" duration="773.00" routeLength="443.12" timeLoss="99.10" maxSpeed="0.66" waitingTime="22.00"/>
+    </personinfo>
+    <personinfo id="ped55" depart="1844.00" type="regular" speedFactor="1.08" duration="224.00" waitingTime="0.00" timeLoss="24.81" traveltime="224.00">
+        <walk depart="1844.00" departPos="5.97" arrival="2068.00" arrivalPos="6.47" duration="224.00" routeLength="298.91" timeLoss="24.81" maxSpeed="1.50" waitingTime="0.00"/>
+    </personinfo>
+    <tripinfo id="veh102" depart="1984.00" departLane="171279308#0_4" departPos="5.10" departSpeed="15.53" departDelay="0.70" arrival="2072.00" arrivalLane="244739215#1_4" arrivalPos="161.40" arrivalSpeed="14.82" duration="88.00" routeLength="1067.44" waitingTime="3.00" waitingCount="2" stopTime="0.00" timeLoss="18.27" rerouteNo="1" devices="tripinfo_veh102 routing_veh102" vType="veh_passenger" speedFactor="1.12" vaporized=""/>
+    <tripinfo id="veh104" depart="2023.00" departLane="171279308#0_1" departPos="5.10" departSpeed="15.82" departDelay="0.81" arrival="2075.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="15.76" duration="52.00" routeLength="711.28" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="5.91" rerouteNo="1" devices="tripinfo_veh104 routing_veh104" vType="veh_passenger" speedFactor="1.14" vaporized=""/>
+    <personinfo id="ePed43" depart="1417.00" type="elderly" speedFactor="1.14" duration="660.00" waitingTime="3.00" timeLoss="68.64" traveltime="660.00">
+        <walk depart="1417.00" departPos="24.39" arrival="2077.00" arrivalPos="79.92" duration="660.00" routeLength="466.57" timeLoss="68.64" maxSpeed="0.79" waitingTime="3.00"/>
+    </personinfo>
+    <personinfo id="mPed25" depart="903.00" type="mobility_aid" speedFactor="0.90" duration="1189.00" waitingTime="18.00" timeLoss="138.12" traveltime="1189.00">
+        <walk depart="903.00" departPos="13.43" arrival="2092.00" arrivalPos="122.66" duration="1189.00" routeLength="654.62" timeLoss="138.12" maxSpeed="0.62" waitingTime="18.00"/>
+    </personinfo>
+    <personinfo id="mPed54" depart="1743.00" type="mobility_aid" speedFactor="1.10" duration="351.00" waitingTime="0.00" timeLoss="35.96" traveltime="351.00">
+        <walk depart="1743.00" departPos="50.21" arrival="2094.00" arrivalPos="17.77" duration="351.00" routeLength="241.35" timeLoss="35.96" maxSpeed="0.77" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="ePed53" depart="1715.00" type="elderly" speedFactor="0.89" duration="379.00" waitingTime="4.00" timeLoss="41.96" traveltime="379.00">
+        <walk depart="1715.00" departPos="130.02" arrival="2094.00" arrivalPos="56.33" duration="379.00" routeLength="208.47" timeLoss="41.96" maxSpeed="0.62" waitingTime="4.00"/>
+    </personinfo>
+    <personinfo id="mPed56" depart="1903.00" type="mobility_aid" speedFactor="1.19" duration="209.00" waitingTime="11.00" timeLoss="29.96" traveltime="209.00">
+        <walk depart="1903.00" departPos="30.07" arrival="2112.00" arrivalPos="6.21" duration="209.00" routeLength="148.40" timeLoss="29.96" maxSpeed="0.83" waitingTime="11.00"/>
+    </personinfo>
+    <personinfo id="ePed48" depart="1579.00" type="elderly" speedFactor="0.95" duration="546.00" waitingTime="0.00" timeLoss="54.12" traveltime="546.00">
+        <walk depart="1579.00" departPos="20.03" arrival="2125.00" arrivalPos="63.85" duration="546.00" routeLength="325.35" timeLoss="54.12" maxSpeed="0.66" waitingTime="0.00"/>
+    </personinfo>
+    <tripinfo id="veh108" depart="2100.00" departLane="296574026#0_1" departPos="5.10" departSpeed="14.79" departDelay="0.03" arrival="2134.00" arrivalLane="244739215#1_1" arrivalPos="161.40" arrivalSpeed="14.32" duration="34.00" routeLength="434.93" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="3.57" rerouteNo="1" devices="tripinfo_veh108 routing_veh108" vType="veh_passenger" speedFactor="1.07" vaporized=""/>
+    <personinfo id="ePed56" depart="1903.00" type="elderly" speedFactor="1.11" duration="240.00" waitingTime="6.00" timeLoss="30.69" traveltime="240.00">
+        <walk depart="1903.00" departPos="8.27" arrival="2143.00" arrivalPos="14.32" duration="240.00" routeLength="162.09" timeLoss="30.69" maxSpeed="0.77" waitingTime="6.00"/>
+    </personinfo>
+    <tripinfo id="veh106" depart="2062.00" departLane="296573370#0_3" departPos="5.10" departSpeed="15.54" departDelay="0.92" arrival="2145.00" arrivalLane="44868247_1" arrivalPos="218.69" arrivalSpeed="14.83" duration="83.00" routeLength="968.96" waitingTime="2.00" waitingCount="1" stopTime="0.00" timeLoss="18.33" rerouteNo="1" devices="tripinfo_veh106 routing_veh106" vType="veh_passenger" speedFactor="1.12" vaporized=""/>
+    <personinfo id="ePed27" depart="935.00" type="elderly" speedFactor="0.94" duration="1211.00" waitingTime="30.00" timeLoss="148.42" traveltime="1211.00">
+        <walk depart="935.00" departPos="69.03" arrival="2146.00" arrivalPos="2.15" duration="1211.00" routeLength="695.51" timeLoss="148.42" maxSpeed="0.65" waitingTime="30.00"/>
+    </personinfo>
+    <personinfo id="mPed53" depart="1715.00" type="mobility_aid" speedFactor="1.08" duration="445.00" waitingTime="1.00" timeLoss="46.57" traveltime="445.00">
+        <walk depart="1715.00" departPos="187.58" arrival="2160.00" arrivalPos="22.10" duration="445.00" routeLength="300.25" timeLoss="46.57" maxSpeed="0.75" waitingTime="1.00"/>
+    </personinfo>
+    <personinfo id="ped51" depart="1675.00" type="regular" speedFactor="0.95" duration="489.00" waitingTime="15.00" timeLoss="66.60" traveltime="489.00">
+        <walk depart="1675.00" departPos="8.59" arrival="2164.00" arrivalPos="1.08" duration="489.00" routeLength="557.72" timeLoss="66.60" maxSpeed="1.32" waitingTime="15.00"/>
+    </personinfo>
+    <personinfo id="mPed43" depart="1417.00" type="mobility_aid" speedFactor="1.11" duration="751.00" waitingTime="7.00" timeLoss="83.87" traveltime="751.00">
+        <walk depart="1417.00" departPos="58.70" arrival="2168.00" arrivalPos="65.08" duration="751.00" routeLength="515.72" timeLoss="83.87" maxSpeed="0.77" waitingTime="7.00"/>
+    </personinfo>
+    <tripinfo id="veh110" depart="2139.00" departLane="171279308#0_1" departPos="5.10" departSpeed="14.34" departDelay="0.14" arrival="2180.00" arrivalLane="296573811#1_1" arrivalPos="25.33" arrivalSpeed="11.06" duration="41.00" routeLength="516.96" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="3.93" rerouteNo="1" devices="tripinfo_veh110 routing_veh110" vType="veh_passenger" speedFactor="1.03" vaporized=""/>
+    <personinfo id="ePed54" depart="1743.00" type="elderly" speedFactor="1.00" duration="439.00" waitingTime="6.00" timeLoss="50.15" traveltime="439.00">
+        <walk depart="1743.00" departPos="5.52" arrival="2182.00" arrivalPos="0.84" duration="439.00" routeLength="269.11" timeLoss="50.15" maxSpeed="0.69" waitingTime="6.00"/>
+    </personinfo>
+    <personinfo id="ped62" depart="2076.00" type="regular" speedFactor="1.13" duration="109.00" waitingTime="20.00" timeLoss="29.65" traveltime="109.00">
+        <walk depart="2076.00" departPos="33.42" arrival="2185.00" arrivalPos="1.64" duration="109.00" routeLength="124.20" timeLoss="29.65" maxSpeed="1.57" waitingTime="20.00"/>
+    </personinfo>
+    <tripinfo id="veh105" depart="2042.00" departLane="296573370#0_1" departPos="5.10" departSpeed="13.65" departDelay="0.36" arrival="2193.00" arrivalLane="171279281_1" arrivalPos="52.53" arrivalSpeed="12.84" duration="151.00" routeLength="992.62" waitingTime="36.00" waitingCount="4" stopTime="0.00" timeLoss="76.21" rerouteNo="1" devices="tripinfo_veh105 routing_veh105" vType="veh_passenger" speedFactor="0.98" vaporized=""/>
+    <personinfo id="mPed47" depart="1553.00" type="mobility_aid" speedFactor="1.18" duration="641.00" waitingTime="6.00" timeLoss="70.03" traveltime="641.00">
+        <walk depart="1553.00" departPos="1.85" arrival="2194.00" arrivalPos="22.01" duration="641.00" routeLength="468.10" timeLoss="70.03" maxSpeed="0.82" waitingTime="6.00"/>
+    </personinfo>
+    <tripinfo id="veh109" depart="2120.00" departLane="171279308#0_1" departPos="5.10" departSpeed="13.57" departDelay="0.59" arrival="2194.00" arrivalLane="151667779_0" arrivalPos="141.85" arrivalSpeed="12.94" duration="74.00" routeLength="778.01" waitingTime="7.00" waitingCount="1" stopTime="0.00" timeLoss="16.03" rerouteNo="1" devices="tripinfo_veh109 routing_veh109" vType="veh_passenger" speedFactor="0.98" vaporized=""/>
+    <tripinfo id="veh107" depart="2081.00" departLane="153772332_0" departPos="5.10" departSpeed="5.10" departDelay="0.48" arrival="2212.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="16.48" duration="131.00" routeLength="736.20" waitingTime="24.00" waitingCount="3" stopTime="0.00" timeLoss="87.04" rerouteNo="1" devices="tripinfo_veh107 routing_veh107" vType="veh_passenger" speedFactor="1.26" vaporized=""/>
+    <personinfo id="ped59" depart="1988.00" type="regular" speedFactor="0.98" duration="239.00" waitingTime="1.00" timeLoss="24.36" traveltime="239.00">
+        <walk depart="1988.00" departPos="28.45" arrival="2227.00" arrivalPos="1.82" duration="239.00" routeLength="291.61" timeLoss="24.36" maxSpeed="1.36" waitingTime="1.00"/>
+    </personinfo>
+    <personinfo id="ePed49" depart="1582.00" type="elderly" speedFactor="0.90" duration="648.00" waitingTime="1.00" timeLoss="66.73" traveltime="648.00">
+        <walk depart="1582.00" departPos="0.78" arrival="2230.00" arrivalPos="23.17" duration="648.00" routeLength="363.14" timeLoss="66.73" maxSpeed="0.62" waitingTime="1.00"/>
+    </personinfo>
+    <personinfo id="ped52" depart="1692.00" type="regular" speedFactor="0.94" duration="540.00" waitingTime="16.00" timeLoss="68.37" traveltime="540.00">
+        <walk depart="1692.00" departPos="4.41" arrival="2232.00" arrivalPos="9.01" duration="540.00" routeLength="616.37" timeLoss="68.37" maxSpeed="1.31" waitingTime="16.00"/>
+    </personinfo>
+    <tripinfo id="veh114" depart="2217.00" departLane="296573370#0_1" departPos="5.10" departSpeed="18.34" departDelay="0.37" arrival="2251.00" arrivalLane="151667779_0" arrivalPos="141.85" arrivalSpeed="17.77" duration="34.00" routeLength="512.05" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="5.89" rerouteNo="1" devices="tripinfo_veh114 routing_veh114" vType="veh_passenger" speedFactor="1.32" vaporized=""/>
+    <tripinfo id="veh112" depart="2178.00" departLane="296574026#0_3" departPos="5.10" departSpeed="13.41" departDelay="0.25" arrival="2256.00" arrivalLane="151667779_3" arrivalPos="141.85" arrivalSpeed="12.60" duration="78.00" routeLength="660.31" waitingTime="12.00" waitingCount="2" stopTime="0.00" timeLoss="27.24" rerouteNo="1" devices="tripinfo_veh112 routing_veh112" vType="veh_passenger" speedFactor="0.97" vaporized=""/>
+    <personinfo id="mPed36" depart="1158.00" type="mobility_aid" speedFactor="0.97" duration="1100.00" waitingTime="0.00" timeLoss="110.11" traveltime="1100.00">
+        <walk depart="1158.00" departPos="7.62" arrival="2258.00" arrivalPos="151.89" duration="1100.00" routeLength="668.23" timeLoss="110.11" maxSpeed="0.68" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="ePed55" depart="1844.00" type="elderly" speedFactor="1.14" duration="428.00" waitingTime="0.00" timeLoss="46.88" traveltime="428.00">
+        <walk depart="1844.00" departPos="1.17" arrival="2272.00" arrivalPos="8.19" duration="428.00" routeLength="301.99" timeLoss="46.88" maxSpeed="0.79" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="mPed49" depart="1582.00" type="mobility_aid" speedFactor="0.82" duration="708.00" waitingTime="0.00" timeLoss="71.19" traveltime="708.00">
+        <walk depart="1582.00" departPos="2.35" arrival="2290.00" arrivalPos="27.13" duration="708.00" routeLength="360.75" timeLoss="71.19" maxSpeed="0.57" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="ePed62" depart="2076.00" type="elderly" speedFactor="1.01" duration="215.00" waitingTime="11.00" timeLoss="32.40" traveltime="215.00">
+        <walk depart="2076.00" departPos="48.53" arrival="2291.00" arrivalPos="21.32" duration="215.00" routeLength="128.76" timeLoss="32.40" maxSpeed="0.71" waitingTime="11.00"/>
+    </personinfo>
+    <tripinfo id="veh111" depart="2159.00" departLane="171279308#0_3" departPos="5.10" departSpeed="14.55" departDelay="0.70" arrival="2311.00" arrivalLane="44761820_0" arrivalPos="50.93" arrivalSpeed="14.30" duration="152.00" routeLength="1140.72" waitingTime="31.00" waitingCount="4" stopTime="0.00" timeLoss="71.98" rerouteNo="1" devices="tripinfo_veh111 routing_veh111" vType="veh_passenger" speedFactor="1.05" vaporized=""/>
+    <tripinfo id="veh116" depart="2256.00" departLane="337873123_3" departPos="5.09" departSpeed="11.56" departDelay="0.48" arrival="2329.00" arrivalLane="296573811#2_1" arrivalPos="188.10" arrivalSpeed="10.72" duration="73.00" routeLength="598.80" waitingTime="9.00" waitingCount="1" stopTime="0.00" timeLoss="19.95" rerouteNo="1" devices="tripinfo_veh116 routing_veh116" vType="veh_passenger" speedFactor="0.83" vaporized=""/>
+    <tripinfo id="veh113" depart="2198.00" departLane="154421019#1_1" departPos="5.10" departSpeed="13.89" departDelay="0.81" arrival="2339.00" arrivalLane="244739215#1_1" arrivalPos="161.40" arrivalSpeed="15.93" duration="141.00" routeLength="797.26" waitingTime="44.00" waitingCount="4" stopTime="0.00" timeLoss="92.20" rerouteNo="1" devices="tripinfo_veh113 routing_veh113" vType="veh_passenger" speedFactor="1.23" vaporized=""/>
+    <personinfo id="ped57" depart="1915.00" type="regular" speedFactor="0.96" duration="426.00" waitingTime="28.00" timeLoss="69.67" traveltime="426.00">
+        <walk depart="1915.00" departPos="44.67" arrival="2341.00" arrivalPos="26.69" duration="426.00" routeLength="475.83" timeLoss="69.67" maxSpeed="1.34" waitingTime="28.00"/>
+    </personinfo>
+    <personinfo id="mPed62" depart="2076.00" type="mobility_aid" speedFactor="1.01" duration="272.00" waitingTime="1.00" timeLoss="27.53" traveltime="272.00">
+        <walk depart="2076.00" departPos="12.94" arrival="2348.00" arrivalPos="27.89" duration="272.00" routeLength="170.93" timeLoss="27.53" maxSpeed="0.70" waitingTime="1.00"/>
+    </personinfo>
+    <personinfo id="mPed27" depart="935.00" type="mobility_aid" speedFactor="0.83" duration="1420.00" waitingTime="1.00" timeLoss="145.51" traveltime="1420.00">
+        <walk depart="935.00" departPos="27.72" arrival="2355.00" arrivalPos="1.66" duration="1420.00" routeLength="737.31" timeLoss="145.51" maxSpeed="0.58" waitingTime="1.00"/>
     </personinfo>
 </tripinfos>

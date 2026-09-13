@@ -64,6 +64,15 @@ TLSID = "cluster_2520196939_2520196944_30472361_30472365_#2more"
 # CROSSINGS = [":C_c0"]
 
 XML_FOLDER = ""
+PEDESTRIAN_TYPES_FILE = "custom_types.xml"
+PEDESTRIAN_TYPES_INFO = {
+    "regular": {"routes-file": "regular.pedestrians.trip.xml", "prefix": "ped"},
+    "elderly": {"routes-file": "elderly.pedestrians.trip.xml", "prefix": "ePed"},
+    "mobility_aid": {
+        "routes-file": "mobility_aid.pedestrians.trip.xml",
+        "prefix": "mPed",
+    },
+}
 
 
 def run():
@@ -179,6 +188,36 @@ def get_options():
     return options
 
 
+def generate_trips(type, file, prefix, seed=42):
+    # generate the pedestrians for this simulation
+    randomTrips.main(
+        randomTrips.get_options(
+            [
+                "--net-file",
+                net,
+                "--output-trip-file",
+                file,
+                "--seed",
+                f"{seed}",  # make runs reproducible
+                "--pedestrians",
+                "--prefix",
+                prefix,
+                # prevent trips that start and end on the same edge
+                "--min-distance",
+                "1",
+                "--trip-attributes",
+                f'departPos="random" arrivalPos="random" type="{type}"',
+                "--additional-file",
+                PEDESTRIAN_TYPES_FILE,
+                "--binomial",
+                "4",
+                "--period",
+                "35",
+            ]
+        )
+    )
+
+
 # this is the main entry point of this script
 if __name__ == "__main__":
     # load whether to run with or without GUI
@@ -197,7 +236,7 @@ if __name__ == "__main__":
         [
             checkBinary("netconvert"),
             "-c",
-            os.path.join(XML_FOLDER, "pedcrossing.netccfg"),
+            os.path.join(XML_FOLDER, "osm.netccfg"),
             "--output-file",
             net,
         ],
@@ -205,31 +244,10 @@ if __name__ == "__main__":
         stderr=sys.stderr,
     )
 
-    # generate the pedestrians for this simulation
-    randomTrips.main(
-        randomTrips.get_options(
-            [
-                "--net-file",
-                net,
-                "--output-trip-file",
-                "pedestrians.trip.xml",
-                "--seed",
-                "42",  # make runs reproducible
-                "--pedestrians",
-                "--prefix",
-                "ped",
-                # prevent trips that start and end on the same edge
-                "--min-distance",
-                "1",
-                "--trip-attributes",
-                'departPos="random" arrivalPos="random"',
-                "--binomial",
-                "4",
-                "--period",
-                "35",
-            ]
-        )
-    )
+    for ped_type, info in PEDESTRIAN_TYPES_INFO.items():
+        out_file = info["routes-file"]
+        prefix = info["prefix"]
+        generate_trips(ped_type, out_file, prefix)
 
     # this is the normal way of using traci. sumo is started as a
     # subprocess and then the python script connects and runs

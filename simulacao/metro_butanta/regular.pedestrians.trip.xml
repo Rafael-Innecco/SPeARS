@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-09-13 18:14:35.041901 by Eclipse SUMO runner.py v1.27.1.post664
+<configuration>
+    <net-file value="osm.net.xml"/>
+    <additional-files value="custom_types.xml"/>
+    <output-trip-file value="regular.pedestrians.trip.xml"/>
+    <persons value="True"/>
+    <prefix value="ped"/>
+    <trip-attributes value="departPos=&quot;random&quot; arrivalPos=&quot;random&quot; type=&quot;regular&quot;"/>
+    <min-distance value="1.0"/>
+    <period value="35.0"/>
+    <binomial value="4"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <person id="ped0" depart="46.00" departPos="random" type="regular">
+        <walk from="405579615" to="296573370#1" arrivalPos="random"/>
+    </person>
+    <person id="ped1" depart="124.00" departPos="random" type="regular">
+        <walk from="44868250" to="441102442" arrivalPos="random"/>
+    </person>
+    <person id="ped2" depart="166.00" departPos="random" type="regular">
+        <walk from="296574027" to="244739215#0" arrivalPos="random"/>
+    </person>
+    <person id="ped3" depart="176.00" departPos="random" type="regular">
+        <walk from="44868247" to="171279308#0" arrivalPos="random"/>
+    </person>
+    <person id="ped4" depart="177.00" departPos="random" type="regular">
+        <walk from="1030410886#0" to="296574026#0" arrivalPos="random"/>
+    </person>
+    <person id="ped5" depart="252.00" departPos="random" type="regular">
+        <walk from="153772332" to="244739184#1" arrivalPos="random"/>
+    </person>
+    <person id="ped6" depart="304.00" departPos="random" type="regular">
+        <walk from="441102441#1" to="-244739215#0" arrivalPos="random"/>
+    </person>
+    <person id="ped7" depart="305.00" departPos="random" type="regular">
+        <walk from="441102441#1" to="171279308#1" arrivalPos="random"/>
+    </person>
+    <person id="ped8" depart="353.00" departPos="random" type="regular">
+        <walk from="-171279281" to="-44868250" arrivalPos="random"/>
+    </person>
+    <person id="ped9" depart="355.00" departPos="random" type="regular">
+        <walk from="171279308#0" to="44868250" arrivalPos="random"/>
+    </person>
+    <person id="ped10" depart="371.00" departPos="random" type="regular">
+        <walk from="-1030410885#0" to="1030410885#0" arrivalPos="random"/>
+    </person>
+    <person id="ped11" depart="380.00" departPos="random" type="regular">
+        <walk from="171279308#0" to="-1030410884" arrivalPos="random"/>
+    </person>
+    <person id="ped12" depart="424.00" departPos="random" type="regular">
+        <walk from="296574027" to="296573811#2" arrivalPos="random"/>
+    </person>
+    <person id="ped13" depart="430.00" departPos="random" type="regular">
+        <walk from="4769571" to="-345309749" arrivalPos="random"/>
+    </person>
+    <person id="ped14" depart="496.00" departPos="random" type="regular">
+        <walk from="154421019#1" to="-244739215#0" arrivalPos="random"/>
+    </person>
+    <person id="ped15" depart="529.00" departPos="random" type="regular">
+        <walk from="244739215#1" to="441102441#0" arrivalPos="random"/>
+    </person>
+    <person id="ped16" depart="544.00" departPos="random" type="regular">
+        <walk from="44868247" to="-345309749" arrivalPos="random"/>
+    </person>
+    <person id="ped17" depart="568.00" departPos="random" type="regular">
+        <walk from="1333095279" to="296573811#2" arrivalPos="random"/>
+    </person>
+    <person id="ped18" depart="584.00" departPos="random" type="regular">
+        <walk from="-974472856" to="296574027" arrivalPos="random"/>
+    </person>
+    <person id="ped19" depart="604.00" departPos="random" type="regular">
+        <walk from="244739184#2" to="1030410885#0" arrivalPos="random"/>
+    </person>
+    <person id="ped20" depart="665.00" departPos="random" type="regular">
+        <walk from="244739184#1" to="171279308#0" arrivalPos="random"/>
+    </person>
+    <person id="ped21" depart="677.00" departPos="random" type="regular">
+        <walk from="-171279281" to="-244739215#0" arrivalPos="random"/>
+    </person>
+    <person id="ped22" depart="697.00" departPos="random" type="regular">
+        <walk from="-244739215#1" to="974472856" arrivalPos="random"/>
+    </person>
+    <person id="ped23" depart="743.00" departPos="random" type="regular">
+        <walk from="409870911#0" to="441102441#0" arrivalPos="random"/>
+    </person>
+    <person id="ped24" depart="744.00" departPos="random" type="regular">
+        <walk from="244739215#0" to="1333095279" arrivalPos="random"/>
+    </person>
+    <person id="ped25" depart="903.00" departPos="random" type="regular">
+        <walk from="441102442" to="-44868247" arrivalPos="random"/>
+    </person>
+    <person id="ped26" depart="926.00" departPos="random" type="regular">
+        <walk from="-1030410885#0" to="244739184#2" arrivalPos="random"/>
+    </person>
+    <person id="ped27" depart="935.00" departPos="random" type="regular">
+        <walk from="296573370#1" to="1030410886#0" arrivalPos="random"/>
+    </person>
+    <person id="ped28" depart="973.00" departPos="random" type="regular">
+        <walk from="44868250" to="296573370#1" arrivalPos="random"/>
+    </person>
+    <person id="ped29" depart="974.00" departPos="random" type="regular">
+        <walk from="-244739215#0" to="-244739215#1" arrivalPos="random"/>
+    </person>
+    <person id="ped30" depart="999.00" departPos="random" type="regular">
+        <walk from="4769571" to="409870911#0" arrivalPos="random"/>
+    </person>
+    <person id="ped31" depart="1042.00" departPos="random" type="regular">
+        <walk from="-296574027" to="-171279281" arrivalPos="random"/>
+    </person>
+    <person id="ped32" depart="1061.00" departPos="random" type="regular">
+        <walk from="-44868247" to="-171279308#1" arrivalPos="random"/>
+    </person>
+    <person id="ped33" depart="1083.00" departPos="random" type="regular">
+        <walk from="535685740" to="-1030410885#1" arrivalPos="random"/>
+    </person>
+    <person id="ped34" depart="1127.00" departPos="random" type="regular">
+        <walk from="296573811#2" to="535685740" arrivalPos="random"/>
+    </person>
+    <person id="ped35" depart="1155.00" departPos="random" type="regular">
+        <walk from="-974472856" to="4769571" arrivalPos="random"/>
+    </person>
+    <person id="ped36" depart="1158.00" departPos="random" type="regular">
+        <walk from="535685740" to="244739215#1" arrivalPos="random"/>
+    </person>
+    <person id="ped37" depart="1163.00" departPos="random" type="regular">
+        <walk from="-171279308#1" to="-296574027" arrivalPos="random"/>
+    </person>
+    <person id="ped38" depart="1185.00" departPos="random" type="regular">
+        <walk from="154421019#1" to="409870911#0" arrivalPos="random"/>
+    </person>
+    <person id="ped39" depart="1221.00" departPos="random" type="regular">
+        <walk from="44868250" to="171279256" arrivalPos="random"/>
+    </person>
+    <person id="ped40" depart="1237.00" departPos="random" type="regular">
+        <walk from="-345309749" to="-171279281" arrivalPos="random"/>
+    </person>
+    <person id="ped41" depart="1256.00" departPos="random" type="regular">
+        <walk from="244739184#2" to="-44868247" arrivalPos="random"/>
+    </person>
+    <person id="ped42" depart="1293.00" departPos="random" type="regular">
+        <walk from="44868250" to="1333095279" arrivalPos="random"/>
+    </person>
+    <person id="ped43" depart="1417.00" departPos="random" type="regular">
+        <walk from="441102441#1" to="-171279267" arrivalPos="random"/>
+    </person>
+    <person id="ped44" depart="1459.00" departPos="random" type="regular">
+        <walk from="-171279267" to="296573370#1" arrivalPos="random"/>
+    </person>
+    <person id="ped45" depart="1465.00" departPos="random" type="regular">
+        <walk from="-171279267" to="171279281" arrivalPos="random"/>
+    </person>
+    <person id="ped46" depart="1470.00" departPos="random" type="regular">
+        <walk from="1030410885#0" to="4769571" arrivalPos="random"/>
+    </person>
+    <person id="ped47" depart="1553.00" departPos="random" type="regular">
+        <walk from="1030410886#0" to="244739184#1" arrivalPos="random"/>
+    </person>
+    <person id="ped48" depart="1579.00" departPos="random" type="regular">
+        <walk from="44868250" to="-244739215#1" arrivalPos="random"/>
+    </person>
+    <person id="ped49" depart="1582.00" departPos="random" type="regular">
+        <walk from="974472856" to="-1030410884" arrivalPos="random"/>
+    </person>
+    <person id="ped50" depart="1627.00" departPos="random" type="regular">
+        <walk from="153772332" to="409870911#0" arrivalPos="random"/>
+    </person>
+    <person id="ped51" depart="1675.00" departPos="random" type="regular">
+        <walk from="-44868250" to="1030410886#0" arrivalPos="random"/>
+    </person>
+    <person id="ped52" depart="1692.00" departPos="random" type="regular">
+        <walk from="405579615" to="441102442" arrivalPos="random"/>
+    </person>
+    <person id="ped53" depart="1715.00" departPos="random" type="regular">
+        <walk from="171279256" to="296573370#1" arrivalPos="random"/>
+    </person>
+    <person id="ped54" depart="1743.00" departPos="random" type="regular">
+        <walk from="244739184#1" to="-171279308#1" arrivalPos="random"/>
+    </person>
+    <person id="ped55" depart="1844.00" departPos="random" type="regular">
+        <walk from="409870911#0" to="-1030410885#0" arrivalPos="random"/>
+    </person>
+    <person id="ped56" depart="1903.00" departPos="random" type="regular">
+        <walk from="-171279267" to="171279308#1" arrivalPos="random"/>
+    </person>
+    <person id="ped57" depart="1915.00" departPos="random" type="regular">
+        <walk from="296573370#1" to="296574026#0" arrivalPos="random"/>
+    </person>
+    <person id="ped58" depart="1928.00" departPos="random" type="regular">
+        <walk from="1030410885#0" to="-171279308#0" arrivalPos="random"/>
+    </person>
+    <person id="ped59" depart="1988.00" departPos="random" type="regular">
+        <walk from="-974472856" to="1030410886#0" arrivalPos="random"/>
+    </person>
+    <person id="ped60" depart="2053.00" departPos="random" type="regular">
+        <walk from="-244739215#0" to="441102442" arrivalPos="random"/>
+    </person>
+    <person id="ped61" depart="2061.00" departPos="random" type="regular">
+        <walk from="-1030410885#0" to="296573370#0" arrivalPos="random"/>
+    </person>
+    <person id="ped62" depart="2076.00" departPos="random" type="regular">
+        <walk from="296574026#0" to="244739184#1" arrivalPos="random"/>
+    </person>
+    <person id="ped63" depart="2163.00" departPos="random" type="regular">
+        <walk from="409870911#0" to="-1030410885#0" arrivalPos="random"/>
+    </person>
+    <person id="ped64" depart="2221.00" departPos="random" type="regular">
+        <walk from="-44868250" to="171279308#1" arrivalPos="random"/>
+    </person>
+    <person id="ped65" depart="2304.00" departPos="random" type="regular">
+        <walk from="244739184#1" to="296573811#1" arrivalPos="random"/>
+    </person>
+    <person id="ped66" depart="2362.00" departPos="random" type="regular">
+        <walk from="1333095279" to="-1030410885#0" arrivalPos="random"/>
+    </person>
+    <person id="ped67" depart="2426.00" departPos="random" type="regular">
+        <walk from="-44868247" to="405579615" arrivalPos="random"/>
+    </person>
+    <person id="ped68" depart="2465.00" departPos="random" type="regular">
+        <walk from="345309749" to="-44868247" arrivalPos="random"/>
+    </person>
+    <person id="ped69" depart="2473.00" departPos="random" type="regular">
+        <walk from="-296574027" to="-345309749" arrivalPos="random"/>
+    </person>
+    <person id="ped70" depart="2504.00" departPos="random" type="regular">
+        <walk from="-1030410885#0" to="-1030410885#1" arrivalPos="random"/>
+    </person>
+    <person id="ped71" depart="2516.00" departPos="random" type="regular">
+        <walk from="153772332" to="296573811#2" arrivalPos="random"/>
+    </person>
+    <person id="ped72" depart="2553.00" departPos="random" type="regular">
+        <walk from="345309749" to="171279267" arrivalPos="random"/>
+    </person>
+    <person id="ped73" depart="2576.00" departPos="random" type="regular">
+        <walk from="296574027" to="405579615" arrivalPos="random"/>
+    </person>
+    <person id="ped74" depart="2616.00" departPos="random" type="regular">
+        <walk from="-345309749" to="44868250" arrivalPos="random"/>
+    </person>
+    <person id="ped75" depart="2619.00" departPos="random" type="regular">
+        <walk from="153772332" to="405579615" arrivalPos="random"/>
+    </person>
+    <person id="ped76" depart="2703.00" departPos="random" type="regular">
+        <walk from="-171279267" to="441102441#1" arrivalPos="random"/>
+    </person>
+    <person id="ped77" depart="2705.00" departPos="random" type="regular">
+        <walk from="-296574027" to="-244739215#0" arrivalPos="random"/>
+    </person>
+    <person id="ped78" depart="2718.00" departPos="random" type="regular">
+        <walk from="171279256" to="409870911#0" arrivalPos="random"/>
+    </person>
+    <person id="ped79" depart="2729.00" departPos="random" type="regular">
+        <walk from="-44868247" to="345309749" arrivalPos="random"/>
+    </person>
+    <person id="ped80" depart="2741.00" departPos="random" type="regular">
+        <walk from="171279281" to="-974472856" arrivalPos="random"/>
+    </person>
+    <person id="ped81" depart="2783.00" departPos="random" type="regular">
+        <walk from="4769571" to="1030410885#1" arrivalPos="random"/>
+    </person>
+    <person id="ped82" depart="2801.00" departPos="random" type="regular">
+        <walk from="-345309749" to="-171279308#0" arrivalPos="random"/>
+    </person>
+    <person id="ped83" depart="2811.00" departPos="random" type="regular">
+        <walk from="296573370#1" to="44868250" arrivalPos="random"/>
+    </person>
+    <person id="ped84" depart="2853.00" departPos="random" type="regular">
+        <walk from="296573370#0" to="171279267" arrivalPos="random"/>
+    </person>
+    <person id="ped85" depart="2908.00" departPos="random" type="regular">
+        <walk from="171279308#0" to="-171279281" arrivalPos="random"/>
+    </person>
+    <person id="ped86" depart="2918.00" departPos="random" type="regular">
+        <walk from="244739215#0" to="296573370#0" arrivalPos="random"/>
+    </person>
+    <person id="ped87" depart="3007.00" departPos="random" type="regular">
+        <walk from="-171279281" to="-244739215#0" arrivalPos="random"/>
+    </person>
+    <person id="ped88" depart="3007.00" departPos="random" type="regular">
+        <walk from="153772332" to="-171279281" arrivalPos="random"/>
+    </person>
+    <person id="ped89" depart="3035.00" departPos="random" type="regular">
+        <walk from="-244739215#0" to="-44868250" arrivalPos="random"/>
+    </person>
+    <person id="ped90" depart="3054.00" departPos="random" type="regular">
+        <walk from="171279308#0" to="-345309749" arrivalPos="random"/>
+    </person>
+    <person id="ped91" depart="3057.00" departPos="random" type="regular">
+        <walk from="345309749" to="-296574027" arrivalPos="random"/>
+    </person>
+    <person id="ped92" depart="3064.00" departPos="random" type="regular">
+        <walk from="-1030410884" to="44868250" arrivalPos="random"/>
+    </person>
+    <person id="ped93" depart="3071.00" departPos="random" type="regular">
+        <walk from="441102442" to="171279308#1" arrivalPos="random"/>
+    </person>
+    <person id="ped94" depart="3125.00" departPos="random" type="regular">
+        <walk from="-171279267" to="-1030410884" arrivalPos="random"/>
+    </person>
+    <person id="ped95" depart="3217.00" departPos="random" type="regular">
+        <walk from="-44868250" to="244739184#1" arrivalPos="random"/>
+    </person>
+    <person id="ped96" depart="3226.00" departPos="random" type="regular">
+        <walk from="44868250" to="296574027" arrivalPos="random"/>
+    </person>
+    <person id="ped97" depart="3248.00" departPos="random" type="regular">
+        <walk from="44868247" to="1030410884" arrivalPos="random"/>
+    </person>
+    <person id="ped98" depart="3251.00" departPos="random" type="regular">
+        <walk from="1030410886#0" to="296574026#0" arrivalPos="random"/>
+    </person>
+    <person id="ped99" depart="3270.00" departPos="random" type="regular">
+        <walk from="974472856" to="296574026#0" arrivalPos="random"/>
+    </person>
+    <person id="ped100" depart="3333.00" departPos="random" type="regular">
+        <walk from="154421019#1" to="-44868250" arrivalPos="random"/>
+    </person>
+    <person id="ped101" depart="3335.00" departPos="random" type="regular">
+        <walk from="441102441#1" to="409870911#0" arrivalPos="random"/>
+    </person>
+    <person id="ped102" depart="3345.00" departPos="random" type="regular">
+        <walk from="244739215#0" to="-296574027" arrivalPos="random"/>
+    </person>
+    <person id="ped103" depart="3385.00" departPos="random" type="regular">
+        <walk from="-171279308#0" to="1030410885#1" arrivalPos="random"/>
+    </person>
+    <person id="ped104" depart="3389.00" departPos="random" type="regular">
+        <walk from="244739215#0" to="1030410886#0" arrivalPos="random"/>
+    </person>
+    <person id="ped105" depart="3423.00" departPos="random" type="regular">
+        <walk from="1030410884" to="44868247" arrivalPos="random"/>
+    </person>
+    <person id="ped106" depart="3452.00" departPos="random" type="regular">
+        <walk from="244739215#0" to="171279308#0" arrivalPos="random"/>
+    </person>
+    <person id="ped107" depart="3465.00" departPos="random" type="regular">
+        <walk from="1030410885#0" to="-1030410885#1" arrivalPos="random"/>
+    </person>
+    <person id="ped108" depart="3475.00" departPos="random" type="regular">
+        <walk from="296574026#0" to="345309749" arrivalPos="random"/>
+    </person>
+    <person id="ped109" depart="3476.00" departPos="random" type="regular">
+        <walk from="-345309749" to="171279256" arrivalPos="random"/>
+    </person>
+    <person id="ped110" depart="3503.00" departPos="random" type="regular">
+        <walk from="171279267" to="296573811#2" arrivalPos="random"/>
+    </person>
+    <person id="ped111" depart="3538.00" departPos="random" type="regular">
+        <walk from="296573370#0" to="-1030410885#1" arrivalPos="random"/>
+    </person>
+</routes>

@@ -24,6 +24,19 @@ VIDEO_3_PART2 = os.path.join(VIDEOS_DIR, "video_3_part2.mp4")
 
 # --- Frame Extraction (extract_frames.py) ----------------------------------
 IMAGES_DIR = os.path.join(REPO_ROOT, "images")
+IMAGE_EXT = ".jpg"
+
+# ffmpeg -q:v scale for the extracted frames: 2 is visually lossless, 31 worst.
+JPEG_QUALITY = 2
+
+
+def frame_name(file_name):
+    """COCO file_name -> the name the extracted frame actually has on disk.
+
+    The annotations were authored against PNG frames; extract_frames.py writes
+    JPEG, so every consumer of a COCO file_name goes through here.
+    """
+    return os.path.splitext(file_name)[0] + IMAGE_EXT
 
 # --- Label remapping (remap_labels.py) -------------------------------------
 # Destination for the remapped COCO annotations.

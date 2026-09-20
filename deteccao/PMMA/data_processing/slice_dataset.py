@@ -21,14 +21,8 @@ Two defaults are worth knowing about:
     taking two crops each gives the same tile count as the original frame count
     with much less temporal redundancy.
 
-Recompression is where the disk goes. The source store is ~119 GB of PNG; the
-same tiles at JPEG q92 4:4:4 are ~8 GB at 43.5 dB PSNR, and decode 4.6x faster
-(32 ms -> 7 ms), which matters because the dataloader is otherwise PNG-bound.
-
 Only 'train' is tiled by default: val and test stay as whole frames so they
 keep matching production and the SAHI evaluation.
-
-Run from anywhere:  python data_processing/slice_dataset.py
 """
 import argparse
 import io

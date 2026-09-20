@@ -4,17 +4,9 @@ Reads the remapped COCO splits produced by remap_labels.py under
 PROCESSED_ANNOTATIONS_DIR and writes a YOLO-style tree under YOLO_DIR:
 
     yolo/
-      images/{train,val,test}/<frame>.png   -> symlinks to the real frames
-      labels/{train,val,test}/<frame>.txt    -> one box per line, normalised
-      data.yaml                              -> Ultralytics dataset config
-
-Each label line is  "<class> <xc> <yc> <w> <h>"  with a 0-based class index and
-box coordinates normalised to [0, 1]. Images are symlinked (not copied) to keep
-the tree tiny; because some processed/images/*.png are themselves symlinks into
-raw_images/, we resolve each source to its real path so the YOLO symlink points
-straight at the actual file instead of chaining through another link.
-
-Run from anywhere:  python data_processing/convert_to_yolo.py
+      images/{train,val,test}/<frame>.jpg   -> symlinks to the real frames
+      labels/{train,val,test}/<frame>.txt   -> one box per line, normalised
+      data.yaml                             -> Ultralytics dataset config
 """
 import json
 import os
@@ -65,13 +57,14 @@ def convert_split(split, id_to_index):
 
     linked = missing = boxes = 0
     for img in data["images"]:
-        src = os.path.join(config.IMAGES_DIR, img["file_name"])
+        frame = config.frame_name(img["file_name"])
+        src = os.path.join(config.IMAGES_DIR, frame)
         if not os.path.exists(src):
             print(f"[{split}] WARNING: missing source image {src}, skipping")
             missing += 1
             continue
 
-        symlink(src, os.path.join(images_out, img["file_name"]))
+        symlink(src, os.path.join(images_out, frame))
         linked += 1
 
         lines = [

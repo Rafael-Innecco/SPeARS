@@ -6,23 +6,12 @@ instead crops full-height, 1280-wide tiles at random horizontal offsets, which
 keeps objects at native scale (median 64 px), and writes them as JPEG:
 
     yolo_tiled/
-      images/train/<frame>_a<offset>.jpg
-      labels/train/<frame>_a<offset>.txt
+      images/{train,val}/<frame>_a<offset>.jpg
+      labels/{train,val}/<frame>_a<offset>.txt
 
-Two defaults are worth knowing about:
-
-  * --crops-per-frame 2 draws *stratified* offsets, one from each half of the
-    valid offset range. A single uniform crop covers the frame centre with
-    probability 1.0 but the far edges with probability ~0.14 -- a 7:1 sampling
-    bias. Stratifying two crops takes the badly-covered share from 6.3% of
-    instances down to 2.6%.
-  * --stride 2 keeps every other frame. extract_frames.py writes every frame in
-    each range, so consecutive frames are near-duplicates; halving them and
-    taking two crops each gives the same tile count as the original frame count
-    with much less temporal redundancy.
-
-Only 'train' is tiled by default: val and test stay as whole frames so they
-keep matching production and the SAHI evaluation.
+Train and val are both tiled, so validation sees the same scale regime as
+training. Test is left alone: it stays whole frames under yolo/, which is where
+dataset.yaml points it, so it keeps matching production and the SAHI evaluation.
 """
 import argparse
 import io
@@ -36,6 +25,8 @@ from PIL import Image
 import config
 
 EXTS = (".png", ".jpg", ".jpeg", ".webp")
+
+SPLITS = ("train", "val")
 
 
 @dataclass(frozen=True)
@@ -261,12 +252,9 @@ def main():
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    ap.add_argument("--splits", nargs="+", default=["train"],
-                    choices=["train", "val", "test"],
-                    help="default: train only; val/test stay whole frames for eval")
-    ap.add_argument("--stride", type=int, default=2,
+    ap.add_argument("--stride", type=int, default=1,
                     help="keep every Nth frame; PMMA frames are consecutive video "
-                         "frames and heavily redundant (default 2)")
+                         "frames and heavily redundant (default 1 = no stride)")
     ap.add_argument("--crops-per-frame", type=int, default=2,
                     help="stratified random offsets per frame (default 2)")
     ap.add_argument("--tile-w", type=int, default=1280)
@@ -289,7 +277,7 @@ def main():
 
     if not args.dry_run:
         os.makedirs(config.YOLO_TILED_DIR, exist_ok=True)
-    for split in args.splits:
+    for split in SPLITS:
         run_split(split, args)
 
 

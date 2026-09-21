@@ -22,4 +22,13 @@ def load_pa100k(data_folder):
 
 
 if __name__ == "__main__":
-    load_pa100k("./")
+    res = load_pa100k("./")
+    print("train:")
+    print(res["train"].shape)
+    print(res["train"][res["train"]["AgeOver60"] == 1].shape)
+    print("val")
+    print(res["val"].shape)
+    print(res["val"][res["val"]["AgeOver60"] == 1].shape)
+    print("test")
+    print(res["test"].shape)
+    print(res["test"][res["test"]["AgeOver60"] == 1].shape)

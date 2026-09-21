@@ -17,7 +17,7 @@ from pa100k.util import load_pa100k
 mp.set_sharing_strategy("file_system")
 
 MAX_ROTATION = 4.0  # degrees; random rotation is in [-MAX_ROTATION, +MAX_ROTATION]
-PCA_STD = 0.1       # std of the Gaussian scaling the PCA color shift (AlexNet uses 0.1)
+PCA_STD = 0.1  # std of the Gaussian scaling the PCA color shift (AlexNet uses 0.1)
 
 
 def compute_pca_color(df, max_images=500, px_per_image=2000, seed=42):
@@ -31,7 +31,9 @@ def compute_pca_color(df, max_images=500, px_per_image=2000, seed=42):
         arr = np.frombuffer(df.iloc[i]["image"]["bytes"], dtype=np.uint8)
         img = cv.cvtColor(cv.imdecode(arr, cv.IMREAD_COLOR), cv.COLOR_BGR2RGB)
         flat = img.reshape(-1, 3).astype(np.float32) / 255.0
-        sel = rng.choice(flat.shape[0], size=min(px_per_image, flat.shape[0]), replace=False)
+        sel = rng.choice(
+            flat.shape[0], size=min(px_per_image, flat.shape[0]), replace=False
+        )
         pixels.append(flat[sel])
     pixels = np.concatenate(pixels, axis=0)
     eigvals, eigvecs = np.linalg.eigh(np.cov(pixels, rowvar=False))
@@ -42,8 +44,15 @@ def compute_pca_color(df, max_images=500, px_per_image=2000, seed=42):
 
 
 class PA100KDataset(Dataset):
-    def __init__(self, dataset, augment=False, transform=None, seed=42,
-                 pca_eigvals=None, pca_eigvecs=None):
+    def __init__(
+        self,
+        dataset,
+        augment=False,
+        transform=None,
+        seed=42,
+        pca_eigvals=None,
+        pca_eigvecs=None,
+    ):
         self.dataset = dataset.reset_index(drop=True)
         self.augment = augment
         self.transform = transform
@@ -115,8 +124,8 @@ def make_balanced_splits(data_root, seed):
 
     return (
         balanced.iloc[:n_train].reset_index(drop=True),
-        balanced.iloc[n_train:n_train + n_val].reset_index(drop=True),
-        balanced.iloc[n_train + n_val:].reset_index(drop=True),
+        balanced.iloc[n_train : n_train + n_val].reset_index(drop=True),
+        balanced.iloc[n_train + n_val :].reset_index(drop=True),
     )
 
 
@@ -124,14 +133,24 @@ def make_loaders(train_df, val_df, test_df, transform, batch_size, num_workers, 
     # PCA color stats come from the train split only, computed once up front.
     pca_eigvals, pca_eigvecs = compute_pca_color(train_df, seed=seed)
     train_dataset = PA100KDataset(
-        train_df, augment=True, transform=transform, seed=seed,
-        pca_eigvals=pca_eigvals, pca_eigvecs=pca_eigvecs,
+        train_df,
+        augment=True,
+        transform=transform,
+        seed=seed,
+        pca_eigvals=pca_eigvals,
+        pca_eigvecs=pca_eigvecs,
     )
     val_dataset = PA100KDataset(val_df, augment=False, transform=transform, seed=seed)
     test_dataset = PA100KDataset(test_df, augment=False, transform=transform, seed=seed)
 
-    train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True, num_workers=num_workers)
-    val_loader = DataLoader(val_dataset, batch_size=batch_size, shuffle=False, num_workers=num_workers)
-    test_loader = DataLoader(test_dataset, batch_size=batch_size, shuffle=False, num_workers=num_workers)
+    train_loader = DataLoader(
+        train_dataset, batch_size=batch_size, shuffle=True, num_workers=num_workers
+    )
+    val_loader = DataLoader(
+        val_dataset, batch_size=batch_size, shuffle=False, num_workers=num_workers
+    )
+    test_loader = DataLoader(
+        test_dataset, batch_size=batch_size, shuffle=False, num_workers=num_workers
+    )
 
     return train_loader, val_loader, test_loader

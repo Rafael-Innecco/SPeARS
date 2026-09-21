@@ -21,6 +21,7 @@ from tqdm import tqdm
 from data import make_balanced_splits, make_loaders
 from model import build_model
 
+
 def set_seed(seed):
     random.seed(seed)
     np.random.seed(seed)
@@ -124,8 +125,8 @@ def evaluate(loader, model, criterion, device, positive_class=1):
         total_correct += (preds == labels).sum().item()
         total_samples += labels.size(0)
 
-        pos = (labels == positive_class)
-        pred_pos = (preds == positive_class)
+        pos = labels == positive_class
+        pred_pos = preds == positive_class
         tp += (pred_pos & pos).sum().item()
         fp += (pred_pos & ~pos).sum().item()
         fn += (~pred_pos & pos).sum().item()
@@ -154,12 +155,16 @@ def fmt_metrics(m, label):
 
 
 def get_git_commit():
-    """ try to find current git commit hash """
+    """try to find current git commit hash"""
     try:
-        commit = subprocess.check_output(
-            ["git", "rev-parse", "HEAD"],
-            stderr=subprocess.DEVNULL,
-        ).decode().strip()
+        commit = (
+            subprocess.check_output(
+                ["git", "rev-parse", "HEAD"],
+                stderr=subprocess.DEVNULL,
+            )
+            .decode()
+            .strip()
+        )
         return commit
     except (subprocess.CalledProcessError, FileNotFoundError):
         return None
@@ -171,21 +176,36 @@ def parse_args():
     p.add_argument("--epochs", type=int, default=10)
     p.add_argument("--batch-size", type=int, default=32)
     p.add_argument("--lr", type=float, default=1e-3)
-    p.add_argument("--beta1", type=float, default=0.9,
-                   help="Adam beta1 (first-moment decay).")
+    p.add_argument(
+        "--beta1", type=float, default=0.9, help="Adam beta1 (first-moment decay)."
+    )
     p.add_argument("--weight-decay", type=float, default=1e-4)
     p.add_argument("--num-workers", type=int, default=2)
     p.add_argument("--num-classes", type=int, default=2)
     p.add_argument("--seed", type=int, default=42)
-    p.add_argument("--device", default=None,
-                   choices=[None, "cuda", "mps", "cpu"],
-                   help="Force a device. Default: cuda > mps > cpu, auto-detected.")
+    p.add_argument(
+        "--device",
+        default=None,
+        choices=[None, "cuda", "mps", "cpu"],
+        help="Force a device. Default: cuda > mps > cpu, auto-detected.",
+    )
     p.add_argument("--output", default="checkpoints/model.pt")
-    p.add_argument("--resume", default=None,
-                   help="Path to a saved checkpoint to use as starting weights.")
-    p.add_argument("--sanity", action="store_true",
-                   help="Overfit on 1%% of the train set to verify the pipeline.")
-    p.add_argument("--patience", type=int, default=10, help="Number of epochs without improvement before stopping training")
+    p.add_argument(
+        "--resume",
+        default=None,
+        help="Path to a saved checkpoint to use as starting weights.",
+    )
+    p.add_argument(
+        "--sanity",
+        action="store_true",
+        help="Overfit on 1%% of the train set to verify the pipeline.",
+    )
+    p.add_argument(
+        "--patience",
+        type=int,
+        default=10,
+        help="Number of epochs without improvement before stopping training",
+    )
     return p.parse_args()
 
 
@@ -207,16 +227,25 @@ def main():
         print(f"resuming from {args.resume} (arch={resume_ckpt.get('arch')})")
 
     if args.sanity:
-        train_df = train_df.sample(frac=0.01, random_state=args.seed).reset_index(drop=True)
+        train_df = train_df.sample(frac=0.01, random_state=args.seed).reset_index(
+            drop=True
+        )
         print(f"sanity mode: overfitting on {len(train_df)} samples")
 
     train_loader, val_loader, test_loader = make_loaders(
-        train_df, val_df, test_df, preprocess,
-        args.batch_size, args.num_workers, args.seed,
+        train_df,
+        val_df,
+        test_df,
+        preprocess,
+        args.batch_size,
+        args.num_workers,
+        args.seed,
     )
 
     optimizer = torch.optim.Adam(
-        model.classifier.parameters(), lr=args.lr, weight_decay=args.weight_decay,
+        model.classifier.parameters(),
+        lr=args.lr,
+        weight_decay=args.weight_decay,
         betas=(args.beta1, 0.999),
     )
     if resume_ckpt is not None and resume_ckpt.get("optimizer") is not None:
@@ -230,9 +259,13 @@ def main():
     best_state_dict = model.state_dict()
     patience = args.patience
     for epoch in range(1, args.epochs + 1):
-        train_loss, train_acc = train_one_epoch(train_loader, model, optimizer, criterion, device)
+        train_loss, train_acc = train_one_epoch(
+            train_loader, model, optimizer, criterion, device
+        )
         if args.sanity:
-            print(f"epoch {epoch:02d} | train loss {train_loss:.4f} acc {train_acc:.4f}")
+            print(
+                f"epoch {epoch:02d} | train loss {train_loss:.4f} acc {train_acc:.4f}"
+            )
             continue
         val_m = evaluate(val_loader, model, criterion, device)
         print(
@@ -250,7 +283,7 @@ def main():
             best_state_dict = copy.deepcopy(model.state_dict())
         else:
             patience -= 1
-        
+
         if patience <= 0:
             print(f"Ran out of patience on epoch {epoch}")
             break
@@ -267,14 +300,17 @@ def main():
     print(fmt_metrics(test_m, "test"))
 
     os.makedirs(os.path.dirname(args.output) or ".", exist_ok=True)
-    torch.save({
-        "state_dict": model.state_dict(),
-        "optimizer": optimizer.state_dict(),
-        "arch": "mobilenetv3",
-        "hyperparams": vars(args),
-        "metrics": {"best_val": best_val_metrics, "test": test_m},
-        "git_commit": get_git_commit(),
-    }, args.output)
+    torch.save(
+        {
+            "state_dict": model.state_dict(),
+            "optimizer": optimizer.state_dict(),
+            "arch": "mobilenetv3",
+            "hyperparams": vars(args),
+            "metrics": {"best_val": best_val_metrics, "test": test_m},
+            "git_commit": get_git_commit(),
+        },
+        args.output,
+    )
     print(f"saved checkpoint -> {args.output}")
 
 

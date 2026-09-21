@@ -28,9 +28,12 @@ def parse_args():
     p.add_argument("--num-workers", type=int, default=2)
     p.add_argument("--num-classes", type=int, default=2)
     p.add_argument("--seed", type=int, default=42)
-    p.add_argument("--device", default=None,
-                   choices=[None, "cuda", "mps", "cpu"],
-                   help="Force a device. Default: cuda > mps > cpu, auto-detected.")
+    p.add_argument(
+        "--device",
+        default=None,
+        choices=[None, "cuda", "mps", "cpu"],
+        help="Force a device. Default: cuda > mps > cpu, auto-detected.",
+    )
     p.add_argument("--max-evals", type=int, default=2)
     p.add_argument("--trials-path", default="hyperopt_trials.p")
     return p.parse_args()
@@ -44,17 +47,27 @@ def build_objective(train_loader, val_loader, criterion, device, args):
         # Fresh model + optimizer per trial so trials don't share FC weights.
         model, _ = build_model(args.num_classes, device)
         optimizer = torch.optim.Adam(
-            model.classifier.parameters(), lr=lr, weight_decay=weight_decay, betas=(beta_1, 0.999),
+            model.classifier.parameters(),
+            lr=lr,
+            weight_decay=weight_decay,
+            betas=(beta_1, 0.999),
         )
 
         start = time.time()
         train_loss = train_acc = 0.0
         # Track the best epoch by val F1, since the last epoch is often noisier.
         best_f1 = float("-inf")
-        best_m = {"loss": float("nan"), "acc": float("nan"),
-                  "precision": float("nan"), "recall": float("nan"), "f1": float("nan")}
+        best_m = {
+            "loss": float("nan"),
+            "acc": float("nan"),
+            "precision": float("nan"),
+            "recall": float("nan"),
+            "f1": float("nan"),
+        }
         for epoch in range(1, args.epochs + 1):
-            train_loss, train_acc = train_one_epoch(train_loader, model, optimizer, criterion, device)
+            train_loss, train_acc = train_one_epoch(
+                train_loader, model, optimizer, criterion, device
+            )
             val_m = evaluate(val_loader, model, criterion, device)
             print(
                 f"  epoch {epoch:02d}/{args.epochs} | "
@@ -114,8 +127,13 @@ def main():
     train_df, val_df, test_df = make_balanced_splits(args.data_root, args.seed)
     _, preprocess = build_model(args.num_classes, device)
     train_loader, val_loader, _ = make_loaders(
-        train_df, val_df, test_df, preprocess,
-        args.batch_size, args.num_workers, args.seed,
+        train_df,
+        val_df,
+        test_df,
+        preprocess,
+        args.batch_size,
+        args.num_workers,
+        args.seed,
     )
     criterion = nn.CrossEntropyLoss()
 
@@ -144,12 +162,17 @@ def main():
     best = None
     while len(trials.trials) < total_evals:
         best = fmin(
-            objective, space=space, algo=tpe.suggest,
-            trials=trials, max_evals=len(trials.trials) + 1,
+            objective,
+            space=space,
+            algo=tpe.suggest,
+            trials=trials,
+            max_evals=len(trials.trials) + 1,
         )
         with open(args.trials_path, "wb") as f:
             pkl.dump(trials, f)
-        print(f"saved {len(trials.trials)} trials -> {args.trials_path} | {best_summary(trials)}")
+        print(
+            f"saved {len(trials.trials)} trials -> {args.trials_path} | {best_summary(trials)}"
+        )
 
     print(f"done. best params: {best}")
     print(best_summary(trials))

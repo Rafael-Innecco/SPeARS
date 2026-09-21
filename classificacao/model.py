@@ -21,7 +21,7 @@ def build_preprocess():
     )
 
 
-def build_model(num_classes, device, activation_function = nn.ReLU):
+def build_model(num_classes, device, activation_function=nn.ReLU):
     """Returns (model, preprocess). Backbone is frozen; only model.fc is trainable."""
     model = mobilenet_v3_small(weights=MobileNet_V3_Small_Weights.DEFAULT)
 
@@ -32,7 +32,7 @@ def build_model(num_classes, device, activation_function = nn.ReLU):
         nn.Linear(num_features, 1280),
         activation_function(),
         nn.Dropout(0.2),
-        nn.Linear(1280, num_classes)
+        nn.Linear(1280, num_classes),
     )
 
     # for param in model.parameters():

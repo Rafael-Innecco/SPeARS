@@ -1,13 +1,24 @@
 import os
-
-os.environ.setdefault("HSA_OVERRIDE_GFX_VERSION", "10.3.0")
-
+import argparse
+import yaml
 from ultralytics import YOLO
 
+# needed for RX6600 training
+os.environ.setdefault("HSA_OVERRIDE_GFX_VERSION", "10.3.0")
 
 def main():
-    model = YOLO("yolo26n.pt")
-    model.train(data="dataset.yaml", epochs=8, batch=16, imgsz=960, workers=4)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cfg", default=None, help="path to training config file")
+    args = ap.parse_args()
+    cfg_path = args.cfg
+ 
+    with open(cfg_path, "r") as f:
+        cfg = yaml.safe_load(f)   
+
+    arch = cfg.pop('model')
+
+    model = YOLO(arch)
+    model.train(**cfg)
 
 
 if __name__ == "__main__":

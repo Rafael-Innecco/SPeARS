@@ -1,18 +1,19 @@
-"""Per-class mAP for a trained detector, using SAHI sliced inference.
+"""Per-class mAP for a trained detector, with SAHI sliced inference or plain validation.
 
-Slices each full-resolution image, runs the detector on every slice, merges the
-detections back into full-frame coordinates, and scores them against the YOLO
-labels with the same metric code Ultralytics uses, so the numbers line up with
-`model.val()` on whole frames.
+By default each full-resolution image is sliced, the detector runs on every slice,
+the detections are merged back into full-frame coordinates and scored with the same
+metric code Ultralytics uses. With --no-sahi the work is handed to Ultralytics'
+own validator instead, so the numbers match `yolo val` exactly.
 
 Examples:
     python eval_sahi.py
     python eval_sahi.py --source pmma --split test
-    python eval_sahi.py --weights ../runs/detect/train-25/weights/best.pt --limit 200
+    python eval_sahi.py --no-sahi --weights ../runs/detect/train-30/weights/best.pt
 """
 
 import argparse
 import os
+import tempfile
 from pathlib import Path
 
 os.environ.setdefault("HSA_OVERRIDE_GFX_VERSION", "10.3.0")
@@ -38,21 +39,46 @@ def find_latest_weights(runs_dir):
     return weights[-1]
 
 
+def run_arg(weights, key, default):
+    path = Path(weights).resolve().parent.parent / "args.yaml"
+    if not path.exists():
+        return default
+    return yaml.safe_load(path.read_text()).get(key, default)
+
+
+def split_entries(doc, split):
+    entries = doc.get(split)
+    if entries is None:
+        return []
+    return [entries] if isinstance(entries, str) else entries
+
+
+def keep_source(entries, source):
+    return [e for e in entries
+            if source == "all" or Path(e).parts[0].lower() == source.lower()]
+
+
 def load_split_dirs(data_yaml, split, source):
     doc = yaml.safe_load(Path(data_yaml).read_text())
     root = Path(data_yaml).resolve().parent
-    entries = doc[split]
-    if isinstance(entries, str):
-        entries = [entries]
-    dirs = [
-        root / e
-        for e in entries
-        if source == "all" or Path(e).parts[0].lower() == source.lower()
-    ]
+    entries = split_entries(doc, split)
+    dirs = [root / e for e in keep_source(entries, source)]
     if not dirs:
         sources = sorted({Path(e).parts[0].lower() for e in entries})
         raise SystemExit(f"unknown source {source!r}; available: {', '.join(sources)}, or 'all'")
     return dirs, {i: doc["names"][i] for i in sorted(doc["names"])}
+
+
+def subset_yaml(data_yaml, source, dest):
+    doc = yaml.safe_load(Path(data_yaml).read_text())
+    root = Path(data_yaml).resolve().parent
+    out = {"names": doc["names"]}
+    for split in ("train", "val", "test"):
+        kept = [str(root / e) for e in keep_source(split_entries(doc, split), source)]
+        if kept:
+            out[split] = kept
+    Path(dest).write_text(yaml.safe_dump(out, sort_keys=False))
+    return dest
 
 
 def list_images(dirs):
@@ -114,40 +140,7 @@ def match_predictions(pred_cls, gt_cls, iou, iouv):
     return correct
 
 
-def main():
-    ap = argparse.ArgumentParser(
-        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
-    )
-    here = Path(__file__).resolve().parent
-    ap.add_argument("--weights", default=None, help="default: newest best.pt under --runs-dir")
-    ap.add_argument("--runs-dir", default=str(here.parent / "runs" / "detect"))
-    ap.add_argument("--data", default=str(here / "dataset.yaml"))
-    ap.add_argument("--split", default="test", choices=["train", "val", "test"])
-    ap.add_argument("--source", default="all", help="restrict to one dataset (pmma, graz) or 'all'")
-    ap.add_argument("--slice", type=int, default=1280)
-    ap.add_argument("--overlap", type=float, default=0.2)
-    ap.add_argument("--conf", type=float, default=0.001)
-    ap.add_argument("--device", default=None)
-    ap.add_argument("--postprocess-type", default="NMS")
-    ap.add_argument("--match-metric", default="IOU")
-    ap.add_argument("--match-threshold", type=float, default=0.5)
-    ap.add_argument("--no-standard-pred", action="store_true")
-    ap.add_argument("--limit", type=int, default=None, help="evaluate an evenly spaced subset")
-    args = ap.parse_args()
-
-    weights = Path(args.weights) if args.weights else find_latest_weights(args.runs_dir)
-    dirs, names = load_split_dirs(args.data, args.split, args.source)
-    images = list_images(dirs)
-    if args.limit and args.limit < len(images):
-        images = images[:: len(images) // args.limit][: args.limit]
-
-    print(f"weights: {weights}")
-    print(f"data:    {args.data}  split={args.split}  source={args.source}")
-    print(f"         {len(images)} images in {', '.join(str(d) for d in dirs)}")
-    print(f"         slice={args.slice}  overlap={args.overlap}  conf={args.conf}"
-          f"  {args.postprocess_type}/{args.match_metric}@{args.match_threshold}"
-          f"  standard_pred={not args.no_standard_pred}")
-
+def evaluate_sahi(weights, images, names, args):
     model = AutoDetectionModel.from_pretrained(
         model_type="ultralytics",
         model_path=str(weights),
@@ -155,7 +148,6 @@ def main():
         image_size=args.slice,
         device=args.device,
     )
-
     iouv = np.linspace(0.5, 0.95, 10)
     tp, conf, pred_cls, target_cls, target_img = [], [], [], [], []
 
@@ -172,18 +164,45 @@ def main():
             print(f"  {i}/{len(images)} images", flush=True)
 
     tp = np.concatenate(tp).reshape(-1, len(iouv))
-    conf = np.concatenate(conf)
-    pred_cls = np.concatenate(pred_cls)
     target_cls = np.concatenate(target_cls)
-    target_img = np.concatenate(target_img)
     if not len(target_cls):
         raise SystemExit("no labels found for this split/source")
 
-    _, _, p, r, f1, ap_, unique_classes, *_ = ap_per_class(tp, conf, pred_cls, target_cls, names=names)
+    _, _, p, r, f1, ap_, unique_classes, *_ = ap_per_class(
+        tp, np.concatenate(conf), np.concatenate(pred_cls), target_cls, names=names)
     nc = max(names) + 1
-    nt_per_class = np.bincount(target_cls, minlength=nc)
-    nt_per_image = np.bincount(target_img, minlength=nc)
+    return (p, r, f1, ap_, unique_classes,
+            np.bincount(target_cls, minlength=nc),
+            np.bincount(np.concatenate(target_img), minlength=nc))
 
+
+def evaluate_ultralytics(weights, args):
+    from ultralytics import YOLO
+
+    data, tmp = args.data, None
+    if args.source != "all":
+        tmp = tempfile.TemporaryDirectory()
+        data = subset_yaml(args.data, args.source, Path(tmp.name) / "subset.yaml")
+    metrics = YOLO(str(weights)).val(
+        data=str(data),
+        split=args.split,
+        imgsz=args.imgsz,
+        batch=args.batch,
+        conf=args.conf,
+        device=args.device,
+        workers=args.workers,
+        plots=False,
+        verbose=False,
+    )
+    if tmp:
+        tmp.cleanup()
+    box = metrics.box
+    return (box.p, box.r, box.f1, box.all_ap, metrics.ap_class_index,
+            metrics.nt_per_class, metrics.nt_per_image)
+
+
+def build_rows(stats, names):
+    p, r, f1, ap_, unique_classes, nt_per_class, nt_per_image = stats
     index = {int(c): k for k, c in enumerate(unique_classes)}
     rows = []
     for cid in sorted(names):
@@ -197,10 +216,64 @@ def main():
     rows.append(["all (mAP)", nt_per_image.sum(), nt_per_class.sum(),
                  p.mean(), r.mean(), f1.mean(),
                  ap_[:, 0].mean(), ap_[:, 5].mean(), ap_.mean()])
+    return rows
 
+
+def main():
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    here = Path(__file__).resolve().parent
+    ap.add_argument("--weights", default=None, help="default: newest best.pt under --runs-dir")
+    ap.add_argument("--runs-dir", default=str(here.parent / "runs" / "detect"))
+    ap.add_argument("--data", default=str(here / "dataset-untiled.yaml"))
+    ap.add_argument("--split", default="test", choices=["train", "val", "test"])
+    ap.add_argument("--source", default="all", help="restrict to one dataset (pmma, graz) or 'all'")
+    ap.add_argument("--no-sahi", action="store_true", help="plain Ultralytics validation")
+    ap.add_argument("--imgsz", type=int, default=None,
+                    help="--no-sahi only; default: imgsz from the run's args.yaml")
+    ap.add_argument("--batch", type=int, default=16, help="--no-sahi only")
+    ap.add_argument("--workers", type=int, default=4, help="--no-sahi only")
+    ap.add_argument("--slice", type=int, default=1280)
+    ap.add_argument("--overlap", type=float, default=0.2)
+    ap.add_argument("--conf", type=float, default=0.001)
+    ap.add_argument("--device", default=None)
+    ap.add_argument("--postprocess-type", default="NMS")
+    ap.add_argument("--match-metric", default="IOU")
+    ap.add_argument("--match-threshold", type=float, default=0.5)
+    ap.add_argument("--no-standard-pred", action="store_true")
+    ap.add_argument("--limit", type=int, default=None, help="evaluate an evenly spaced subset")
+    args = ap.parse_args()
+
+    if args.no_sahi and args.limit:
+        raise SystemExit("--limit is not supported with --no-sahi")
+
+    weights = Path(args.weights) if args.weights else find_latest_weights(args.runs_dir)
+    dirs, names = load_split_dirs(args.data, args.split, args.source)
+
+    print(f"weights: {weights}")
+    print(f"data:    {args.data}  split={args.split}  source={args.source}")
+
+    if args.no_sahi:
+        if args.imgsz is None:
+            args.imgsz = run_arg(weights, "imgsz", 640)
+        print(f"         ultralytics val  imgsz={args.imgsz}  batch={args.batch}"
+              f"  conf={args.conf}")
+        stats = evaluate_ultralytics(weights, args)
+    else:
+        images = list_images(dirs)
+        if args.limit and args.limit < len(images):
+            images = images[:: len(images) // args.limit][: args.limit]
+        print(f"         {len(images)} images in {', '.join(str(d) for d in dirs)}")
+        print(f"         slice={args.slice}  overlap={args.overlap}  conf={args.conf}"
+              f"  {args.postprocess_type}/{args.match_metric}@{args.match_threshold}"
+              f"  standard_pred={not args.no_standard_pred}")
+        stats = evaluate_sahi(weights, images, names, args)
+
+    ap_ = stats[3]
     print()
-    print(tabulate(rows, headers=HEADERS, floatfmt=".3f", missingval="-",
-                   colalign=("left",) + ("right",) * 8))
+    print(tabulate(build_rows(stats, names), headers=HEADERS, floatfmt=".3f",
+                   missingval="-", colalign=("left",) + ("right",) * 8))
     print(f"\nmAP50-95: {ap_.mean():.4f}    mAP50: {ap_[:, 0].mean():.4f}"
           f"    mAP75: {ap_[:, 5].mean():.4f}")
 

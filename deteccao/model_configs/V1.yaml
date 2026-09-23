@@ -1,5 +1,4 @@
 name: "V1"
-project: "models"
 model: "yolo11n.pt"
 data: "dataset-untiled.yaml" 
 epochs: 50

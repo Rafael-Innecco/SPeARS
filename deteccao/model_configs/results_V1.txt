@@ -1,0 +1,22 @@
+weights: ../runs/detect/models/V1-7/weights/best.pt
+data:    /home/jpsb/Code/SPeARS/deteccao/dataset-untiled.yaml  split=val  source=all
+         ultralytics val  imgsz=640  batch=16  conf=0.001
+Ultralytics 8.4.93 🚀 Python-3.14.7 torch-2.11.0+rocm7.2 CUDA:0 (AMD Radeon RX 6600, 8176MiB)
+YOLO11n summary (fused): 101 layers, 2,583,127 parameters, 0 gradients, 6.3 GFLOPs
+val: Fast image access ✅ (ping: 0.1±0.1 ms, read: 622.8±173.3 MB/s, size: 348.7 KB)
+val: Scanning /home/jpsb/Code/SPeARS/deteccao/PMMA/yolo/labels/val.cache... 3016 images, 71 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 3016/3016 790.6Mit/s 0.0s
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 189/189 15.3it/s 12.4s
+                   all       3016      31135       0.72      0.652      0.684      0.435
+Speed: 0.4ms preprocess, 2.4ms inference, 0.0ms loss, 0.3ms postprocess per image
+
+Class         Images    Instances    Box-P    Box-R    Box-F1    AP50    AP75    mAP50-95
+----------  --------  -----------  -------  -------  --------  ------  ------  ----------
+person          2514        14412    0.769    0.835     0.801   0.796   0.491       0.462
+wheelchair      2649         7115    0.935    0.917     0.926   0.954   0.709       0.589
+rollator        2579         4815    0.844    0.598     0.700   0.742   0.537       0.479
+crutch           153          153    0.496    0.656     0.565   0.583   0.512       0.448
+cane            2408         4640    0.555    0.253     0.347   0.344   0.209       0.199
+----------  --------  -----------  -------  -------  --------  ------  ------  ----------
+all (mAP)      10303        31135    0.720    0.652     0.668   0.684   0.492       0.435
+
+mAP50-95: 0.4352    mAP50: 0.6836    mAP75: 0.4915

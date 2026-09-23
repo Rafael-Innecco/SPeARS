@@ -12,14 +12,17 @@ Output names are 6-digit `<id><config.IMAGE_EXT>` (e.g. 030000.jpg); the stem
 matches the COCO file_names, so the frames drop straight into the annotated
 dataset once the extension is swapped (config.frame_name).
 
-`--fps N` keeps roughly N frames per second instead of every frame. The clips
-run at different rates (v1 15.1, v2 25, v3a 12.6, v3b 13.1), so the keep-every-
-Nth step is derived per clip from its measured rate. Kept frames keep their own
-id, so the id sequence becomes sparse and still matches the annotations.
+`--stride N` keeps one frame in every N, as in slice_dataset.py; consecutive
+frames are near-duplicates. Kept frames keep their own id, so the id sequence
+becomes sparse and still matches the annotations. The clips were captured at
+different rates (v1 15.1, v2 25, v3a 12.6, v3b 13.1 fps), so a fixed stride
+leaves v2 denser in time than the rest.
 
-The test split is exempt from that thinning unless --downsample-test is given,
-so test scores stay comparable across runs. Its ids come from test.json rather
-than from a per-clip rule: test is all of v2a plus the tail of v3b.
+Only train is thinned: val and test keep every frame unless --downsample-all is
+given, so scores stay comparable across runs. Which ids those are comes from
+val.json and test.json rather than from a per-clip rule -- the splits cut across
+clips (test is all of v2a plus the tail of v3b, and v3b also carries train and
+val frames).
 """
 import argparse
 import json
@@ -93,7 +96,7 @@ def process_frames(video_path, start_frame, end_frame, start_id, end_id,
     crop = "left-crop" if stereo else "full frame"
     thin = f", 1 in {step}" if step > 1 else ""
     if step > 1 and exempt:
-        thin += f" + {sum(hi - lo + 1 for lo, hi in exempt)} test"
+        thin += f" + {sum(hi - lo + 1 for lo, hi in exempt)} val/test"
     print(f"\n{os.path.basename(video_path)}: frames n={start_frame}..{end_frame} "
           f"({crop}{thin})\n  -> images/{ids[0]:06d}{config.IMAGE_EXT} .. "
           f"images/{ids[-1]:06d}{config.IMAGE_EXT} ({len(ids)} frames)")
@@ -135,20 +138,6 @@ def _is_fresh(path, since):
         return False
 
 
-def source_fps(video_path):
-    """Measured frame rate of `video_path` (frames / duration).
-
-    r_frame_rate is the container timebase and reads 25 for every PMMA clip;
-    only avg_frame_rate reflects the rate the frames were actually captured at.
-    """
-    out = subprocess.run(
-        ["ffprobe", "-v", "error", "-select_streams", "v:0",
-         "-show_entries", "stream=avg_frame_rate", "-of", "csv=p=0", video_path],
-        check=True, capture_output=True, text=True).stdout.strip()
-    num, _, den = out.partition("/")
-    return float(num) / float(den or 1)
-
-
 def split_ids(split):
     """Image ids belonging to `split`, read from its COCO annotations."""
     path = os.path.join(config.ANNOTATIONS_DIR, f"{split}.json")
@@ -170,26 +159,21 @@ CLIPS = [
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--fps", type=float, default=None,
-                    help="keep about this many frames per second (default: all)")
-    ap.add_argument("--downsample-test", action="store_true",
-                    help="apply --fps to the test split too (default: keep it whole)")
+    ap.add_argument("--stride", type=int, default=3,
+                    help="keep one frame every N; PMMA frames are consecutive video "
+                         "frames and heavily redundant (default 3)")
+    ap.add_argument("--downsample-all", action="store_true",
+                    help="apply --stride to val and test too (default: train only)")
     args = ap.parse_args()
 
     always_keep = frozenset()
-    if args.fps and not args.downsample_test:
-        always_keep = split_ids("test")
+    if args.stride > 1 and not args.downsample_all:
+        always_keep = split_ids("val") | split_ids("test")
 
     total_missing = 0
     for video, start_frame, end_frame, start_id, end_id, stereo in CLIPS:
-        step = 1
-        if args.fps:
-            fps = source_fps(video)
-            step = max(1, round(fps / args.fps))
-            print(f"\n{os.path.basename(video)}: {fps:.2f} fps / {args.fps} "
-                  f"-> 1 in {step} ({fps / step:.2f} fps)")
         total_missing += len(process_frames(video, start_frame, end_frame,
-                                            start_id, end_id, stereo, step,
+                                            start_id, end_id, stereo, args.stride,
                                             always_keep))
 
     print(f"\nDone -> {config.IMAGES_DIR}")

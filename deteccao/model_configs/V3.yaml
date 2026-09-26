@@ -2,8 +2,8 @@ name: "V3"
 model: "yolo11n.pt"
 data: "dataset-untiled.yaml" 
 epochs: 50
-batch: 16
+batch: 8
 imgsz: 1280
 patience: 15
-save_period: 10 # save model every 10 epochs
+save_period: 1
 seed: 42069

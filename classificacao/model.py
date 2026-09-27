@@ -21,19 +21,6 @@ def build_preprocess():
     )
 
 
-def set_frozen_bn_eval(model):
-    """Keep normalization layers whose parameters are frozen in eval mode.
-
-    model.train() would otherwise let them keep updating their running mean and
-    variance, so a "frozen" backbone would still drift between epochs. Layers
-    that are still trainable are left alone."""
-    for m in model.modules():
-        if isinstance(m, nn.modules.batchnorm._BatchNorm):
-            frozen = m.weight is None or not m.weight.requires_grad
-            if frozen:
-                m.eval()
-
-
 def build_model(num_classes, device, activation_function = nn.ReLU):
     """Returns (model, preprocess). Backbone is frozen; only model.classifier is
     trainable."""

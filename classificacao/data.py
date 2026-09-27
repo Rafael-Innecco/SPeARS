@@ -104,11 +104,16 @@ class PA100KDataset(Dataset):
 def make_splits(data_root):
     """The original PA-100K train/val/test splits, with every sample kept."""
     splits = load_pa100k(data_root)
-    return (
-        splits["train"].reset_index(drop=True),
-        splits["val"].reset_index(drop=True),
-        splits["test"].reset_index(drop=True),
-    )
+
+    dfs = []
+    for s in ("train", "val", "test"):
+        df = splits[s]
+        labels = df["AgeOver60"].to_numpy().astype(int)
+        counts = np.bincount(labels, minlength=2)
+        print(f"{s}: {counts[0]} neg | {counts[1]} pos")
+        dfs.append(df)
+
+    return tuple(dfs)
 
 
 def stratified_sample(df, frac, seed):

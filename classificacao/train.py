@@ -13,6 +13,10 @@ import random
 import subprocess
 import copy
 
+import matplotlib
+matplotlib.use("Agg")
+
+import matplotlib.pyplot as plt
 import numpy as np
 import torch
 import torch.nn as nn
@@ -162,11 +166,24 @@ def save_checkpoint(path: str, hyperparams, model, optimizer, val_metrics):
     }, path)
 
 
+def save_loss_plot(path, train_losses, val_losses):
+    epochs = range(1, len(train_losses) + 1)
+    fig, ax = plt.subplots()
+    ax.plot(epochs, train_losses, marker="o", label="train")
+    ax.plot(epochs, val_losses, marker="o", label="val")
+    ax.set_xlabel("epoch")
+    ax.set_ylabel("loss")
+    ax.legend()
+    ax.grid(alpha=0.3)
+    fig.savefig(path, bbox_inches="tight")
+    plt.close(fig)
+
+
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--data-root", default="pa100k/")
-    p.add_argument("--epochs", type=int, default=10)
-    p.add_argument("--batch-size", type=int, default=32)
+    p.add_argument("--epochs", type=int, default=100)
+    p.add_argument("--batch-size", type=int, default=64)
     p.add_argument("--lr", type=float, default=1e-3)
     p.add_argument(
         "--beta1", type=float, default=0.9, help="Adam beta1 (first-moment decay)."
@@ -250,6 +267,9 @@ def main():
     best_val_metrics = None
     best_state_dict = model.state_dict()
     patience = args.patience
+    loss_plot_path = os.path.splitext(args.output)[0] + "_loss.png"
+    train_losses = []
+    val_losses = []
     for epoch in range(1, args.epochs + 1):
         train_loss = train_one_epoch(train_loader, model, optimizer, criterion, device)
         val_m = evaluate(val_loader, model, criterion, device)
@@ -258,6 +278,10 @@ def main():
             f"train loss {train_loss:.4f} | patience {patience} "
             + fmt_metrics(val_m, "val")
         )
+        train_losses.append(train_loss)
+        val_losses.append(val_m["loss"])
+        os.makedirs(os.path.dirname(loss_plot_path) or ".", exist_ok=True)
+        save_loss_plot(loss_plot_path, train_losses, val_losses)
         if val_m["pauc"] > best_pauc:
             patience = args.patience
             best_pauc = val_m["pauc"]

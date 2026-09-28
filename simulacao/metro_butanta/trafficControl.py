@@ -1,16 +1,176 @@
-class Path:
-    def __init__(self, vehicle_count: int, pedestrian_counts: dict[str, int]) -> None:
-        # Vehicles and pedestrians are ot able to use the path at the same time
-        # Vehicles go through and pedestrians go across
-        self.vehicle_count = vehicle_count
-        self.pedestrian_counts = pedestrian_counts
+from dataclasses import dataclass, field
+from enum import Enum
+from abc import ABC, abstractmethod
+import random
 
 
-class Intersection:
-    def __init__(self, paths: list[Path]) -> None:
-        self.paths = paths
+class MovementType(Enum):
+    VEHICLE = "vehicle"
+    PEDESTRIAN = "pedestrian"
 
 
-class BaseTrafficControler:
-    def __init__(self) -> None:
-        pass
+@dataclass
+class Movement:
+    """One controlled connection — static, one per state-string position."""
+
+    index: int
+    movement_type: MovementType
+    from_lane: str
+    to_lane: str
+    via_lane: str
+
+
+@dataclass
+class IntersectionTopology:
+    """Built once at startup from SUMO data. No traci import here or below."""
+
+    movements: list[Movement]
+    conflicts: list[set[int]]  # movement.index -> incompatible indices
+    fixed_phases: list[int] = field(default_factory=list)  # optional, from the XML
+
+    def compatible(self, a: int, b: int) -> bool:
+        return b not in self.conflicts[a]
+
+
+@dataclass
+class MovementDemand:
+    vehicle_count: int = 0
+    # Pedestrian counts stored in a dict to account for differetn pedestrian types
+    pedestrian_counts: dict[str, int] = field(default_factory=dict)
+    waiting_time: float = 0.0
+
+
+@dataclass(frozen=True)
+class Phase:
+    index: int  # native id within the program's phase list
+    movements: list[int]  # green movement indices in this phase
+    default_duration: float
+    min_duration: float | None = None
+    max_duration: float | None = None
+
+
+@dataclass
+class ControllerDecision:
+    advance: bool = False  # end current phase early, move to the next one
+    current_phase_duration: float | None = (
+        None  # override remaining time of the active phase
+    )
+    scheduled_durations: dict[int, float] = field(default_factory=dict)
+    # phase.index -> duration to use the *next* time that phase activates
+
+
+@dataclass
+class IntersectionState:
+    demand: dict[int, MovementDemand]
+    active_phase: int
+    time_in_phase: float
+    phases: list[Phase]  # so the controller can see min/max bounds
+    pending_overrides: dict[int, float]  # what's already scheduled, so the controller
+    # doesn't need to re-issue the same one every tick
+
+
+class BaseTrafficController(ABC):
+    def __init__(self, topology: IntersectionTopology) -> None:
+        self.topology = topology
+
+    @abstractmethod
+    def decide(self, state: IntersectionState) -> ControllerDecision: ...
+
+
+# Never changes the duration of the phases
+class DummyTrafficController(BaseTrafficController):
+    def decide(self, state: IntersectionState) -> ControllerDecision:
+        print(f"\033[36mGot state: {state}\033[0m]")
+        return ControllerDecision(False, None, {})
+
+
+@dataclass
+class ModelFailRate:
+    far: float
+    frr: float
+
+
+# Increases the duration of the next phase if an elderly or mobility aided
+# pedestrian is found.
+# Applies missclassification and missdetection rates to better approach a real system
+class IncreaseNextController(BaseTrafficController):
+    def __init__(
+        self,
+        topology: IntersectionTopology,
+        detectionProb: ModelFailRate,
+        classificationProb: ModelFailRate,
+    ) -> None:
+        self.detectionProb = detectionProb
+        self.classificationProb = classificationProb
+        super().__init__(topology)
+
+    def _warp_demand(self, demand: dict[str, int]):
+        adjusted_demand = {"regular": 0, "elderly": 0, "mobility_aid": 0}
+
+        # do this correctly
+        random.seed(42)
+
+        for i in range(demand["regular"]):
+            detection_roll = random.random()
+            if detection_roll < self.detectionProb.far:
+                adjusted_demand["mobility_aid"] += 1
+                continue
+
+            classification_roll = random.random()
+            if classification_roll < self.detectionProb.far:
+                adjusted_demand["elderly"] += 1
+                continue
+
+            adjusted_demand["regular"] += 1
+
+        for i in range(demand["elderly"]):
+            detection_roll = random.random()
+            if detection_roll < self.detectionProb.far:
+                adjusted_demand["mobility_aid"] += 1
+                continue
+
+            classification_roll = random.random()
+            if classification_roll < self.detectionProb.frr:
+                adjusted_demand["regular"] += 1
+                continue
+
+            adjusted_demand["elderly"] += 1
+
+        for i in range(demand["mobility_aid"]):
+            detection_roll = random.random()
+            if detection_roll > self.detectionProb.frr:
+                adjusted_demand["mobility_aid"] += 1
+                continue
+
+            classification_roll = random.random()
+            if classification_roll < self.detectionProb.far:
+                adjusted_demand["elderly"] += 1
+                continue
+
+            adjusted_demand["regular"] += 1
+
+        return adjusted_demand
+
+    def decide(self, state: IntersectionState) -> ControllerDecision:
+        num_phases = len(state.phases)
+        current_phase = state.phases[state.active_phase]
+        next_phase = state.phases[(state.active_phase + 1) % num_phases]
+
+        for i in state.demand:
+            if not (i in next_phase.movements):
+                continue
+
+            pedestrian_demand = state.demand[i].pedestrian_counts
+            pedestrian_demand = self._warp_demand(pedestrian_demand)
+            for ptype in pedestrian_demand:
+                if pedestrian_demand[ptype] > 0:
+                    if ptype == "regular":
+                        continue
+
+                    next_override = {
+                        next_phase.index: next_phase.default_duration * 1.5
+                    }
+
+                    return ControllerDecision(False, None, next_override)
+
+        return ControllerDecision(False, None, {})

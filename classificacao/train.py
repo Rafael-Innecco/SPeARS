@@ -293,12 +293,12 @@ def main():
             print(f"Ran out of patience on epoch {epoch}")
             break
 
-    test_m = evaluate(test_loader, model, criterion, device)
+    test_m = evaluate(test_loader, model, criterion, device, threshold=val_m["threshold"])
     print(fmt_metrics(test_m, "overfit test"))
 
     model.load_state_dict(best_state_dict)
 
-    test_m = evaluate(test_loader, model, criterion, device)
+    test_m = evaluate(test_loader, model, criterion, device, threshold=best_val_metrics["threshold"])
     print(fmt_metrics(test_m, "test"))
 
     save_checkpoint(args.output, args, model, optimizer, best_val_metrics)

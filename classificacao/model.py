@@ -28,7 +28,7 @@ def build_preprocess(img: torch.Tensor):
     left, top = horz_pad // 2, vert_pad // 2
     img = v2.functional.pad(img, [left, top, horz_pad - left, vert_pad - top], fill=0)
     img = v2.functional.resize(img, [IMG_H, IMG_W], antialias=True)
-    return img #v2.functional.normalize(img, mean=IMAGENET_MEAN, std=IMAGENET_STD)
+    return v2.functional.normalize(img, mean=IMAGENET_MEAN, std=IMAGENET_STD)
 
 
 def build_model(num_classes, device, activation_function = nn.ReLU):

@@ -31,7 +31,7 @@ def parse_args():
     p.add_argument("--device", default=None,
                    choices=[None, "cuda", "mps", "cpu"],
                    help="Force a device. Default: cuda > mps > cpu, auto-detected.")
-    p.add_argument("--max-evals", type=int, default=100)
+    p.add_argument("--max-evals", type=int, default=75)
     p.add_argument("--trials-path", default="hyperopt_trials.p")
     return p.parse_args()
 

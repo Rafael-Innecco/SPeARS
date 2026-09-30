@@ -14,7 +14,7 @@ from torch.utils.data import DataLoader
 
 from data import PA100KDataset, make_splits
 from model import build_model
-from train import MAX_FPR, collect_scores, fmt_metrics, metrics_from_scores, pick_device, set_seed
+from train import MAX_FPR, collect_scores, fmt_metrics, metrics_from_scores, pick_device, set_seed, load_class
 
 from sklearn.metrics import precision_recall_curve, roc_curve
 import matplotlib.pyplot as plt
@@ -22,6 +22,7 @@ import matplotlib.pyplot as plt
 
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--model", default="models.mobilenet.MobileNet")
     p.add_argument("--checkpoint", required=True)
     p.add_argument("--data-root", default="pa100k/")
     p.add_argument("--split", choices=["val", "test"], default="test")
@@ -47,13 +48,15 @@ def main():
     saved_hp = ckpt.get("hyperparams") or {}
     num_classes = saved_hp.get("num_classes", args.num_classes)
 
-    model, preprocess = build_model(num_classes, device)
+    model = load_class(args.model)(num_classes=num_classes)
+    model.to(device)
+
     model.load_state_dict(ckpt["state_dict"])
     print(f"loaded {args.checkpoint} (arch={ckpt.get('arch')})")
 
     _, val_df, test_df = make_splits(args.data_root)
     df = {"val": val_df, "test": test_df}[args.split]
-    dataset = PA100KDataset(df, augment=False, transform=preprocess)
+    dataset = PA100KDataset(df, augment=False, transform=model.preprocess)
     loader = DataLoader(
         dataset, batch_size=args.batch_size, shuffle=False, num_workers=args.num_workers,
     )

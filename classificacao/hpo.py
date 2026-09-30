@@ -16,12 +16,12 @@ import torch.nn as nn
 from hyperopt import STATUS_OK, Trials, fmin, hp, tpe
 
 from data import make_loaders, make_splits
-from model import build_model
-from train import evaluate, fmt_metrics, pick_device, set_seed, train_one_epoch
+from train import evaluate, fmt_metrics, pick_device, set_seed, train_one_epoch, load_class
 
 
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--model", default="models.mobilenet.MobileNet")
     p.add_argument("--data-root", default="pa100k/")
     p.add_argument("--epochs", type=int, default=10)
     p.add_argument("--batch-size", type=int, default=64)
@@ -59,7 +59,9 @@ def build_objective(train_loader, val_loader, criterion, device, args):
         reset_sampler_rng(train_loader, args.seed)
 
         # Fresh model + optimizer per trial so trials don't share FC weights.
-        model, _ = build_model(args.num_classes, device)
+        model = load_class(args.model)(args.num_classes)
+        model.to(device)
+
         optimizer = torch.optim.Adam(
             model.classifier.parameters(),
             lr=lr,
@@ -126,8 +128,10 @@ def main():
     device = pick_device(args.device)
     print(f"device={device}")
 
+    model_cls = load_class(args.model)
+    preprocess = model_cls.preprocess
+
     train_df, val_df, test_df = make_splits(args.data_root)
-    _, preprocess = build_model(args.num_classes, device)
     train_loader, val_loader, _ = make_loaders(
         train_df,
         val_df,

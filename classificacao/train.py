@@ -22,7 +22,7 @@ from tqdm import tqdm
 
 from data import make_loaders, make_splits, stratified_sample
 
-from mobilevit import build_mobilevit_for_image_classification
+import importlib
 
 MAX_FPR = 0.10
 SANITY_FRAC = 0.01
@@ -156,7 +156,6 @@ def save_checkpoint(path: str, hyperparams, model, optimizer, val_metrics):
     torch.save({
         "state_dict": model.state_dict(),
         "optimizer": optimizer.state_dict(),
-        "arch": "mobilenetv3",
         "hyperparams": vars(hyperparams),
         "val_metrics": val_metrics,
         "git_commit": get_git_commit(),
@@ -178,6 +177,7 @@ def save_loss_plot(path, train_losses, val_losses):
 
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--model", default="models.mobilenet.MobileNet")
     p.add_argument("--data-root", default="pa100k/")
     p.add_argument("--epochs", type=int, default=100)
     p.add_argument("--batch-size", type=int, default=64)
@@ -215,6 +215,13 @@ def parse_args():
     return p.parse_args()
 
 
+# for loading the model path
+def load_class(path: str):
+    module_path, _, attr_name = path.rpartition(".")
+    module = importlib.import_module(module_path)
+    return getattr(module, attr_name)
+
+
 def main():
     args = parse_args()
     set_seed(args.seed)
@@ -224,7 +231,8 @@ def main():
     train_df, val_df, test_df = make_splits(args.data_root)
     print(f"splits: train={len(train_df)} val={len(val_df)} test={len(test_df)}")
 
-    model, preprocess = build_mobilevit_for_image_classification(args.num_classes, device)
+    model = load_class(args.model)()
+    model.to(device)
 
     resume_ckpt = None
     if args.resume:
@@ -240,13 +248,8 @@ def main():
         print(f"sanity mode: {len(train_df)} train, {len(val_df)} val, {len(test_df)} test")
 
     train_loader, val_loader, test_loader = make_loaders(
-        train_df,
-        val_df,
-        test_df,
-        preprocess,
-        args.batch_size,
-        args.num_workers,
-        args.seed,
+        train_df, val_df, test_df, model.preprocess,
+        args.batch_size, args.num_workers, args.seed,
     )
 
     optimizer = torch.optim.Adam(

@@ -36,18 +36,15 @@ def parse_args():
     return p.parse_args()
 
 
-def reset_loader_rngs(loader, seed):
-    """Rewind the sampler and augmentation generators of a loader.
+def reset_sampler_rng(loader, seed):
+    """Rewind the sampler generator of a loader.
 
-    They live on the sampler/dataset and keep advancing across trials, so
-    without this each trial would see a different batch order and different
-    augmentations."""
+    It lives on the sampler and keeps advancing across trials, so without this
+    each trial would see a different batch order. Augmentations follow the
+    global torch RNG, which set_seed already rewinds."""
     sampler_gen = getattr(loader.sampler, "generator", None)
     if sampler_gen is not None:
         sampler_gen.manual_seed(seed)
-    dataset_rng = getattr(loader.dataset, "rng", None)
-    if dataset_rng is not None:
-        dataset_rng.manual_seed(seed)
 
 
 def build_objective(train_loader, val_loader, criterion, device, args):
@@ -59,7 +56,7 @@ def build_objective(train_loader, val_loader, criterion, device, args):
         # otherwise head init, batch order and augmentations drift from trial to
         # trial and the search fits that noise.
         set_seed(args.seed)
-        reset_loader_rngs(train_loader, args.seed)
+        reset_sampler_rng(train_loader, args.seed)
 
         # Fresh model + optimizer per trial so trials don't share FC weights.
         model, _ = build_model(args.num_classes, device)

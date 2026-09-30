@@ -14,7 +14,7 @@ from torch.utils.data import DataLoader
 
 from data import PA100KDataset, make_splits
 from model import build_model
-from train import MAX_FPR, best_threshold, collect_scores, fmt_metrics, metrics_from_scores, pick_device, set_seed
+from train import MAX_FPR, collect_scores, fmt_metrics, metrics_from_scores, pick_device, set_seed
 
 from sklearn.metrics import precision_recall_curve, roc_curve
 import matplotlib.pyplot as plt
@@ -28,8 +28,9 @@ def parse_args():
     p.add_argument("--batch-size", type=int, default=32)
     p.add_argument("--num-workers", type=int, default=2)
     p.add_argument("--num-classes", type=int, default=2)
-    p.add_argument("--threshold", type=float, default=0.5,
-                   help="Class-1 (AgeOver60) probability cutoff for a positive prediction.")
+    p.add_argument("--threshold", type=float, default=None,
+                   help="Class-1 (AgeOver60) probability cutoff for a positive prediction. "
+                        "Default: the val-tuned threshold stored in the checkpoint.")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--device", default=None, choices=[None, "cuda", "mps", "cpu"])
     p.add_argument("--plot_dir", default=None)
@@ -52,13 +53,17 @@ def main():
 
     _, val_df, test_df = make_splits(args.data_root)
     df = {"val": val_df, "test": test_df}[args.split]
-    dataset = PA100KDataset(df, augment=False, transform=preprocess, seed=args.seed)
+    dataset = PA100KDataset(df, augment=False, transform=preprocess)
     loader = DataLoader(
         dataset, batch_size=args.batch_size, shuffle=False, num_workers=args.num_workers,
     )
 
+    threshold = args.threshold
+    if threshold is None:
+        threshold = ckpt["val_metrics"]["threshold"]
+
     probs, labels, loss = collect_scores(loader, model, nn.CrossEntropyLoss(), device)
-    m = metrics_from_scores(probs, labels, loss, threshold=args.threshold)
+    m = metrics_from_scores(probs, labels, loss, threshold=threshold)
     print(fmt_metrics(m, args.split))
     cm = m["confusion"]
     print(f"  n={m['n']} tp={cm['tp']} fp={cm['fp']} fn={cm['fn']} tn={cm['tn']}")
@@ -67,12 +72,6 @@ def main():
 
     precision, recall, _ = precision_recall_curve(labels, probs)
     fpr, tpr, _ = roc_curve(labels, probs)
-
-    thr_opt = best_threshold(probs, labels)
-    bm = metrics_from_scores(probs, labels, loss, threshold=thr_opt)
-    print(fmt_metrics(bm, args.split))
-    cm = bm["confusion"]
-    print(f"  n={bm['n']} tp={cm['tp']} fp={cm['fp']} fn={cm['fn']} tn={cm['tn']}")
 
     if plot_dir is not None:
         plt.plot(recall, precision)

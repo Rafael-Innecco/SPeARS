@@ -113,7 +113,7 @@ def main():
     # Calibration set: validation split only, so neither train (seen in fitting)
     # nor test (used for the final numbers) leaks into the quantization ranges.
     _, val_df, _ = make_splits(args.data_root)
-    dataset = PA100KDataset(val_df, augment=False, transform=preprocess, seed=args.seed)
+    dataset = PA100KDataset(val_df, augment=False, transform=preprocess)
     loader = DataLoader(
         dataset, batch_size=EXAMPLE_SHAPE[0], shuffle=False, num_workers=args.num_workers,
     )

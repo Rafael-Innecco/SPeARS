@@ -13,8 +13,6 @@ import random
 import subprocess
 import copy
 
-import matplotlib
-
 import matplotlib.pyplot as plt
 import numpy as np
 import torch
@@ -23,7 +21,8 @@ from sklearn.metrics import roc_auc_score, roc_curve
 from tqdm import tqdm
 
 from data import make_loaders, make_splits, stratified_sample
-from model import build_model
+
+from mobilevit import build_mobilevit_for_image_classification
 
 MAX_FPR = 0.10
 SANITY_FRAC = 0.01
@@ -225,7 +224,7 @@ def main():
     train_df, val_df, test_df = make_splits(args.data_root)
     print(f"splits: train={len(train_df)} val={len(val_df)} test={len(test_df)}")
 
-    model, preprocess = build_model(args.num_classes, device)
+    model, preprocess = build_mobilevit_for_image_classification(args.num_classes, device)
 
     resume_ckpt = None
     if args.resume:

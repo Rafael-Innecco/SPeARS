@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-09-30 20:33:58.394302 by Eclipse SUMO runner.py v1.27.1.post664
+<configuration>
+    <net-file value="osm.net.xml"/>
+    <additional-files value="custom_types.xml"/>
+    <output-trip-file value="mobility_aid.pedestrians.trip.xml"/>
+    <persons value="True"/>
+    <prefix value="mPed"/>
+    <trip-attributes value="departPos=&quot;random&quot; arrivalPos=&quot;random&quot; type=&quot;mobility_aid&quot;"/>
+    <min-distance value="1.0"/>
+    <period value="35.0"/>
+    <binomial value="4"/>
+</configuration>
+-->
+
+<!-- generated on 2026-09-30T20:33:58.381585-03:00 by Eclipse SUMO duarouter v1_27_1+0664-a8633c4e618
+<duarouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/duarouterConfiguration.xsd">
+
+    <input>
+        <net-file value="osm.net.xml"/>
+        <additional-files value="custom_types.xml"/>
+        <route-files value="mobility_aid.pedestrians.trip.xml"/>
+    </input>
+
+    <output>
+        <output-file value="routes.rou.xml"/>
+        <alternatives-output value="NUL"/>
+    </output>
+
+    <processing>
+        <routing-threads value="4"/>
+    </processing>
+
+    <report>
+        <no-warnings value="true"/>
+        <ignore-errors value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</duarouterConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="mobility_aid" maxSpeed="5.22" desiredMaxSpeed="0.69" vClass="pedestrian" color="red"/>
+    <person id="mPed0" type="mobility_aid" depart="4.00" departPos="random">
+        <walk edges="427018829#2 -27660281 -636342225 27639566 760078425#0 407755669#0" arrivalPos="227.43"/>
+    </person>
+    <person id="mPed1" type="mobility_aid" depart="30.00" departPos="random">
+        <walk edges="-944859331 944859331 934078021 231355578#0 760078425#2 760078425#0 -231350462" arrivalPos="113.19"/>
+    </person>
+    <person id="mPed2" type="mobility_aid" depart="71.00" departPos="random">
+        <walk edges="427018817#2 -427018761#2 -427018829#2 427018829#2 427018829#1 440984637 231350447#1 27660267#0 27660267#1" arrivalPos="7.80"/>
+    </person>
+    <person id="mPed3" type="mobility_aid" depart="90.00" departPos="random">
+        <walk edges="944859331 934078021 231355578#0" arrivalPos="121.69"/>
+    </person>
+    <person id="mPed4" type="mobility_aid" depart="96.00" departPos="random">
+        <walk edges="-427018829#2 427018829#2 -27660281 231350479#0 231350476#0" arrivalPos="73.18"/>
+    </person>
+    <person id="mPed5" type="mobility_aid" depart="104.00" departPos="random">
+        <walk edges="-27660267#0 231350447#2 231350476#0" arrivalPos="5.41"/>
+    </person>
+    <person id="mPed6" type="mobility_aid" depart="116.00" departPos="random">
+        <walk edges="231350447#0 946632373#0 231350472#1 427018817#1" arrivalPos="60.11"/>
+    </person>
+    <person id="mPed7" type="mobility_aid" depart="167.00" departPos="random">
+        <walk edges="231350478#0 760078425#2 27639566" arrivalPos="38.41"/>
+    </person>
+    <person id="mPed8" type="mobility_aid" depart="252.00" departPos="random">
+        <walk edges="760078425#0 760078425#2 946632372#0 231350447#1 27660267#0 -27660302#0" arrivalPos="65.56"/>
+    </person>
+    <person id="mPed9" type="mobility_aid" depart="278.00" departPos="random">
+        <walk edges="760078425#2 946632372#0 946632372#2 231350483#0 -231350472#1 255905293#0" arrivalPos="162.79"/>
+    </person>
+    <person id="mPed10" type="mobility_aid" depart="342.00" departPos="random">
+        <walk edges="-27639566 -636342225 -27660281 427018829#2 -427018829#2 -427018761#2 427018817#2 -427018817#2" arrivalPos="1.10"/>
+    </person>
+    <person id="mPed11" type="mobility_aid" depart="445.00" departPos="random">
+        <walk edges="255845158#0 231350479#0 231355578#0 934078021 944859331" arrivalPos="26.13"/>
+    </person>
+    <person id="mPed12" type="mobility_aid" depart="483.00" departPos="random">
+        <walk edges="-231350462 760078425#0 27639566 -636342225" arrivalPos="25.00"/>
+    </person>
+    <person id="mPed13" type="mobility_aid" depart="523.00" departPos="random">
+        <walk edges="255845158#0 231355576#0 231350478#0 -14520983" arrivalPos="32.66"/>
+    </person>
+    <person id="mPed14" type="mobility_aid" depart="547.00" departPos="random">
+        <walk edges="-697192485 -27639566 760078425#2 946632372#0 231350447#1" arrivalPos="0.11"/>
+    </person>
+    <person id="mPed15" type="mobility_aid" depart="621.00" departPos="random">
+        <walk edges="427018817#2 -427018817#2 -427018761#0 427018761#0" arrivalPos="134.09"/>
+    </person>
+    <person id="mPed16" type="mobility_aid" depart="627.00" departPos="random">
+        <walk edges="946632372#2 231350483#0 -426605965#2" arrivalPos="4.94"/>
+    </person>
+    <person id="mPed17" type="mobility_aid" depart="631.00" departPos="random">
+        <walk edges="-427018761#2 -427018829#2 427018829#2 427018829#1 440984637 231350447#0 946632373#0 -426605965#2 27660302#1" arrivalPos="173.91"/>
+    </person>
+    <person id="mPed18" type="mobility_aid" depart="677.00" departPos="random">
+        <walk edges="231350472#1 -427018817#1" arrivalPos="26.05"/>
+    </person>
+    <person id="mPed19" type="mobility_aid" depart="678.00" departPos="random">
+        <walk edges="27660281 636342225 697192485" arrivalPos="125.95"/>
+    </person>
+    <person id="mPed20" type="mobility_aid" depart="720.00" departPos="random">
+        <walk edges="944859331 934078021 231355578#0 231350447#2 231350447#1 231350447#0 946632373#0 -426605965#2" arrivalPos="3.78"/>
+    </person>
+    <person id="mPed21" type="mobility_aid" depart="736.00" departPos="random">
+        <walk edges="231350462 760078425#0 -27639566 636342225 27660281 427018761#2 427018761#0" arrivalPos="260.04"/>
+    </person>
+    <person id="mPed22" type="mobility_aid" depart="816.00" departPos="random">
+        <walk edges="-427018829#1 427018761#2 427018817#1" arrivalPos="24.84"/>
+    </person>
+    <person id="mPed23" type="mobility_aid" depart="839.00" departPos="random">
+        <walk edges="27660302#1 -426605965#2 946632373#0 231350447#0 231350447#1 231350447#2 231355578#0 934078021" arrivalPos="0.13"/>
+    </person>
+    <person id="mPed24" type="mobility_aid" depart="866.00" departPos="random">
+        <walk edges="-27639662 27639662" arrivalPos="126.57"/>
+    </person>
+    <person id="mPed25" type="mobility_aid" depart="936.00" departPos="random">
+        <walk edges="27639566 760078425#2 231355578#0" arrivalPos="204.11"/>
+    </person>
+    <person id="mPed26" type="mobility_aid" depart="947.00" departPos="random">
+        <walk edges="-427018817#1 427018761#2 427018829#2 -427018829#2 -427018761#2" arrivalPos="136.90"/>
+    </person>
+    <person id="mPed27" type="mobility_aid" depart="1003.00" departPos="random">
+        <walk edges="-27639662 231355575#0 -944859331 944859331 934078021 231355578#0 231350447#2 -27660267#0 -27660302#0" arrivalPos="47.68"/>
+    </person>
+    <person id="mPed28" type="mobility_aid" depart="1010.00" departPos="random">
+        <walk edges="-27660302#1 27660302#1 -426605965#2 946632373#0 231350447#0 231350447#1 231350447#2 231355578#0 934078021 944859331 -944859331 231355575#0 992815316#0" arrivalPos="92.52"/>
+    </person>
+    <person id="mPed29" type="mobility_aid" depart="1072.00" departPos="random">
+        <walk edges="440984637 946632372#0 760078425#2 -27639566 697192485" arrivalPos="43.62"/>
+    </person>
+    <person id="mPed30" type="mobility_aid" depart="1108.00" departPos="random">
+        <walk edges="27660267#1 -27660267#0 231350447#2" arrivalPos="2.48"/>
+    </person>
+    <person id="mPed31" type="mobility_aid" depart="1217.00" departPos="random">
+        <walk edges="8149120#0 -231350472#1 -427018817#1" arrivalPos="24.42"/>
+    </person>
+    <person id="mPed32" type="mobility_aid" depart="1235.00" departPos="random">
+        <walk edges="-231350462 760078425#0 760078425#2 946632372#0 231350447#1 27660267#0" arrivalPos="61.89"/>
+    </person>
+    <person id="mPed33" type="mobility_aid" depart="1239.00" departPos="random">
+        <walk edges="407755669#0 -407755669#0 231350476#0 231350478#0 14520983" arrivalPos="11.26"/>
+    </person>
+    <person id="mPed34" type="mobility_aid" depart="1257.00" departPos="random">
+        <walk edges="946632372#0 760078425#2 760078425#0 407755669#0" arrivalPos="244.17"/>
+    </person>
+    <person id="mPed35" type="mobility_aid" depart="1288.00" departPos="random">
+        <walk edges="231355576#0 636342225 -27639566 760078425#0 231350462" arrivalPos="4.73"/>
+    </person>
+    <person id="mPed36" type="mobility_aid" depart="1355.00" departPos="random">
+        <walk edges="231350483#0 -231350472#1 255905293#0" arrivalPos="149.67"/>
+    </person>
+    <person id="mPed37" type="mobility_aid" depart="1380.00" departPos="random">
+        <walk edges="-426605965#0 -27660302#1 27660302#1 -426605965#2 946632373#0 231350447#0 231350447#1 231350447#2 231355578#0 934078021 944859331 -944859331 231355575#0 -27639662" arrivalPos="43.50"/>
+    </person>
+    <person id="mPed38" type="mobility_aid" depart="1385.00" departPos="random">
+        <walk edges="-427018817#1 -231350472#1 426605965#2 27660302#0 -27660267#1" arrivalPos="22.19"/>
+    </person>
+    <person id="mPed39" type="mobility_aid" depart="1407.00" departPos="random">
+        <walk edges="978464928#0 760078425#0 760078425#2 946632372#0 946632372#2 231350483#0 -231350472#1" arrivalPos="10.21"/>
+    </person>
+    <person id="mPed40" type="mobility_aid" depart="1447.00" departPos="random">
+        <walk edges="427018761#0 427018761#2 27660281 636342225 -27639566 760078425#0 978464928#0" arrivalPos="60.97"/>
+    </person>
+    <person id="mPed41" type="mobility_aid" depart="1469.00" departPos="random">
+        <walk edges="-427018829#1 440984637 946632372#2" arrivalPos="74.82"/>
+    </person>
+    <person id="mPed42" type="mobility_aid" depart="1635.00" departPos="random">
+        <walk edges="946632373#0 231350447#0 440984637 427018829#1 27660281" arrivalPos="19.55"/>
+    </person>
+    <person id="mPed43" type="mobility_aid" depart="1660.00" departPos="random">
+        <walk edges="-27660267#1 14520983 231350478#0 231350476#0 -407755669#0" arrivalPos="56.94"/>
+    </person>
+    <person id="mPed44" type="mobility_aid" depart="1769.00" departPos="random">
+        <walk edges="231350479#0 636342225" arrivalPos="8.99"/>
+    </person>
+    <person id="mPed45" type="mobility_aid" depart="1770.00" departPos="random">
+        <walk edges="946632372#0 946632372#2 231350483#0" arrivalPos="31.54"/>
+    </person>
+    <person id="mPed46" type="mobility_aid" depart="1778.00" departPos="random">
+        <walk edges="231350479#3 231350479#0 231350478#0 913476519#0" arrivalPos="39.53"/>
+    </person>
+    <person id="mPed47" type="mobility_aid" depart="1800.00" departPos="random">
+        <walk edges="-426605965#2 946632373#0 231350447#0 946632372#0 760078425#2 -27639566" arrivalPos="125.97"/>
+    </person>
+    <person id="mPed48" type="mobility_aid" depart="1828.00" departPos="random">
+        <walk edges="27660267#0 231350447#1 231350447#0 946632373#0 -231350472#1 -427018817#1" arrivalPos="7.20"/>
+    </person>
+    <person id="mPed49" type="mobility_aid" depart="1910.00" departPos="random">
+        <walk edges="427018817#2 -427018761#2 -427018829#2 427018829#2 427018761#2 427018817#1" arrivalPos="54.04"/>
+    </person>
+    <person id="mPed50" type="mobility_aid" depart="1936.00" departPos="random">
+        <walk edges="760078425#2 -27639566" arrivalPos="111.05"/>
+    </person>
+    <person id="mPed51" type="mobility_aid" depart="1967.00" departPos="random">
+        <walk edges="-27639566 760078425#0 407755669#0" arrivalPos="152.19"/>
+    </person>
+    <person id="mPed52" type="mobility_aid" depart="2006.00" departPos="random">
+        <walk edges="-255905293#1 440984637 946632372#0 231355578#0" arrivalPos="171.25"/>
+    </person>
+    <person id="mPed53" type="mobility_aid" depart="2048.00" departPos="random">
+        <walk edges="-636342225 -27639566 760078425#2 946632372#0 946632372#2" arrivalPos="72.53"/>
+    </person>
+    <person id="mPed54" type="mobility_aid" depart="2094.00" departPos="random">
+        <walk edges="8149120#0 426605965#2 426605965#0 -426605965#0" arrivalPos="354.77"/>
+    </person>
+    <person id="mPed55" type="mobility_aid" depart="2145.00" departPos="random">
+        <walk edges="231350447#0 231350447#1 231350447#2 231355578#0 934078021 944859331 -944859331 231355575#0 27639662" arrivalPos="41.49"/>
+    </person>
+    <person id="mPed56" type="mobility_aid" depart="2179.00" departPos="random">
+        <walk edges="946632372#0 231350447#1 27660267#0 -27660302#0" arrivalPos="59.23"/>
+    </person>
+    <person id="mPed57" type="mobility_aid" depart="2188.00" departPos="random">
+        <walk edges="992815316#0 231355575#0 -944859331 944859331 934078021 231355578#0 760078425#2 760078425#0 -231350462" arrivalPos="92.15"/>
+    </person>
+    <person id="mPed58" type="mobility_aid" depart="2259.00" departPos="random">
+        <walk edges="231350478#0 231350479#0 636342225" arrivalPos="9.02"/>
+    </person>
+    <person id="mPed59" type="mobility_aid" depart="2395.00" departPos="random">
+        <walk edges="-427018817#2 427018817#2 -427018761#2 -427018829#2 427018829#2 427018829#1 440984637 231350447#0" arrivalPos="74.03"/>
+    </person>
+    <person id="mPed60" type="mobility_aid" depart="2411.00" departPos="random">
+        <walk edges="427018829#2 -27660281 231350479#0 760078425#2" arrivalPos="10.28"/>
+    </person>
+    <person id="mPed61" type="mobility_aid" depart="2418.00" departPos="random">
+        <walk edges="231350483#0 946632372#2 946632372#0 760078425#2 760078425#0 407755669#0" arrivalPos="163.78"/>
+    </person>
+    <person id="mPed62" type="mobility_aid" depart="2418.00" departPos="random">
+        <walk edges="27639662 231355575#0 -944859331 944859331 934078021 231355578#0 231350447#2 -27660267#0 -27660267#1" arrivalPos="26.04"/>
+    </person>
+    <person id="mPed63" type="mobility_aid" depart="2563.00" departPos="random">
+        <walk edges="636342225 -27639566 760078425#0 -231350462" arrivalPos="4.42"/>
+    </person>
+    <person id="mPed64" type="mobility_aid" depart="2577.00" departPos="random">
+        <walk edges="-255905293#1 -427018829#1 -27660281 255845158#0" arrivalPos="89.08"/>
+    </person>
+    <person id="mPed65" type="mobility_aid" depart="2619.00" departPos="random">
+        <walk edges="407755669#0 -407755669#0 231350476#0 946632372#0 946632372#2 231350483#0 231350472#1 427018817#1" arrivalPos="44.22"/>
+    </person>
+    <person id="mPed66" type="mobility_aid" depart="2657.00" departPos="random">
+        <walk edges="-697192485 -27639566 760078425#2 231355578#0 934078021 944859331 -944859331 231355575#0 -27639662" arrivalPos="121.86"/>
+    </person>
+    <person id="mPed67" type="mobility_aid" depart="2673.00" departPos="random">
+        <walk edges="-427018829#1 440984637 231350447#0" arrivalPos="5.19"/>
+    </person>
+    <person id="mPed68" type="mobility_aid" depart="2704.00" departPos="random">
+        <walk edges="-27660302#0 426605965#2 8149120#0" arrivalPos="41.44"/>
+    </person>
+    <person id="mPed69" type="mobility_aid" depart="2782.00" departPos="random">
+        <walk edges="-231350472#1 -426605965#2 27660302#1" arrivalPos="197.08"/>
+    </person>
+    <person id="mPed70" type="mobility_aid" depart="2823.00" departPos="random">
+        <walk edges="427018817#1 231350472#1 231350483#0 946632372#2 946632372#0 760078425#2 27639566" arrivalPos="48.71"/>
+    </person>
+    <person id="mPed71" type="mobility_aid" depart="2869.00" departPos="random">
+        <walk edges="636342225 -27639566 760078425#0 -231350462" arrivalPos="53.86"/>
+    </person>
+    <person id="mPed72" type="mobility_aid" depart="2935.00" departPos="random">
+        <walk edges="-427018817#2 427018817#2 -427018761#2 -427018829#2 427018829#2 -27660281 255845158#0" arrivalPos="27.48"/>
+    </person>
+    <person id="mPed73" type="mobility_aid" depart="3006.00" departPos="random">
+        <walk edges="27639662 231355575#0 -944859331 944859331 934078021 231355578#0 231350447#2 -27660267#0 -27660302#0 426605965#0" arrivalPos="207.67"/>
+    </person>
+    <person id="mPed74" type="mobility_aid" depart="3018.00" departPos="random">
+        <walk edges="231350462 760078425#0 760078425#2 946632372#0 946632372#2 231350483#0 -231350472#1" arrivalPos="16.86"/>
+    </person>
+    <person id="mPed75" type="mobility_aid" depart="3047.00" departPos="random">
+        <walk edges="-427018817#1 -255905293#1 440984637" arrivalPos="14.32"/>
+    </person>
+    <person id="mPed76" type="mobility_aid" depart="3137.00" departPos="random">
+        <walk edges="427018829#1 -255905293#1 -427018817#1" arrivalPos="3.79"/>
+    </person>
+    <person id="mPed77" type="mobility_aid" depart="3141.00" departPos="random">
+        <walk edges="-407755669#0 231350476#0 231350447#2 231350447#1 231350447#0 946632373#0 -426605965#2" arrivalPos="6.55"/>
+    </person>
+    <person id="mPed78" type="mobility_aid" depart="3225.00" departPos="random">
+        <walk edges="-14520983 27660267#1 27660267#0 231350447#1 440984637 427018829#1 427018829#2 -427018829#2" arrivalPos="197.43"/>
+    </person>
+    <person id="mPed79" type="mobility_aid" depart="3226.00" departPos="random">
+        <walk edges="231350478#0 946632372#0 946632372#2 231350483#0 -231350472#1 -427018817#1 427018761#0" arrivalPos="178.36"/>
+    </person>
+    <person id="mPed80" type="mobility_aid" depart="3260.00" departPos="random">
+        <walk edges="427018829#1 440984637 946632372#2 231350483#0 231350483#2" arrivalPos="66.50"/>
+    </person>
+    <person id="mPed81" type="mobility_aid" depart="3283.00" departPos="random">
+        <walk edges="427018817#2 -427018761#2 -427018829#2 427018829#2" arrivalPos="58.08"/>
+    </person>
+    <person id="mPed82" type="mobility_aid" depart="3330.00" departPos="random">
+        <walk edges="-426605965#0 -27660302#1 27660302#1 -426605965#2 946632373#0 231350447#0 946632372#0" arrivalPos="49.87"/>
+    </person>
+    <person id="mPed83" type="mobility_aid" depart="3378.00" departPos="random">
+        <walk edges="231350479#0 -27660281 427018829#2" arrivalPos="115.75"/>
+    </person>
+    <person id="mPed84" type="mobility_aid" depart="3407.00" departPos="random">
+        <walk edges="-255905293#1 440984637 946632372#0 760078425#2 760078425#0" arrivalPos="33.35"/>
+    </person>
+    <person id="mPed85" type="mobility_aid" depart="3430.00" departPos="random">
+        <walk edges="-407755669#0 760078425#0 27639566 -636342225 -27660281" arrivalPos="28.88"/>
+    </person>
+    <person id="mPed86" type="mobility_aid" depart="3458.00" departPos="random">
+        <walk edges="231350483#0 946632372#2 946632372#0 231350479#0 636342225" arrivalPos="27.46"/>
+    </person>
+    <person id="mPed87" type="mobility_aid" depart="3481.00" departPos="random">
+        <walk edges="427018829#1 440984637 946632372#0" arrivalPos="60.66"/>
+    </person>
+    <person id="mPed88" type="mobility_aid" depart="3495.00" departPos="random">
+        <walk edges="231350447#0 231350447#1 231350447#2 231355578#0 934078021 944859331 -944859331 231355575#0 992815316#0" arrivalPos="99.44"/>
+    </person>
+    <person id="mPed89" type="mobility_aid" depart="3520.00" departPos="random">
+        <walk edges="231355576#0 27660281 -427018829#1" arrivalPos="33.07"/>
+    </person>
+    <person id="mPed90" type="mobility_aid" depart="3550.00" departPos="random">
+        <walk edges="946632372#2 946632372#0 231355578#0 934078021 944859331 -944859331" arrivalPos="14.18"/>
+    </person>
+    <person id="mPed91" type="mobility_aid" depart="3551.00" departPos="random">
+        <walk edges="-426605965#2 946632373#0 231350447#0 231350447#1 -27660267#0" arrivalPos="79.26"/>
+    </person>
+    <person id="mPed92" type="mobility_aid" depart="3568.00" departPos="random">
+        <walk edges="407755669#0 -407755669#0 231350476#0 946632372#0" arrivalPos="1.75"/>
+    </person>
+</routes>

@@ -11,7 +11,7 @@ IMAGENET_MEAN = [0.485, 0.456, 0.406]
 IMAGENET_STD = [0.229, 0.224, 0.225]
 
 IMG_H = 256
-IMG_W = 128
+IMG_W = 110
 
 class MobileNet(nn.Module):
     def __init__(self, num_classes=2, activation=nn.ReLU):

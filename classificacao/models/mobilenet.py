@@ -5,6 +5,8 @@ import torch.nn as nn
 from torchvision.transforms import v2
 from torchvision.models import MobileNet_V3_Small_Weights, mobilenet_v3_small
 
+from models.letterbox import letterbox
+
 IMAGENET_MEAN = [0.485, 0.456, 0.406]
 IMAGENET_STD = [0.229, 0.224, 0.225]
 
@@ -37,17 +39,5 @@ class MobileNet(nn.Module):
     def preprocess(img: torch.Tensor):
         """Letterbox to IMG_H x IMG_W, resize, and ImageNet-normalize a (C, H, W)
         float tensor in [0, 1]."""
-
-        h, w = img.shape[-2:]
-        target_ar = IMG_H / IMG_W
-
-        vert_pad = horz_pad = 0
-        if h / w < target_ar:
-            vert_pad = round(w * target_ar) - h
-        elif h / w > target_ar:
-            horz_pad = round(h / target_ar) - w
-
-        left, top = horz_pad // 2, vert_pad // 2
-        img = v2.functional.pad(img, [left, top, horz_pad - left, vert_pad - top], fill=0)
-        img = v2.functional.resize(img, [IMG_H, IMG_W], antialias=True)
+        img = letterbox(img, IMG_H, IMG_W)
         return v2.functional.normalize(img, mean=IMAGENET_MEAN, std=IMAGENET_STD)

@@ -1,32 +1,22 @@
 import torch
 import torch.nn as nn
-from transformers import MobileViTV2Config, MobileViTV2ForImageClassification
-from torchvision.transforms import v2
+from transformers import MobileViTV2ForImageClassification
 
-IMAGE_SIZE = (256, 128)
+from models.letterbox import letterbox
+
+PRETRAINED = "apple/mobilevitv2-1.0-imagenet1k-256"
+IMAGE_SIZE = (256, 110)
 
 class MobileVit(nn.Module):
-    def __init__(
-            self,
-            num_classes=2, 
-            image_size=IMAGE_SIZE, 
-            hidden_act="swish", 
-            kernel_size=3, 
-            classifier_dropout_prob=0.1, 
-            layer_norm_eps=1e-5
-        ):
+    def __init__(self, num_classes=2, classifier_dropout_prob=0.1):
         super().__init__()
 
-        self.config = MobileViTV2Config(
-            num_labels=num_classes, 
-            image_size=image_size, 
-            hidden_act=hidden_act, 
-            kernel_size=kernel_size, 
-            classifier_dropout_prob=classifier_dropout_prob, 
-            layer_norm_eps=layer_norm_eps
+        self.model = MobileViTV2ForImageClassification.from_pretrained(
+            PRETRAINED,
+            num_labels=num_classes,
+            classifier_dropout_prob=classifier_dropout_prob,
+            ignore_mismatched_sizes=True,
         )
-        self.model = MobileViTV2ForImageClassification(self.config)
-        self.model.from_pretrained("apple/mobilevitv2-1.0-imagenet1k-256")
         self.classifier = self.model.classifier
 
         # Freeze everything...
@@ -43,4 +33,6 @@ class MobileVit(nn.Module):
 
     @staticmethod
     def preprocess(img: torch.Tensor):
-        return v2.Resize(IMAGE_SIZE, antialias=True)(img)
+        """Letterbox an RGB (C, H, W) float tensor in [0, 1] and flip it to BGR,
+        which is what the Apple MobileViT checkpoints were trained on."""
+        return letterbox(img, *IMAGE_SIZE).flip(0)

@@ -71,8 +71,9 @@ def build_objective(train_loader, val_loader, criterion, device, args):
 
         start = time.time()
         train_loss = 0.0
-        # Track the best epoch by val partial AUC, since the last epoch is often noisier.
-        best_pauc = float("-inf")
+
+        # Track the best epoch by val loss, since the last epoch is often noisier.
+        best_loss = float("inf")
         best_m = {"loss": float("nan"), "recall": float("nan"),
                   "fpr": float("nan"), "pauc": float("nan")}
         for epoch in range(1, args.epochs + 1):
@@ -82,13 +83,12 @@ def build_objective(train_loader, val_loader, criterion, device, args):
                 f"  epoch {epoch:02d}/{args.epochs} | "
                 f"train loss {train_loss:.4f} | " + fmt_metrics(val_m, "val")
             )
-            if val_m["pauc"] > best_pauc:
-                best_pauc = val_m["pauc"]
+            if val_m["loss"] < best_loss:
+                best_loss = val_m["loss"]
                 best_m = val_m
 
-        # fmin minimizes, so we minimize the negative partial AUC to maximize it.
         return {
-            "loss": -best_pauc,
+            "loss": best_loss,
             "status": STATUS_OK,
             "eval_time": time.time() - start,
             "info": {

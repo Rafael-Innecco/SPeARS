@@ -18,7 +18,7 @@ mp.set_sharing_strategy("file_system")
 
 
 MAX_ROTATION = 4.0  # degrees; random rotation is in [-MAX_ROTATION, +MAX_ROTATION]
-PCA_STD = 0.1        # std of the Gaussian scaling the PCA color shift (AlexNet uses 0.1)
+PCA_STD = 0.1        # std of the Gaussian scaling the PCA color shift
 
 
 def compute_pca_color(df, max_images=500, px_per_image=2000, seed=42):

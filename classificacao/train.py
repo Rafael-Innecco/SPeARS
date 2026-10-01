@@ -263,7 +263,7 @@ def main():
         print("restored optimizer state")
     criterion = nn.CrossEntropyLoss()
 
-    best_pauc = float("-inf")
+    best_loss = float("+inf")
     best_val_metrics = None
     best_state_dict = model.state_dict()
     patience = args.patience
@@ -272,19 +272,25 @@ def main():
     val_losses = []
     for epoch in range(1, args.epochs + 1):
         train_loss = train_one_epoch(train_loader, model, optimizer, criterion, device)
+
         val_m = evaluate(val_loader, model, criterion, device)
+
         print(
             f"epoch {epoch:02d}/{args.epochs} | "
             f"train loss {train_loss:.4f} | patience {patience} "
             + fmt_metrics(val_m, "val")
         )
+
+        # save loss plot
         train_losses.append(train_loss)
         val_losses.append(val_m["loss"])
         os.makedirs(os.path.dirname(loss_plot_path) or ".", exist_ok=True)
         save_loss_plot(loss_plot_path, train_losses, val_losses)
-        if val_m["pauc"] > best_pauc:
+
+        # early stop
+        if val_m["loss"] < best_loss:
             patience = args.patience
-            best_pauc = val_m["pauc"]
+            best_loss = val_m["loss"]
             best_val_metrics = val_m
             best_state_dict = copy.deepcopy(model.state_dict())
             save_checkpoint(args.output, args, model, optimizer, best_val_metrics)

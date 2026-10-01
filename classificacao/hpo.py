@@ -1,4 +1,4 @@
-"""Hyperopt search over (lr, beta1, weight_decay) for the FC head.
+"""Hyperopt search over the FC head optimizer and RandAugment hyperparameters.
 
 Run from the classificacao/ directory:
     python hpo.py --max-evals 10
@@ -36,27 +36,25 @@ def parse_args():
     return p.parse_args()
 
 
-def reset_sampler_rng(loader, seed):
-    """Rewind the sampler generator of a loader.
-
-    It lives on the sampler and keeps advancing across trials, so without this
-    each trial would see a different batch order. Augmentations follow the
-    global torch RNG, which set_seed already rewinds."""
-    sampler_gen = getattr(loader.sampler, "generator", None)
-    if sampler_gen is not None:
-        sampler_gen.manual_seed(seed)
-
-
-def build_objective(train_loader, val_loader, criterion, device, args):
+def build_objective(train_df, val_df, test_df, preprocess, criterion, device, args):
     def objective(params):
         lr, beta_1, weight_decay = params["lr"], params["b1"], params["wd"]
-        print(f"trial: lr={lr:.5g} beta1={beta_1:.5g} wd={weight_decay:.5g}")
+        num_ops, magnitude = int(params["num_ops"]), int(params["magnitude"])
+        print(
+            f"trial: lr={lr:.5g} beta1={beta_1:.5g} wd={weight_decay:.5g} "
+            f"ra_num_ops={num_ops} ra_magnitude={magnitude}"
+        )
 
         # Re-seed everything per trial so trials differ only by hyperparameters:
         # otherwise head init, batch order and augmentations drift from trial to
-        # trial and the search fits that noise.
+        # trial and the search fits that noise. Fresh loaders also rebuild the
+        # sampler from the same seed.
         set_seed(args.seed)
-        reset_sampler_rng(train_loader, args.seed)
+        train_loader, val_loader, _ = make_loaders(
+            train_df, val_df, test_df, preprocess,
+            args.batch_size, args.num_workers, args.seed,
+            num_ops, magnitude,
+        )
 
         # Fresh model + optimizer per trial so trials don't share FC weights.
         model = load_class(args.model)(args.num_classes)
@@ -114,7 +112,9 @@ def best_summary(trials):
         f"best so far (trial {trials.trials.index(bt) + 1}/{len(trials.trials)}): "
         f"lr={vals.get('lr', float('nan')):.5g} "
         f"b1={vals.get('b1', float('nan')):.5g} "
-        f"wd={vals.get('wd', float('nan')):.5g} | "
+        f"wd={vals.get('wd', float('nan')):.5g} "
+        f"ra_num_ops={int(vals.get('num_ops', -1))} "
+        f"ra_magnitude={int(vals.get('magnitude', -1))} | "
         f"val loss {info.get('val_loss', float('nan')):.4f} "
         f"rec {info.get('val_recall', float('nan')):.4f} "
         f"fpr {info.get('val_fpr', float('nan')):.4f} "
@@ -132,15 +132,6 @@ def main():
     preprocess = model_cls.preprocess
 
     train_df, val_df, test_df = make_splits(args.data_root)
-    train_loader, val_loader, _ = make_loaders(
-        train_df,
-        val_df,
-        test_df,
-        preprocess,
-        args.batch_size,
-        args.num_workers,
-        args.seed,
-    )
     criterion = nn.CrossEntropyLoss()
 
     # lr and wd span orders of magnitude, so sample them on a log scale.
@@ -149,6 +140,8 @@ def main():
         "lr": hp.loguniform("lr", np.log(1e-4), np.log(1e-2)),
         "b1": hp.uniform("b1", 0.5, 0.999),
         "wd": hp.loguniform("wd", np.log(1e-6), np.log(1e-3)),
+        "num_ops": hp.quniform("num_ops", 1, 4, 1),
+        "magnitude": hp.quniform("magnitude", 0, 15, 1),
     }
 
     if os.path.isfile(args.trials_path):
@@ -162,7 +155,7 @@ def main():
     # to run --max-evals *new* evaluations when resuming.
     total_evals = len(trials.trials) + args.max_evals
 
-    objective = build_objective(train_loader, val_loader, criterion, device, args)
+    objective = build_objective(train_df, val_df, test_df, preprocess, criterion, device, args)
     # Run one eval at a time so we can checkpoint trials and report progress
     # after every trial, rather than only when the whole run finishes.
     best = None

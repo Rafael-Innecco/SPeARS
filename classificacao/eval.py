@@ -58,7 +58,7 @@ def main():
 
     _, val_df, test_df = make_splits(args.data_root)
     df = {"val": val_df, "test": test_df}[args.split]
-    dataset = PA100KDataset(df, augment=False, transform=model.preprocess)
+    dataset = PA100KDataset(df, transform=model.preprocess)
     loader = DataLoader(
         dataset, batch_size=args.batch_size, shuffle=False, num_workers=args.num_workers,
     )

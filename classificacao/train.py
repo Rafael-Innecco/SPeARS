@@ -186,6 +186,10 @@ def parse_args():
         "--beta1", type=float, default=0.9, help="Adam beta1 (first-moment decay)."
     )
     p.add_argument("--weight-decay", type=float, default=1e-4)
+    p.add_argument("--ra-num-ops", type=int, default=2,
+                   help="RandAugment: number of ops applied per image.")
+    p.add_argument("--ra-magnitude", type=int, default=9,
+                   help="RandAugment: op magnitude, in [0, 30].")
     p.add_argument("--num-workers", type=int, default=2)
     p.add_argument("--num-classes", type=int, default=2)
     p.add_argument("--seed", type=int, default=42)
@@ -250,6 +254,7 @@ def main():
     train_loader, val_loader, test_loader = make_loaders(
         train_df, val_df, test_df, model.preprocess,
         args.batch_size, args.num_workers, args.seed,
+        args.ra_num_ops, args.ra_magnitude,
     )
 
     optimizer = torch.optim.Adam(

@@ -10,9 +10,8 @@ import argparse
 
 import torch
 import torch.nn as nn
-from torch.utils.data import DataLoader
 
-from data import PA100KDataset, make_splits
+from data import PA100KDataset, make_loader, make_splits
 from train import MAX_FPR, collect_scores, fmt_metrics, metrics_from_scores, pick_device, set_seed, load_class
 
 from sklearn.metrics import precision_recall_curve, roc_curve
@@ -59,9 +58,7 @@ def main():
     _, val_df, test_df = make_splits(args.data_root)
     df = {"val": val_df, "test": test_df}[args.split]
     dataset = PA100KDataset(df, transform=model.preprocess)
-    loader = DataLoader(
-        dataset, batch_size=args.batch_size, shuffle=False, num_workers=args.num_workers,
-    )
+    loader = make_loader(dataset, args.num_workers, batch_size=args.batch_size, shuffle=False)
 
     threshold = args.threshold
     if threshold is None:

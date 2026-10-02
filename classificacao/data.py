@@ -3,16 +3,17 @@
 import cv2 as cv
 import numpy as np
 import torch
-import torch.multiprocessing as mp
 from torch.utils.data import DataLoader, Dataset, WeightedRandomSampler
 import torchvision.transforms.v2 as v2
 
 from pa100k.util import load_pa100k
 
-# Worker→main tensor IPC via file_descriptor fails on Python 3.14 + PyTorch 2.11
-# (forkserver start method): _new_shared_fd_cpu hits EINVAL on ftruncate. Use
-# file_system instead.
-mp.set_sharing_strategy("file_system")
+# Python 3.14 defaults to forkserver, where file_descriptor tensor IPC fails
+# (EINVAL on ftruncate) and file_system leaks one torch_shm_manager per worker
+# until exit. Forked workers with the default strategy avoid both.
+def make_loader(dataset, num_workers, **kwargs):
+    context = "fork" if num_workers > 0 else None
+    return DataLoader(dataset, num_workers=num_workers, multiprocessing_context=context, **kwargs)
 
 
 def make_augment(num_ops, magnitude):
@@ -96,11 +97,11 @@ def make_loaders(train_df, val_df, test_df, transform, batch_size, num_workers, 
     val_dataset = PA100KDataset(val_df, transform=transform)
     test_dataset = PA100KDataset(test_df, transform=transform)
 
-    train_loader = DataLoader(
-        train_dataset, batch_size=batch_size, num_workers=num_workers,
+    train_loader = make_loader(
+        train_dataset, num_workers, batch_size=batch_size,
         sampler=make_class_balanced_sampler(train_df, seed),
     )
-    val_loader = DataLoader(val_dataset, batch_size=batch_size, shuffle=False, num_workers=num_workers)
-    test_loader = DataLoader(test_dataset, batch_size=batch_size, shuffle=False, num_workers=num_workers)
+    val_loader = make_loader(val_dataset, num_workers, batch_size=batch_size, shuffle=False)
+    test_loader = make_loader(test_dataset, num_workers, batch_size=batch_size, shuffle=False)
 
     return train_loader, val_loader, test_loader

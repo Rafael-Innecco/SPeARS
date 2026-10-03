@@ -8,6 +8,8 @@ import torchvision.transforms.v2 as v2
 
 from pa100k.util import load_pa100k
 
+NUM_SAMPLES = 4500
+
 # Python 3.14 defaults to forkserver, where file_descriptor tensor IPC fails
 # (EINVAL on ftruncate) and file_system leaks one torch_shm_manager per worker
 # until exit. Forked workers with the default strategy avoid both.
@@ -84,7 +86,7 @@ def make_class_balanced_sampler(df, seed):
     counts = np.bincount(labels, minlength=2)
     weights = torch.as_tensor((1.0 / counts)[labels], dtype=torch.double)
     return WeightedRandomSampler(
-        weights, num_samples=len(labels), replacement=True,
+        weights, num_samples=NUM_SAMPLES, replacement=True,
         generator=torch.Generator().manual_seed(seed),
     )
 

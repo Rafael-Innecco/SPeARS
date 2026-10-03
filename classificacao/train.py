@@ -13,7 +13,7 @@ import random
 import subprocess
 import copy
 
-import matplotlib.pyplot as plt
+from matplotlib.figure import Figure
 import numpy as np
 import torch
 import torch.nn as nn
@@ -166,7 +166,8 @@ def save_checkpoint(path: str, hyperparams, model, optimizer, val_metrics):
 
 def save_loss_plot(path, train_losses, val_losses):
     epochs = range(1, len(train_losses) + 1)
-    fig, ax = plt.subplots()
+    fig = Figure()
+    ax = fig.subplots()
     ax.plot(epochs, train_losses, marker="o", label="train")
     ax.plot(epochs, val_losses, marker="o", label="val")
     ax.set_xlabel("epoch")
@@ -174,7 +175,6 @@ def save_loss_plot(path, train_losses, val_losses):
     ax.legend()
     ax.grid(alpha=0.3)
     fig.savefig(path, bbox_inches="tight")
-    plt.close(fig)
 
 
 def parse_args():
@@ -260,9 +260,8 @@ def main():
     )
 
     optimizer = torch.optim.Adam(
-        model.classifier.parameters(),
-        lr=args.lr,
-        weight_decay=args.weight_decay,
+        [p for p in model.parameters() if p.requires_grad],
+        lr=args.lr, weight_decay=args.weight_decay,
         betas=(args.beta1, 0.999),
     )
     if resume_ckpt is not None and resume_ckpt.get("optimizer") is not None:

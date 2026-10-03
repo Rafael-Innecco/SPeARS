@@ -61,10 +61,8 @@ def build_objective(train_df, val_df, test_df, preprocess, criterion, device, ar
         model.to(device)
 
         optimizer = torch.optim.Adam(
-            model.classifier.parameters(),
-            lr=lr,
-            weight_decay=weight_decay,
-            betas=(beta_1, 0.999),
+            [p for p in model.parameters() if p.requires_grad],
+            lr=lr, weight_decay=weight_decay, betas=(beta_1, 0.999),
         )
 
         start = time.time()

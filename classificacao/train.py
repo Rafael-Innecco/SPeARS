@@ -61,26 +61,28 @@ def train_one_epoch(loader, model, optimizer, criterion, device):
     return total_loss / total_samples
 
 
+def class_balanced_loss(logits, labels):
+    counts = torch.bincount(labels, minlength=logits.size(1)).clamp(min=1)
+    return nn.functional.cross_entropy(logits, labels, weight=1.0 / counts.float()).item()
+
+
 @torch.no_grad()
-def collect_scores(loader, model, criterion, device):
+def collect_scores(loader, model, device):
     """Run the model over a loader without thresholding. Returns (probs, labels,
-    loss) where probs[i] is the softmax probability of class 1 (AgeOver60)."""
+    loss) where probs[i] is the softmax probability of class 1 (AgeOver60) and
+    loss is the mean of the per-class mean cross-entropies."""
     model.train(False)
-    all_probs = []
+    all_logits = []
     all_labels = []
-    total_loss = 0.0
-    total_samples = 0
     for images, labels in tqdm(loader, 'eval'):
-        images, labels = images.to(device), labels.to(device)
-        outputs = model(images)
-        total_loss += criterion(outputs, labels).item() * labels.size(0)
-        total_samples += labels.size(0)
-        all_probs.append(torch.softmax(outputs, dim=1)[:, 1].cpu())
-        all_labels.append(labels.cpu())
+        all_logits.append(model(images.to(device)).cpu())
+        all_labels.append(labels)
+    logits = torch.cat(all_logits)
+    labels = torch.cat(all_labels)
     return (
-        torch.cat(all_probs).numpy(),
-        torch.cat(all_labels).numpy(),
-        total_loss / total_samples,
+        torch.softmax(logits, dim=1)[:, 1].numpy(),
+        labels.numpy(),
+        class_balanced_loss(logits, labels),
     )
 
 
@@ -118,11 +120,11 @@ def metrics_from_scores(probs, labels, loss, threshold=0.5, positive_class=1):
     }
 
 
-def evaluate(loader, model, criterion, device, threshold=None, positive_class=1):
+def evaluate(loader, model, device, threshold=None, positive_class=1):
     """Validation. Returns a dict with loss, recall, FPR and partial AUC for
     `positive_class` (default AgeOver60 == 1). A threshold of None scores at the
     best threshold for these scores rather than a fixed cutoff."""
-    probs, labels, loss = collect_scores(loader, model, criterion, device)
+    probs, labels, loss = collect_scores(loader, model, device)
     if threshold is None:
         threshold = best_threshold(probs, labels == positive_class)
     return metrics_from_scores(probs, labels, loss, threshold, positive_class)
@@ -278,7 +280,7 @@ def main():
     for epoch in range(1, args.epochs + 1):
         train_loss = train_one_epoch(train_loader, model, optimizer, criterion, device)
 
-        val_m = evaluate(val_loader, model, criterion, device)
+        val_m = evaluate(val_loader, model, device)
 
         print(
             f"epoch {epoch:02d}/{args.epochs} | "
@@ -306,12 +308,12 @@ def main():
             print(f"Ran out of patience on epoch {epoch}")
             break
 
-    test_m = evaluate(test_loader, model, criterion, device, threshold=val_m["threshold"])
+    test_m = evaluate(test_loader, model, device, threshold=val_m["threshold"])
     print(fmt_metrics(test_m, "overfit test"))
 
     model.load_state_dict(best_state_dict)
 
-    test_m = evaluate(test_loader, model, criterion, device, threshold=best_val_metrics["threshold"])
+    test_m = evaluate(test_loader, model, device, threshold=best_val_metrics["threshold"])
     print(fmt_metrics(test_m, "test"))
 
     save_checkpoint(args.output, args, model, optimizer, best_val_metrics)

@@ -76,7 +76,7 @@ def build_objective(train_df, val_df, test_df, preprocess, criterion, device, ar
                   "fpr": float("nan"), "pauc": float("nan")}
         for epoch in range(1, args.epochs + 1):
             train_loss = train_one_epoch(train_loader, model, optimizer, criterion, device)
-            val_m = evaluate(val_loader, model, criterion, device)
+            val_m = evaluate(val_loader, model, device)
             print(
                 f"  epoch {epoch:02d}/{args.epochs} | "
                 f"train loss {train_loss:.4f} | " + fmt_metrics(val_m, "val")
@@ -148,6 +148,7 @@ def main():
         with open(args.trials_path, "rb") as f:
             trials = pkl.load(f)
         print(f"resuming from {len(trials.trials)} prior trials")
+        print(f"previous best: {best_summary(trials)}")
     else:
         trials = Trials()
 

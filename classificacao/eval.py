@@ -9,7 +9,6 @@ Run from the classificacao/ directory:
 import argparse
 
 import torch
-import torch.nn as nn
 
 from data import PA100KDataset, make_loader, make_splits
 from train import MAX_FPR, collect_scores, fmt_metrics, metrics_from_scores, pick_device, set_seed, load_class
@@ -64,7 +63,7 @@ def main():
     if threshold is None:
         threshold = ckpt["val_metrics"]["threshold"]
 
-    probs, labels, loss = collect_scores(loader, model, nn.CrossEntropyLoss(), device)
+    probs, labels, loss = collect_scores(loader, model, device)
     m = metrics_from_scores(probs, labels, loss, threshold=threshold)
     print(fmt_metrics(m, args.split))
     cm = m["confusion"]

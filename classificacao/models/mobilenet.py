@@ -32,6 +32,11 @@ class MobileNet(nn.Module):
             nn.Linear(1280, num_classes)
         )
 
+    def train(self, mode=True):
+        super().train(mode)
+        self.model.features.train(False)
+        return self
+
     def forward(self, x):
         return self.model(x)
 

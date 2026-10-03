@@ -27,6 +27,11 @@ class MobileVit(nn.Module):
         for param in self.classifier.parameters():
             param.requires_grad = True
 
+    def train(self, mode=True):
+        super().train(mode)
+        self.model.mobilevitv2.train(False)
+        return self
+
     def forward(self, x):
         result = self.model.forward(x)
         return result.logits

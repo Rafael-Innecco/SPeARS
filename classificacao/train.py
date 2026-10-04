@@ -188,6 +188,10 @@ def parse_args():
         "--beta1", type=float, default=0.9, help="Adam beta1 (first-moment decay)."
     )
     p.add_argument("--weight-decay", type=float, default=1e-4)
+    p.add_argument("--lr-schedule", choices=["constant", "cosine"], default="constant",
+                   help="cosine anneals the lr to zero over --epochs.")
+    p.add_argument("--label-smoothing", type=float, default=0.0,
+                   help="Label smoothing for the training loss, in [0, 1).")
     p.add_argument("--ra-num-ops", type=int, default=2,
                    help="RandAugment: number of ops applied per image.")
     p.add_argument("--ra-magnitude", type=int, default=9,
@@ -267,7 +271,10 @@ def main():
     if resume_ckpt is not None and resume_ckpt.get("optimizer") is not None:
         optimizer.load_state_dict(resume_ckpt["optimizer"])
         print("restored optimizer state")
-    criterion = nn.CrossEntropyLoss()
+    scheduler = None
+    if args.lr_schedule == "cosine":
+        scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=args.epochs)
+    criterion = nn.CrossEntropyLoss(label_smoothing=args.label_smoothing)
 
     best_loss = float("+inf")
     best_val_metrics = None
@@ -278,6 +285,8 @@ def main():
     val_losses = []
     for epoch in range(1, args.epochs + 1):
         train_loss = train_one_epoch(train_loader, model, optimizer, criterion, device)
+        if scheduler is not None:
+            scheduler.step()
 
         val_m = evaluate(val_loader, model, device)
 
@@ -307,13 +316,10 @@ def main():
             print(f"Ran out of patience on epoch {epoch}")
             break
 
-    test_m = evaluate(test_loader, model, device, threshold=val_m["threshold"])
-    print(fmt_metrics(test_m, "overfit test"))
-
     model.load_state_dict(best_state_dict)
 
     test_m = evaluate(test_loader, model, device, threshold=best_val_metrics["threshold"])
-    print(fmt_metrics(test_m, "test"))
+    print(fmt_metrics(test_m, "test using epoch with best val loss"))
 
     save_checkpoint(args.output, args, model, optimizer, best_val_metrics)
     print(f"saved checkpoint -> {args.output}")

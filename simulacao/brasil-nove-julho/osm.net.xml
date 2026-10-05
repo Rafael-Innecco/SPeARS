@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-09-30T19:39:14.393174-03:00 by Eclipse SUMO netedit v1_27_1+0664-a8633c4e618
+<!-- generated on 2026-10-01T17:50:31.875452-03:00 by Eclipse SUMO netedit v1_27_1+0664-a8633c4e618
 <neteditConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/neteditConfiguration.xsd">
 
     <input>
-        <sumo-net-file value="osm_ped.net.xml"/>
+        <sumo-net-file value="osm.net.xml"/>
     </input>
 
     <output>
-        <output-file value="osm_ped.net.xml"/>
+        <output-file value="osm.net.xml"/>
         <output.street-names value="true"/>
     </output>
 
@@ -1778,11 +1778,11 @@
         <phase duration="5"  state="gGGggrrrrrrrrrrrrrrr"/>
         <phase duration="3"  state="yyyyyrrrrrrrrrrrrrrr"/>
     </tlLogic>
-    <tlLogic id="cluster_1550389888_1550389890_28800609_28800741" type="actuated" programID="0" offset="0">
-        <phase duration="37" state="rrrrrrgGGGggrrrrrrgGGGggGGrrGGrr" minDur="5" maxDur="50"/>
+    <tlLogic id="cluster_1550389888_1550389890_28800609_28800741" type="static" programID="0" offset="0">
+        <phase duration="37" state="rrrrrrgGGGggrrrrrrgGGGggGGrrGGrr"/>
         <phase duration="5"  state="rrrrrrgGGGggrrrrrrgGGGggrrrrrrrr"/>
         <phase duration="3"  state="rrrrrryyyyyyrrrrrryyyyyyrrrrrrrr"/>
-        <phase duration="37" state="gGGGggrrrrrrgGGGggrrrrrrrrGGrrGG" minDur="5" maxDur="50"/>
+        <phase duration="37" state="gGGGggrrrrrrgGGGggrrrrrrrrGGrrGG"/>
         <phase duration="5"  state="gGGGggrrrrrrgGGGggrrrrrrrrrrrrrr"/>
         <phase duration="3"  state="yyyyyyrrrrrryyyyyyrrrrrrrrrrrrrr"/>
     </tlLogic>

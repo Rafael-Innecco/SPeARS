@@ -80,10 +80,13 @@ class BaseTrafficController(ABC):
     @classmethod
     @abstractmethod
     def from_config(
-        cls, topology: IntersectionTopology, config: dict
+        cls, topology: IntersectionTopology, seed: int, config: dict
     ) -> "BaseTrafficController":
         """Parse config dict and instantiate this controller type."""
         ...
+
+    def get_error_rates(self) -> dict:
+        return {"decFAR": 0, "decFRR": 0, "clsFAR": 0, "clsFRR": 0}
 
 
 # Never changes the duration of the phases
@@ -94,7 +97,7 @@ class DummyTrafficController(BaseTrafficController):
 
     @classmethod
     def from_config(
-        cls, topology: IntersectionTopology, config: dict
+        cls, topology: IntersectionTopology, seed: int, config: dict
     ) -> "DummyTrafficController":
         return cls(topology)
 
@@ -114,14 +117,17 @@ class IncreaseNextController(BaseTrafficController):
         topology: IntersectionTopology,
         detectionProb: ModelFailRate,
         classificationProb: ModelFailRate,
+        seed: int,
     ) -> None:
         self.detectionProb = detectionProb
         self.classificationProb = classificationProb
+        self.detectionRng = random.Random(seed)
+        self.classificationRng = random.Random(seed + 1)
         super().__init__(topology)
 
     @classmethod
     def from_config(
-        cls, topology: IntersectionTopology, config: dict
+        cls, topology: IntersectionTopology, seed: int, config: dict
     ) -> "IncreaseNextController":
         detection_prob = ModelFailRate(
             far=config.get("detection_far", 0.5), frr=config.get("detection_frr", 0.5)
@@ -130,21 +136,20 @@ class IncreaseNextController(BaseTrafficController):
             far=config.get("classification_far", 0.5),
             frr=config.get("classification_frr", 0.5),
         )
-        return cls(topology, detection_prob, classification_prob)
+        return cls(topology, detection_prob, classification_prob, seed)
 
     def _warp_demand(self, demand: dict[str, int]):
         adjusted_demand = {"regular": 0, "elderly": 0, "mobility_aid": 0}
 
         # do this correctly
-        random.seed(42)
 
         for i in range(demand["regular"]):
-            detection_roll = random.random()
+            detection_roll = self.detectionRng.random()
             if detection_roll < self.detectionProb.far:
                 adjusted_demand["mobility_aid"] += 1
                 continue
 
-            classification_roll = random.random()
+            classification_roll = self.classificationRng.random()
             if classification_roll < self.detectionProb.far:
                 adjusted_demand["elderly"] += 1
                 continue
@@ -152,12 +157,12 @@ class IncreaseNextController(BaseTrafficController):
             adjusted_demand["regular"] += 1
 
         for i in range(demand["elderly"]):
-            detection_roll = random.random()
+            detection_roll = self.detectionRng.random()
             if detection_roll < self.detectionProb.far:
                 adjusted_demand["mobility_aid"] += 1
                 continue
 
-            classification_roll = random.random()
+            classification_roll = self.classificationRng.random()
             if classification_roll < self.detectionProb.frr:
                 adjusted_demand["regular"] += 1
                 continue
@@ -165,12 +170,12 @@ class IncreaseNextController(BaseTrafficController):
             adjusted_demand["elderly"] += 1
 
         for i in range(demand["mobility_aid"]):
-            detection_roll = random.random()
+            detection_roll = self.detectionRng.random()
             if detection_roll > self.detectionProb.frr:
                 adjusted_demand["mobility_aid"] += 1
                 continue
 
-            classification_roll = random.random()
+            classification_roll = self.classificationRng.random()
             if classification_roll < self.detectionProb.far:
                 adjusted_demand["elderly"] += 1
                 continue
@@ -203,6 +208,14 @@ class IncreaseNextController(BaseTrafficController):
 
         return ControllerDecision(False, None, {})
 
+    def get_error_rates(self) -> dict:
+        return {
+            "decFAR": self.detectionProb.far,
+            "decFRR": self.detectionProb.frr,
+            "clsFAR": self.classificationProb.far,
+            "clsFRR": self.classificationProb.frr,
+        }
+
 
 # Registry: maps config type names to controller classes
 CONTROLLER_REGISTRY: dict[str, type[BaseTrafficController]] = {
@@ -218,8 +231,8 @@ def load_controller_config(config_path: str) -> dict:
 
 
 def build_controller_from_config(
-    topology: IntersectionTopology, config_path: str
-) -> BaseTrafficController:
+    topology: IntersectionTopology, seed: int, config_path: str
+) -> tuple[BaseTrafficController, str]:
     """Factory: read config file, validate type, instantiate controller."""
     config = load_controller_config(config_path)
 
@@ -233,7 +246,5 @@ def build_controller_from_config(
             f"Unknown controller type '{controller_type}'. " f"Available: {available}"
         )
 
-    print(f"\033[32mCreating {controller_type}\033[0m")
-
     controller_class = CONTROLLER_REGISTRY[controller_type]
-    return controller_class.from_config(topology, config)
+    return controller_class.from_config(topology, seed, config), controller_type

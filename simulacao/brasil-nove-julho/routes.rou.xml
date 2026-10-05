@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-09-30 20:33:58.394302 by Eclipse SUMO runner.py v1.27.1.post664
+<!-- generated on 2026-10-05 20:51:19.703421 by Eclipse SUMO runner.py v1.27.1.post664
 <configuration>
     <net-file value="osm.net.xml"/>
     <additional-files value="custom_types.xml"/>
@@ -14,7 +14,7 @@
 </configuration>
 -->
 
-<!-- generated on 2026-09-30T20:33:58.381585-03:00 by Eclipse SUMO duarouter v1_27_1+0664-a8633c4e618
+<!-- generated on 2026-10-05T20:51:19.689905-03:00 by Eclipse SUMO duarouter v1_27_1+0664-a8633c4e618
 <duarouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/duarouterConfiguration.xsd">
 
     <input>
@@ -42,7 +42,7 @@
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <vType id="mobility_aid" maxSpeed="5.22" desiredMaxSpeed="0.69" vClass="pedestrian" color="red"/>
+    <vType id="mobility_aid" maxSpeed="3.68" desiredMaxSpeed="0.43" vClass="pedestrian" color="red"/>
     <person id="mPed0" type="mobility_aid" depart="4.00" departPos="random">
         <walk edges="427018829#2 -27660281 -636342225 27639566 760078425#0 407755669#0" arrivalPos="227.43"/>
     </person>

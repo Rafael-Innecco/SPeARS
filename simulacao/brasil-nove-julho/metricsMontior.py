@@ -51,6 +51,17 @@ class MetricsMonitor:
         self.active = {}  # (pid, edge) -> entry record
         self.records = []  # finished crossings
 
+        # vehicles exit through the to_lane edges of the vehicle movements
+        self.veh_exit_edges = {
+            traci.lane.getEdgeID(m.to_lane)
+            for m in movements
+            if m.movement_type == MovementType.VEHICLE
+        }
+        self.veh_passed = set()  # vids that have cleared the intersection
+        self.ped_crossed = 0  # completed crossings (all pedestrian types)
+        self.t_start = traci.simulation.getTime()
+        self.tp_series = []  # (t, cumulative_vehicles, cumulative_crossings)
+
     def _track_waiting(self, now):
         n_v = n_p = 0
         for lane in self.veh_lanes:
@@ -72,9 +83,18 @@ class MetricsMonitor:
 
         self.series.append((now, n_v, n_p))
 
+    def _track_throughput(self, now):
+        for edge in self.veh_exit_edges:
+            for vid in traci.edge.getLastStepVehicleIDs(edge):
+                # only count vehicles that actually came through our incoming lanes
+                if vid in self.veh_wait and vid not in self.veh_passed:
+                    self.veh_passed.add(vid)
+        self.tp_series.append((now, len(self.veh_passed), self.ped_crossed))
+
     def step(self):
         now = traci.simulation.getTime()
         self._track_waiting(now)
+        self._track_throughput(now)
         state_str = traci.trafficlight.getRedYellowGreenState(self.tls_id)
         next_switch = traci.trafficlight.getNextSwitch(self.tls_id)
 
@@ -102,6 +122,7 @@ class MetricsMonitor:
                 if rec:
                     rec["t_exit"] = now
                     self.records.append(rec)
+                    self.ped_crossed += 1
 
             self.prev[edge] = on
 
@@ -123,6 +144,13 @@ class MetricsMonitor:
         mean_p = tp / max(len(self.ped_wait), 1)
 
         return mean_v, mean_p
+
+    def get_throughputs(self):
+        duration_h = max(traci.simulation.getTime() - self.t_start, 1e-9) / 3600
+        nv, npd = len(self.veh_passed), self.ped_crossed
+        vtp = nv / duration_h
+        ptp = npd / duration_h
+        return vtp, ptp
 
     def report(self):
         by_type = defaultdict(lambda: [0, 0])  # type -> [total, stranded]
@@ -148,3 +176,10 @@ class MetricsMonitor:
             print(
                 f"Pedestrians {t:14s} total {sum(ws):8.1f}s  mean {sum(ws)/len(ws):.1f}s  n={len(ws)}"
             )
+
+        duration_h = max(traci.simulation.getTime() - self.t_start, 1e-9) / 3600
+        nv, npd = len(self.veh_passed), self.ped_crossed
+        print(
+            f"Throughput  vehicles: {nv} ({nv/duration_h:.0f}/h)   "
+            f"pedestrians: {npd} crossings ({npd/duration_h:.0f}/h)"
+        )

@@ -19,11 +19,20 @@ class SumoControllerBridge:
     # Class that handles the connection between the sumo simulation and the traffic controller
 
     def __init__(
-        self, tls_id: str, controller: BaseTrafficController, ped_types: list[str]
+        self,
+        tls_id: str,
+        controller: BaseTrafficController,
+        ped_types: list[str],
+        override_ttl_steps: int = 5,
     ) -> None:
         self.tls_id = tls_id
         self.controller = controller
         self._overrides: dict[int, float] = {}  # phase.index -> pending duration
+        self._override_stamp: dict[int, int] = (
+            {}
+        )  # phase.index -> step it was last requested
+        self._step_count = 0
+        self._ttl = override_ttl_steps
         self._last_phase: int | None = None
         self._phases: list[Phase] = []
         self._ped_types = ped_types
@@ -111,9 +120,19 @@ class SumoControllerBridge:
             traci.trafficlight.setPhaseDuration(
                 self.tls_id, self._overrides.pop(current)
             )
+            self._override_stamp.pop(current, None)
             self.counter += 1
 
         self._last_phase = current
+
+        # expire overrides that haven't been re-requested within the last n steps
+        for idx in [
+            i
+            for i, t in self._override_stamp.items()
+            if self._step_count - t > self._ttl
+        ]:
+            self._overrides.pop(idx, None)
+            self._override_stamp.pop(idx)
 
         state = self._build_state(current)
         decision = self.controller.decide(state)
@@ -123,7 +142,10 @@ class SumoControllerBridge:
                 self.tls_id, decision.current_phase_duration
             )
 
-        self._overrides.update(decision.scheduled_durations)
+        # (re)stamp every override the controller requested this tick
+        for idx, dur in decision.scheduled_durations.items():
+            self._overrides[idx] = dur
+            self._override_stamp[idx] = self._step_count
 
         if decision.advance:
             next_index = (current + 1) % len(state.phases)

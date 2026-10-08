@@ -1,0 +1,10 @@
+49.004736815279244
+ Retrying in 1 seconds
+regular        crossed on green:   62  caught by red:    2  (3.2%)
+elderly        crossed on green:   10  caught by red:    0  (0.0%)
+mobility_aid   crossed on green:   10  caught by red:    3  (30.0%)
+Vehicles:    total wait   2181.0s over 81 vehicles (mean 26.9s)
+Pedestrians regular        total   1520.0s  mean 58.5s  n=26
+Pedestrians elderly        total    159.0s  mean 39.8s  n=4
+Pedestrians mobility_aid   total    285.0s  mean 71.2s  n=4
+increase_next,42,0.1,0.1,0.2,0.1,26.925925925925927,57.76470588235294,2,0,3,104

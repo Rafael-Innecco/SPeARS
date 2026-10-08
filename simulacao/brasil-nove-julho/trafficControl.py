@@ -3,6 +3,7 @@ from enum import Enum
 from abc import ABC, abstractmethod
 import random
 import yaml
+import math
 
 
 class MovementType(Enum):
@@ -150,7 +151,7 @@ class IncreaseNextController(BaseTrafficController):
                 continue
 
             classification_roll = self.classificationRng.random()
-            if classification_roll < self.detectionProb.far:
+            if classification_roll < self.classificationProb.far:
                 adjusted_demand["elderly"] += 1
                 continue
 
@@ -163,7 +164,7 @@ class IncreaseNextController(BaseTrafficController):
                 continue
 
             classification_roll = self.classificationRng.random()
-            if classification_roll < self.detectionProb.frr:
+            if classification_roll < self.classificationProb.frr:
                 adjusted_demand["regular"] += 1
                 continue
 
@@ -176,7 +177,7 @@ class IncreaseNextController(BaseTrafficController):
                 continue
 
             classification_roll = self.classificationRng.random()
-            if classification_roll < self.detectionProb.far:
+            if classification_roll < self.classificationProb.far:
                 adjusted_demand["elderly"] += 1
                 continue
 
@@ -189,6 +190,8 @@ class IncreaseNextController(BaseTrafficController):
         current_phase = state.phases[state.active_phase]
         next_phase = state.phases[(state.active_phase + 1) % num_phases]
 
+        current_override = state.pending_overrides.get(next_phase.index, 0)
+        next_override = {}
         for i in state.demand:
             if not (i in next_phase.movements):
                 continue
@@ -200,13 +203,21 @@ class IncreaseNextController(BaseTrafficController):
                     if ptype == "regular":
                         continue
 
-                    next_override = {
-                        next_phase.index: next_phase.default_duration * 1.5
-                    }
+                    if ptype == "elderly":
+                        current_override = max(
+                            next_phase.default_duration * (1.39 / 0.8),
+                            current_override,
+                        )
+                        next_override = {next_phase.index: current_override}
+                        continue
+
+                    current_override = next_phase.default_duration * (1.39 / 0.43)
+
+                    next_override = {next_phase.index: current_override}
 
                     return ControllerDecision(False, None, next_override)
 
-        return ControllerDecision(False, None, {})
+        return ControllerDecision(False, None, next_override)
 
     def get_error_rates(self) -> dict:
         return {

@@ -57,16 +57,51 @@ from metricsMontior import MetricsMonitor
 
 TLSID = "cluster_1550389888_1550389890_28800609_28800741"
 
+DURATION = 7200
+
+# 31340 viagens / dia => periodo = (24*60*60) / 31340 ≃ 2.757 => Multiply by 4 to account for neighborhood traffic in other intersections
+BASE_PERIOD = 11.028
+
+TOTAL_AGE = 9249
+ELDER_MOD = 2601
+
+MOTOR_MOD = 27369
+PED_MOD = 3062
+
+REG_PED_PERIOD = BASE_PERIOD / (
+    (PED_MOD / (PED_MOD + MOTOR_MOD)) * (1 - (ELDER_MOD / TOTAL_AGE))
+)
+ELD_PED_PERIOD = BASE_PERIOD / (
+    (PED_MOD / (PED_MOD + MOTOR_MOD)) * (ELDER_MOD / TOTAL_AGE)
+)
+MBA_PED_PERIOD = BASE_PERIOD / (
+    (PED_MOD / (PED_MOD + MOTOR_MOD)) * (ELDER_MOD / TOTAL_AGE)
+)
+CAR_PERIOD = BASE_PERIOD * (PED_MOD + MOTOR_MOD) / MOTOR_MOD
+# CAR_PERIOD = BASE_PERIOD
+
 XML_FOLDER = ""
 PEDESTRIAN_TYPES_FILE = "custom_types.xml"
 PEDESTRIAN_TYPES_INFO = {
-    "regular": {"routes-file": "regular.pedestrians.trip.xml", "prefix": "ped"},
-    "elderly": {"routes-file": "elderly.pedestrians.trip.xml", "prefix": "ePed"},
+    "regular": {
+        "routes-file": "regular.pedestrians.trip.xml",
+        "prefix": "ped",
+        "period": REG_PED_PERIOD,
+        # "period": BASE_PERIOD,
+    },
+    "elderly": {
+        "routes-file": "elderly.pedestrians.trip.xml",
+        "prefix": "ePed",
+        "period": ELD_PED_PERIOD,
+    },
     "mobility_aid": {
         "routes-file": "mobility_aid.pedestrians.trip.xml",
         "prefix": "mPed",
+        "period": MBA_PED_PERIOD,
     },
 }
+
+PASSENGER_TRIPS_FILE = "passenger.trips.xml"
 
 SUMO_OUTPUT_FILE = "stats.xml"
 
@@ -186,7 +221,7 @@ def run():
         TLSID, args.controller_config
     )
     controller_bridge = SumoControllerBridge(
-        TLSID, controller, [key for key in PEDESTRIAN_TYPES_INFO]
+        TLSID, controller, [key for key in PEDESTRIAN_TYPES_INFO], 5
     )
     monitor = MetricsMonitor(TLSID, controller.topology.movements)
 
@@ -198,9 +233,12 @@ def run():
         controller_bridge.step()
         monitor.step()
 
+    monitor.report()
+
+    vehicle_tpt, ped_tpt = monitor.get_throughputs()
+
     traci.close()
 
-    # monitor.report()
     error_rates = controller.get_error_rates()
 
     pedestrian_faults = monitor.get_ped_faults()
@@ -210,9 +248,9 @@ def run():
 
     vehicle_wait, ped_wait = monitor.get_waiting_times()
 
-    # Reports: controllerType,decFAR,decFRR,clsFAR,clsFRR,vehicleWait,pedestrianWait,regPedFaults,eldPedFaults,mbaPedFaults,contActiv,seed
+    # Reports: controllerType,seed,decFAR,decFRR,clsFAR,clsFRR,vehicleWait,pedestrianWait,vehicleThroughput,pedestrianThroughput,regPedFaults,eldPedFaults,mbaPedFaults,contActiv
     print(
-        f"{controller_type},{error_rates["decFAR"]},{error_rates["decFRR"]},{error_rates["clsFAR"]},{error_rates["decFAR"]},{vehicle_wait},{ped_wait},{regPedFaults},{eldPedFaults},{mbaPedFaults},{controller_bridge.counter},{args.seed}"
+        f"{controller_type},{args.seed},{error_rates["decFAR"]},{error_rates["decFRR"]},{error_rates["clsFAR"]},{error_rates["clsFRR"]},{vehicle_wait},{ped_wait},{vehicle_tpt},{ped_tpt},{regPedFaults},{eldPedFaults},{mbaPedFaults},{controller_bridge.counter}"
     )
 
     sys.stdout.flush()
@@ -242,11 +280,14 @@ def get_options():
     return args
 
 
-def generate_trips(type, file, prefix, seed=42):
+def generate_trips(type, file, prefix, period, seed=42):
     # generate the pedestrians for this simulation
+    print(f"Generating trips for {type} with period {period}")
     randomTrips.main(
         randomTrips.get_options(
             [
+                "-e",
+                DURATION,
                 "--net-file",
                 net,
                 "--output-trip-file",
@@ -266,7 +307,38 @@ def generate_trips(type, file, prefix, seed=42):
                 "--binomial",
                 "4",
                 "--period",
-                "35",
+                period,
+                "--fringe-factor",
+                "max",
+            ]
+        )
+    )
+
+
+def generate_car_trips(file, seed=42):
+    # generate the pedestrians for this simulation
+    randomTrips.main(
+        randomTrips.get_options(
+            [
+                "-e",
+                DURATION,
+                "--net-file",
+                net,
+                "--output-trip-file",
+                file,
+                "--seed",
+                f"{seed}",  # make runs reproducible
+                # prevent trips that start and end on the same edge
+                "--min-distance",
+                "1",
+                "--trip-attributes",
+                f'departPos="random" arrivalPos="random" ',
+                "--binomial",
+                "4",
+                "--period",
+                CAR_PERIOD,
+                "--fringe-factor",
+                "max",
             ]
         )
     )
@@ -289,7 +361,10 @@ if __name__ == "__main__":
     for ped_type, info in PEDESTRIAN_TYPES_INFO.items():
         out_file = info["routes-file"]
         prefix = info["prefix"]
-        generate_trips(ped_type, out_file, prefix, args.seed)
+        period = info["period"]
+        generate_trips(ped_type, out_file, prefix, period, args.seed)
+
+    generate_car_trips(PASSENGER_TRIPS_FILE, args.seed)
 
     # this is the normal way of using traci. sumo is started as a
     # subprocess and then the python script connects and runs

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-10-05T20:51:20.805466-03:00 by Eclipse SUMO sumo v1_27_1+0664-a8633c4e618
+<!-- generated on 2026-10-07T19:17:18.655361-03:00 by Eclipse SUMO sumo v1_27_1+0664-a8633c4e618
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
         <net-file value="osm.net.xml"/>
-        <route-files value="osm.passenger.trips.xml,elderly.pedestrians.trip.xml,regular.pedestrians.trip.xml,mobility_aid.pedestrians.trip.xml"/>
+        <route-files value="passenger.trips.xml,elderly.pedestrians.trip.xml,regular.pedestrians.trip.xml,mobility_aid.pedestrians.trip.xml"/>
         <additional-files value="output.add.xml,custom_types.xml"/>
     </input>
 
@@ -31,7 +31,7 @@
     </report>
 
     <traci_server>
-        <remote-port value="34033"/>
+        <remote-port value="41801"/>
     </traci_server>
 
     <gui_only>
@@ -39,3 +39,17 @@
     </gui_only>
 
 </sumoConfiguration>
+-->
+
+<statistics xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/statistic_file.xsd">
+    <performance clockBegin="1791411438.66" clockEnd="1791411612.05" clockDuration="173.39" traciDuration="165.36" realTimeFactor="64.79" vehicleUpdatesPerSecond="1317.46" personUpdatesPerSecond="5197.48" begin="0.00" end="11233.00" duration="11233.00"/>
+    <vehicles loaded="2382" inserted="2382" running="0" waiting="0"/>
+    <teleports total="0" jam="0" yield="0" wrongLane="0"/>
+    <safety collisions="0" emergencyStops="0" emergencyBraking="0"/>
+    <persons loaded="548" running="0" jammed="0"/>
+    <personTeleports total="0" abortWait="0" wrongDest="0"/>
+    <vehicleTripStatistics count="2382" routeLength="662.71" speed="8.25" duration="95.90" waitingTime="29.51" timeLoss="45.14" departDelay="0.06" departDelayWaiting="-1.00" totalTravelTime="228431.00" totalDepartDelay="148.00"/>
+    <pedestrianStatistics number="548" routeLength="789.80" duration="1644.48" timeLoss="210.63"/>
+    <rideStatistics number="0"/>
+    <transportStatistics number="0"/>
+</statistics>

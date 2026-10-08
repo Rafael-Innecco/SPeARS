@@ -111,17 +111,19 @@ def run_batch(
     # CSV header (matches the output from runner.py)
     csv_header = [
         "controllerType",
+        "seed",
         "decFAR",
         "decFRR",
         "clsFAR",
         "clsFRR",
         "vehicleWait",
         "pedestrianWait",
+        "vehicleThroughput",
+        "pedestrianThroughput",
         "regPedFaults",
         "eldPedFaults",
         "mbaPedFaults",
         "contActiv",
-        "seed",
     ]
 
     total_runs = (

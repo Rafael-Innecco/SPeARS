@@ -45,7 +45,7 @@ def create_controller_config(
     return config_file
 
 
-def run_simulation(seed: int, config_path: str) -> str:
+def run_simulation(seed: int, ttl: int, config_path: str) -> str:
     """
     Run a single simulation with the given seed and controller config.
     Returns the output line from runner.py (CSV formatted).
@@ -60,6 +60,8 @@ def run_simulation(seed: int, config_path: str) -> str:
                 config_path,
                 "--seed",
                 str(seed),
+                "--ttl",
+                str(ttl),
             ],
             capture_output=True,
             text=True,
@@ -95,6 +97,7 @@ def run_simulation(seed: int, config_path: str) -> str:
 
 def run_batch(
     seeds: list[int],
+    ttls: list[int],
     controller_types: list[str],
     detection_far_values: list[float],
     detection_frr_values: list[float],
@@ -112,6 +115,7 @@ def run_batch(
     csv_header = [
         "controllerType",
         "seed",
+        "ttl",
         "decFAR",
         "decFRR",
         "clsFAR",
@@ -128,6 +132,7 @@ def run_batch(
 
     total_runs = (
         len(seeds)
+        * len(ttls)
         * len(controller_types)
         * len(detection_far_values)
         * len(detection_frr_values)
@@ -153,6 +158,7 @@ def run_batch(
             classification_far_values,
             classification_frr_values,
             seeds,
+            ttls,
         )
 
         for (
@@ -162,12 +168,13 @@ def run_batch(
             cls_far,
             cls_frr,
             seed,
+            ttl,
         ) in param_combinations:
             run_count += 1
             print(
                 f"[{run_count}/{total_runs}] Running: {controller_type} "
                 f"(det_far={det_far}, det_frr={det_frr}, cls_far={cls_far}, cls_frr={cls_frr}) "
-                f"seed={seed}...",
+                f"seed={seed} ttl={ttl}...",
                 end=" ",
                 flush=True,
             )
@@ -178,7 +185,7 @@ def run_batch(
             )
 
             # Run simulation
-            output_line = run_simulation(seed, config_path)
+            output_line = run_simulation(seed, ttl, config_path)
 
             if output_line:
                 # Parse the output and write to CSV
@@ -208,6 +215,8 @@ def get_options():
         default=[42, 123, 456],
         help="List of seeds to run (default: 42 123 456)",
     )
+
+    parser.add_argument("--ttls", type=int, nargs="+", default=[5])
 
     # Controller options
     parser.add_argument(
@@ -267,6 +276,7 @@ if __name__ == "__main__":
 
     run_batch(
         seeds=args.seeds,
+        ttls=args.ttls,
         controller_types=args.controller_types,
         detection_far_values=args.detection_far,
         detection_frr_values=args.detection_frr,

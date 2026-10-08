@@ -59,25 +59,36 @@ TLSID = "cluster_1550389888_1550389890_28800609_28800741"
 
 DURATION = 7200
 
-# 31340 viagens / dia => periodo = (24*60*60) / 31340 ≃ 2.757 => Multiply by 4 to account for neighborhood traffic in other intersections
-BASE_PERIOD = 11.028
+# 31340 viagens / dia => periodo = (24*60*60) / 31340 ≃ 2.757
+BASE_PERIOD = 2.757
 
-TOTAL_AGE = 9249
-ELDER_MOD = 2601
+TOTAL_BY_AGE = 9249
+TOTAL_OVER_60 = 2601
 
-MOTOR_MOD = 27369
-PED_MOD = 3062
+TOTAL_INDIVIDUAL_MOTORIZED = 27369
+TOTAL_PEDESTRIAN = 3062
 
-REG_PED_PERIOD = BASE_PERIOD / (
-    (PED_MOD / (PED_MOD + MOTOR_MOD)) * (1 - (ELDER_MOD / TOTAL_AGE))
+
+# Indicates the proportion of trips that should by taken by cars
+CAR_MULTIPLIER = TOTAL_INDIVIDUAL_MOTORIZED / (
+    TOTAL_PEDESTRIAN + TOTAL_INDIVIDUAL_MOTORIZED
 )
-ELD_PED_PERIOD = BASE_PERIOD / (
-    (PED_MOD / (PED_MOD + MOTOR_MOD)) * (ELDER_MOD / TOTAL_AGE)
+
+PEDESTRIAN_MULTIPLIER = TOTAL_PEDESTRIAN / (
+    TOTAL_PEDESTRIAN + TOTAL_INDIVIDUAL_MOTORIZED
 )
-MBA_PED_PERIOD = BASE_PERIOD / (
-    (PED_MOD / (PED_MOD + MOTOR_MOD)) * (ELDER_MOD / TOTAL_AGE)
-)
-CAR_PERIOD = BASE_PERIOD * (PED_MOD + MOTOR_MOD) / MOTOR_MOD
+
+# Data for São Paulo, taken from https://www.ibge.gov.br/estatisticas/sociais/populacao/34889-pessoas-com-deficiencia-e-as-desigualdades-sociais-no-brasil.html
+MOBILITY_AID_MULTIPLIER = 0.063
+
+ELDERLY_MULTIPLIER = (1 - MOBILITY_AID_MULTIPLIER) * (TOTAL_OVER_60 / TOTAL_BY_AGE)
+REGULAR_MULTIPLIER = (1 - MOBILITY_AID_MULTIPLIER) * (1 - TOTAL_OVER_60 / TOTAL_BY_AGE)
+
+# Since smaller period = more trips, divide the base period by the multipliers
+REG_PED_PERIOD = BASE_PERIOD / (REGULAR_MULTIPLIER * PEDESTRIAN_MULTIPLIER)
+ELD_PED_PERIOD = BASE_PERIOD / (ELDERLY_MULTIPLIER * PEDESTRIAN_MULTIPLIER)
+MBA_PED_PERIOD = BASE_PERIOD / (MOBILITY_AID_MULTIPLIER * PEDESTRIAN_MULTIPLIER)
+CAR_PERIOD = BASE_PERIOD / CAR_MULTIPLIER
 # CAR_PERIOD = BASE_PERIOD
 
 XML_FOLDER = ""
@@ -221,7 +232,7 @@ def run():
         TLSID, args.controller_config
     )
     controller_bridge = SumoControllerBridge(
-        TLSID, controller, [key for key in PEDESTRIAN_TYPES_INFO], 5
+        TLSID, controller, [key for key in PEDESTRIAN_TYPES_INFO], args.ttl
     )
     monitor = MetricsMonitor(TLSID, controller.topology.movements)
 
@@ -239,18 +250,20 @@ def run():
 
     traci.close()
 
+    print(controller_bridge._expire_count)
+
     error_rates = controller.get_error_rates()
 
     pedestrian_faults = monitor.get_ped_faults()
-    regPedFaults = pedestrian_faults["regular"][1]
-    eldPedFaults = pedestrian_faults["elderly"][1]
-    mbaPedFaults = pedestrian_faults["mobility_aid"][1]
+    regPedFaults = pedestrian_faults["regular"]
+    eldPedFaults = pedestrian_faults["elderly"]
+    mbaPedFaults = pedestrian_faults["mobility_aid"]
 
     vehicle_wait, ped_wait = monitor.get_waiting_times()
 
-    # Reports: controllerType,seed,decFAR,decFRR,clsFAR,clsFRR,vehicleWait,pedestrianWait,vehicleThroughput,pedestrianThroughput,regPedFaults,eldPedFaults,mbaPedFaults,contActiv
+    # Reports: controllerType,seed,ttl,decFAR,decFRR,clsFAR,clsFRR,vehicleWait,pedestrianWait,vehicleThroughput,pedestrianThroughput,regPedFaults,eldPedFaults,mbaPedFaults,regPedTotal,eldPedTotal,mbaPedTotal,contActiv
     print(
-        f"{controller_type},{args.seed},{error_rates["decFAR"]},{error_rates["decFRR"]},{error_rates["clsFAR"]},{error_rates["clsFRR"]},{vehicle_wait},{ped_wait},{vehicle_tpt},{ped_tpt},{regPedFaults},{eldPedFaults},{mbaPedFaults},{controller_bridge.counter}"
+        f"{controller_type},{args.seed},{args.ttl},{error_rates["decFAR"]},{error_rates["decFRR"]},{error_rates["clsFAR"]},{error_rates["clsFRR"]},{vehicle_wait},{ped_wait},{vehicle_tpt},{ped_tpt},{regPedFaults[1]},{eldPedFaults[1]},{mbaPedFaults[1]},{regPedFaults[0]},{eldPedFaults[0]},{mbaPedFaults[0]},{controller_bridge.counter}"
     )
 
     sys.stdout.flush()
@@ -275,6 +288,12 @@ def get_options():
         type=int,
         default=42,
         help="simulation seed",
+    )
+    optParser.add_argument(
+        "--ttl",
+        type=int,
+        default=0,
+        help="steps before a override is discarded",
     )
     args = optParser.parse_args()
     return args

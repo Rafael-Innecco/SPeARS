@@ -2,4 +2,4 @@ classification_far: 0.0
 classification_frr: 0.0
 detection_far: 0.0
 detection_frr: 0.0
-type: dummy
+type: increase_next

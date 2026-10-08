@@ -37,6 +37,8 @@ class SumoControllerBridge:
         self._phases: list[Phase] = []
         self._ped_types = ped_types
 
+        self._expire_count = 0
+
         self._init_phases()
 
         # counts number of times a phase duration was altered
@@ -133,6 +135,7 @@ class SumoControllerBridge:
         ]:
             self._overrides.pop(idx, None)
             self._override_stamp.pop(idx)
+            self._expire_count += 1
 
         state = self._build_state(current)
         decision = self.controller.decide(state)

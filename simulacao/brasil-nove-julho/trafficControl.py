@@ -103,6 +103,24 @@ class DummyTrafficController(BaseTrafficController):
         return cls(topology)
 
 
+# Never changes the duration of the phases
+class AlwaysTrafficController(BaseTrafficController):
+    def decide(self, state: IntersectionState) -> ControllerDecision:
+        num_phases = len(state.phases)
+        current_phase = state.phases[state.active_phase]
+        next_phase = state.phases[(state.active_phase + 1) % num_phases]
+        override = next_phase.default_duration * (1.39 / 0.43)
+        next_override = {next_phase.index: override}
+
+        return ControllerDecision(False, None, next_override)
+
+    @classmethod
+    def from_config(
+        cls, topology: IntersectionTopology, seed: int, config: dict
+    ) -> "AlwaysTrafficController":
+        return cls(topology)
+
+
 @dataclass
 class ModelFailRate:
     far: float
@@ -232,6 +250,7 @@ class IncreaseNextController(BaseTrafficController):
 CONTROLLER_REGISTRY: dict[str, type[BaseTrafficController]] = {
     "dummy": DummyTrafficController,
     "increase_next": IncreaseNextController,
+    "always": AlwaysTrafficController,
 }
 
 

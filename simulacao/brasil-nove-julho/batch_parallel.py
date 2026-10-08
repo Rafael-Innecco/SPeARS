@@ -102,7 +102,7 @@ def run_simulation_in_worker(
 ) -> tuple[int, str | None, str]:
     """
     Run a single simulation in the worker's directory.
-    Returns: (seed, output_line, status_message)
+    Returns: (seed,  output_line, status_message)
     """
     try:
         result = subprocess.run(
@@ -256,6 +256,7 @@ def run_batch(
     csv_header = [
         "controllerType",
         "seed",
+        "ttl",
         "decFAR",
         "decFRR",
         "clsFAR",

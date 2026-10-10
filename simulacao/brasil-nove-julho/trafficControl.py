@@ -1,9 +1,14 @@
 from dataclasses import dataclass, field
 from enum import Enum
 from abc import ABC, abstractmethod
+from os import wait
 import random
 import yaml
 import math
+
+REGULAR_PEDESTRIAN_SPEED = 1.2
+ELDERLY_PEDESTRIAN_SPEED = 0.8
+MOBILITY_AID_PEDESTRIAN_SPEED = 0.43
 
 
 class MovementType(Enum):
@@ -109,7 +114,9 @@ class AlwaysTrafficController(BaseTrafficController):
         num_phases = len(state.phases)
         current_phase = state.phases[state.active_phase]
         next_phase = state.phases[(state.active_phase + 1) % num_phases]
-        override = next_phase.default_duration * (1.39 / 0.43)
+        override = next_phase.default_duration * (
+            REGULAR_PEDESTRIAN_SPEED / MOBILITY_AID_PEDESTRIAN_SPEED
+        )
         next_override = {next_phase.index: override}
 
         return ControllerDecision(False, None, next_override)
@@ -223,13 +230,16 @@ class IncreaseNextController(BaseTrafficController):
 
                     if ptype == "elderly":
                         current_override = max(
-                            next_phase.default_duration * (1.39 / 0.8),
+                            next_phase.default_duration
+                            * (REGULAR_PEDESTRIAN_SPEED / ELDERLY_PEDESTRIAN_SPEED),
                             current_override,
                         )
                         next_override = {next_phase.index: current_override}
                         continue
 
-                    current_override = next_phase.default_duration * (1.39 / 0.43)
+                    current_override = next_phase.default_duration * (
+                        REGULAR_PEDESTRIAN_SPEED / MOBILITY_AID_PEDESTRIAN_SPEED
+                    )
 
                     next_override = {next_phase.index: current_override}
 

@@ -1,0 +1,5 @@
+classification_far: 0.2
+classification_frr: 0.2
+detection_far: 0.2
+detection_frr: 0.2
+type: increase_next

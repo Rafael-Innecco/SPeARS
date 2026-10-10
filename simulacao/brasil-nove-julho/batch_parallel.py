@@ -98,6 +98,7 @@ def create_controller_config(
 def run_simulation_in_worker(
     work_dir: str,
     seed: int,
+    ttl: int,
     config_path: str,
 ) -> tuple[int, str | None, str]:
     """
@@ -114,6 +115,8 @@ def run_simulation_in_worker(
                 config_path,
                 "--seed",
                 str(seed),
+                "--ttl",
+                str(ttl),
             ],
             capture_output=True,
             text=True,
@@ -169,6 +172,7 @@ def worker_process(
                 cls_far,
                 cls_frr,
                 seed,
+                ttl,
             ) = params
 
             run_count += 1
@@ -181,7 +185,7 @@ def worker_process(
 
             # Run simulation
             seed_result, output_line, status_msg = run_simulation_in_worker(
-                work_dir, seed, config_path
+                work_dir, seed, ttl, config_path
             )
 
             # Write result to CSV (thread-safe)
@@ -200,7 +204,7 @@ def worker_process(
                 f"[{global_run_num:4d}/{total_runs}] {controller_type:15s} "
                 f"det({det_far:.2f},{det_frr:.2f}) "
                 f"cls({cls_far:.2f},{cls_frr:.2f}) "
-                f"seed={seed:4d} {status} (worker {worker_id})"
+                f"seed={seed:4d} ttl={ttl:2d} {status} (worker {worker_id})"
             )
 
             # Clean up this config file
@@ -238,6 +242,7 @@ def distribute_tasks_to_workers(
 
 def run_batch(
     seeds: list[int],
+    ttls: list[int],
     controller_types: list[str],
     detection_far_values: list[float],
     detection_frr_values: list[float],
@@ -268,12 +273,16 @@ def run_batch(
         "regPedFaults",
         "eldPedFaults",
         "mbaPedFaults",
+        "regPedTotal",
+        "eldPedTotal",
+        "mbaPedTotal",
         "contActiv",
     ]
 
     # Calculate total runs
     total_runs = (
         len(seeds)
+        * len(ttls)
         * len(controller_types)
         * len(detection_far_values)
         * len(detection_frr_values)
@@ -300,6 +309,7 @@ def run_batch(
             classification_far_values,
             classification_frr_values,
             seeds,
+            ttls,
         )
     )
 
@@ -349,6 +359,14 @@ def get_options():
         nargs="+",
         default=[42, 123, 456],
         help="List of seeds to run (default: 42 123 456)",
+    )
+
+    parser.add_argument(
+        "--ttls",
+        type=int,
+        nargs="+",
+        default=[5],
+        help="List of TTL values to test (default: 5)",
     )
 
     # Controller options
@@ -415,6 +433,7 @@ if __name__ == "__main__":
 
     run_batch(
         seeds=args.seeds,
+        ttls=args.ttls,
         controller_types=args.controller_types,
         detection_far_values=args.detection_far,
         detection_frr_values=args.detection_frr,

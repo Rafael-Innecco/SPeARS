@@ -1,0 +1,444 @@
+#!/usr/bin/python3
+"""
+Batch runner for SUMO traffic simulation with intelligent parallelization.
+Each worker gets its own subdirectory with a copy of all necessary files.
+This allows the same seed to be run with different parameters.
+"""
+
+import os
+import sys
+import csv
+import subprocess
+import argparse
+import yaml
+import shutil
+from pathlib import Path
+from itertools import product
+from concurrent.futures import ProcessPoolExecutor
+from threading import Lock
+
+# Get the directory where this script resides
+THISDIR = os.path.dirname(os.path.abspath(__file__))
+
+# Lock for CSV writes to prevent corruption
+csv_lock = Lock()
+
+
+def setup_worker_directory(worker_id: int) -> str:
+    """
+    Set up a worker's own subdirectory with copies of all necessary files.
+    Returns the path to the worker directory.
+    """
+    worker_dir = os.path.join(THISDIR, f".worker_{worker_id}")
+
+    # Create worker directory
+    os.makedirs(worker_dir, exist_ok=True)
+
+    # Copy all necessary files from THISDIR to worker_dir
+    for filename in os.listdir(THISDIR):
+        src = os.path.join(THISDIR, filename)
+        dst = os.path.join(worker_dir, filename)
+
+        # Skip directories and already-copied files
+        if os.path.isdir(src):
+            continue
+        if os.path.exists(dst):
+            continue
+
+        # Copy simulation files
+        if filename.endswith((".xml", ".py", ".sumocfg", ".net")):
+            try:
+                shutil.copy2(src, dst)
+            except Exception as e:
+                print(f"Warning: Could not copy {filename}: {e}", file=sys.stderr)
+
+    return worker_dir
+
+
+def cleanup_worker_directory(worker_id: int) -> None:
+    """
+    Clean up a worker's subdirectory after all simulations are done.
+    """
+    worker_dir = os.path.join(THISDIR, f".worker_{worker_id}")
+    try:
+        shutil.rmtree(worker_dir)
+    except Exception as e:
+        print(f"Warning: Could not clean up {worker_dir}: {e}", file=sys.stderr)
+
+
+def create_controller_config(
+    controller_type: str,
+    detection_far: float,
+    detection_frr: float,
+    classification_far: float,
+    classification_frr: float,
+    work_dir: str,
+    seed: int,
+    config_filename: str = "controller_batch.yaml",
+) -> str:
+    """
+    Create a controller configuration YAML file with the given error rates.
+    Returns the path to the created config file (in the work_dir).
+    """
+    config = {
+        "type": controller_type,
+        "detection_far": detection_far,
+        "detection_frr": detection_frr,
+        "classification_far": classification_far,
+        "classification_frr": classification_frr,
+    }
+
+    config_file = os.path.join(work_dir, config_filename)
+    with open(config_file, "w") as f:
+        yaml.dump(config, f, default_flow_style=False)
+
+    return config_file
+
+
+def run_simulation_in_worker(
+    work_dir: str,
+    seed: int,
+    ttl: int,
+    config_path: str,
+) -> tuple[int, str | None, str]:
+    """
+    Run a single simulation in the worker's directory.
+    Returns: (seed,  output_line, status_message)
+    """
+    try:
+        result = subprocess.run(
+            [
+                sys.executable,
+                os.path.join(work_dir, "runner.py"),
+                "--nogui",
+                "--controller-config",
+                config_path,
+                "--seed",
+                str(seed),
+                "--ttl",
+                str(ttl),
+            ],
+            capture_output=True,
+            text=True,
+            timeout=600,  # 10 minute timeout
+            cwd=work_dir,
+        )
+
+        if result.returncode != 0:
+            error_output = result.stderr[:150] if result.stderr else "Unknown error"
+            return (seed, None, f"Return code {result.returncode}")
+
+        # Extract the last line of output (the CSV data)
+        output_lines = result.stdout.strip().split("\n")
+        if output_lines and output_lines[-1]:
+            return (seed, output_lines[-1], "success")
+        else:
+            return (seed, None, "No output")
+
+    except subprocess.TimeoutExpired:
+        return (seed, None, "Timeout")
+    except Exception as e:
+        return (seed, None, f"Error: {str(e)[:50]}")
+
+
+def worker_process(
+    worker_id: int,
+    task_queue: list[tuple],
+    output_csv: str,
+    total_runs: int,
+) -> int:
+    """
+    Main worker process. Each worker:
+    1. Sets up its own directory with copied files
+    2. Processes all assigned parameter combinations
+    3. Cleans up before exiting
+
+    Returns number of successful simulations.
+    """
+    # Set up worker directory once
+    work_dir = setup_worker_directory(worker_id)
+
+    success_count = 0
+    run_count = 0
+    global_run_count = 0
+
+    try:
+        for params in task_queue:
+            (
+                global_run_num,
+                controller_type,
+                det_far,
+                det_frr,
+                cls_far,
+                cls_frr,
+                seed,
+                ttl,
+            ) = params
+
+            run_count += 1
+            global_run_count = global_run_num
+
+            # Create config for this run (in worker directory)
+            config_path = create_controller_config(
+                controller_type, det_far, det_frr, cls_far, cls_frr, work_dir, seed
+            )
+
+            # Run simulation
+            seed_result, output_line, status_msg = run_simulation_in_worker(
+                work_dir, seed, ttl, config_path
+            )
+
+            # Write result to CSV (thread-safe)
+            if output_line:
+                with csv_lock:
+                    with open(output_csv, "a", newline="") as csvfile:
+                        writer = csv.writer(csvfile)
+                        values = output_line.split(",")
+                        writer.writerow(values)
+                success_count += 1
+                status = "✓"
+            else:
+                status = "✗"
+
+            print(
+                f"[{global_run_num:4d}/{total_runs}] {controller_type:15s} "
+                f"det({det_far:.2f},{det_frr:.2f}) "
+                f"cls({cls_far:.2f},{cls_frr:.2f}) "
+                f"seed={seed:4d} ttl={ttl:2d} {status} (worker {worker_id})"
+            )
+
+            # Clean up this config file
+            try:
+                os.remove(config_path)
+            except:
+                pass
+
+    finally:
+        # Clean up worker directory
+        cleanup_worker_directory(worker_id)
+
+    return success_count
+
+
+def distribute_tasks_to_workers(
+    param_combinations: list[tuple],
+    num_workers: int,
+) -> list[list[tuple]]:
+    """
+    Distribute parameter combinations across workers.
+    Each worker gets a subset of tasks.
+    Returns a list of task lists, one per worker.
+    """
+    task_lists = [[] for _ in range(num_workers)]
+
+    for i, params in enumerate(param_combinations):
+        worker_id = i % num_workers
+        # Include global run number in the task
+        task_with_num = (i + 1,) + params
+        task_lists[worker_id].append(task_with_num)
+
+    return task_lists
+
+
+def run_batch(
+    seeds: list[int],
+    ttls: list[int],
+    controller_types: list[str],
+    detection_far_values: list[float],
+    detection_frr_values: list[float],
+    classification_far_values: list[float],
+    classification_frr_values: list[float],
+    output_csv: str = "simulation_results.csv",
+    num_workers: int = 4,
+) -> None:
+    """
+    Run a batch of simulations with all combinations of parameters.
+    Distributes work to workers, each with their own directory.
+    """
+    output_path = os.path.join(THISDIR, output_csv)
+
+    # CSV header
+    csv_header = [
+        "controllerType",
+        "seed",
+        "ttl",
+        "decFAR",
+        "decFRR",
+        "clsFAR",
+        "clsFRR",
+        "vehicleWait",
+        "pedestrianWait",
+        "vehicleThroughput",
+        "pedestrianThroughput",
+        "regPedFaults",
+        "eldPedFaults",
+        "mbaPedFaults",
+        "regPedTotal",
+        "eldPedTotal",
+        "mbaPedTotal",
+        "contActiv",
+    ]
+
+    # Calculate total runs
+    total_runs = (
+        len(seeds)
+        * len(ttls)
+        * len(controller_types)
+        * len(detection_far_values)
+        * len(detection_frr_values)
+        * len(classification_far_values)
+        * len(classification_frr_values)
+    )
+
+    print(f"Starting batch run: {total_runs} total simulations")
+    print(f"Using {num_workers} parallel workers")
+    print(f"Results will be written to: {output_path}")
+    print()
+
+    # Initialize CSV file with header
+    with open(output_path, "w", newline="") as csvfile:
+        writer = csv.writer(csvfile)
+        writer.writerow(csv_header)
+
+    # Generate all parameter combinations
+    param_combinations = list(
+        product(
+            controller_types,
+            detection_far_values,
+            detection_frr_values,
+            classification_far_values,
+            classification_frr_values,
+            seeds,
+            ttls,
+        )
+    )
+
+    # Distribute tasks to workers
+    task_lists = distribute_tasks_to_workers(param_combinations, num_workers)
+
+    print(f"Task distribution:")
+    for i, tasks in enumerate(task_lists):
+        print(f"  Worker {i}: {len(tasks)} tasks")
+    print()
+
+    success_count = 0
+
+    # Run workers
+    with ProcessPoolExecutor(max_workers=num_workers) as executor:
+        futures = [
+            executor.submit(
+                worker_process,
+                worker_id,
+                task_lists[worker_id],
+                output_path,
+                total_runs,
+            )
+            for worker_id in range(num_workers)
+        ]
+
+        # Collect results
+        for future in futures:
+            success_count += future.result()
+
+    print()
+    print(f"Batch run complete: {success_count}/{total_runs} successful")
+    print(f"Results saved to: {output_path}")
+
+
+def get_options():
+    """Parse command line arguments."""
+    parser = argparse.ArgumentParser(
+        description="Batch runner for SUMO traffic simulation with smart parallelization. "
+        "Each worker gets its own directory, allowing the same seed to run with different parameters."
+    )
+
+    # Seed options
+    parser.add_argument(
+        "--seeds",
+        type=int,
+        nargs="+",
+        default=[42, 123, 456],
+        help="List of seeds to run (default: 42 123 456)",
+    )
+
+    parser.add_argument(
+        "--ttls",
+        type=int,
+        nargs="+",
+        default=[5],
+        help="List of TTL values to test (default: 5)",
+    )
+
+    # Controller options
+    parser.add_argument(
+        "--controller-types",
+        type=str,
+        nargs="+",
+        default=["dummy"],
+        choices=["dummy", "increase_next"],
+        help="Controller types to test (default: dummy)",
+    )
+
+    # Detection error rates
+    parser.add_argument(
+        "--detection-far",
+        type=float,
+        nargs="+",
+        default=[0.0],
+        help="Detection False Alarm Rate values (default: 0.0)",
+    )
+    parser.add_argument(
+        "--detection-frr",
+        type=float,
+        nargs="+",
+        default=[0.0],
+        help="Detection False Rejection Rate values (default: 0.0)",
+    )
+
+    # Classification error rates
+    parser.add_argument(
+        "--classification-far",
+        type=float,
+        nargs="+",
+        default=[0.0],
+        help="Classification False Alarm Rate values (default: 0.0)",
+    )
+    parser.add_argument(
+        "--classification-frr",
+        type=float,
+        nargs="+",
+        default=[0.0],
+        help="Classification False Rejection Rate values (default: 0.0)",
+    )
+
+    # Output and parallelization options
+    parser.add_argument(
+        "--output",
+        type=str,
+        default="simulation_results.csv",
+        help="Output CSV filename (default: simulation_results.csv)",
+    )
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=4,
+        help="Number of parallel workers (default: 4)",
+    )
+
+    return parser.parse_args()
+
+
+if __name__ == "__main__":
+    args = get_options()
+
+    run_batch(
+        seeds=args.seeds,
+        ttls=args.ttls,
+        controller_types=args.controller_types,
+        detection_far_values=args.detection_far,
+        detection_frr_values=args.detection_frr,
+        classification_far_values=args.classification_far,
+        classification_frr_values=args.classification_frr,
+        output_csv=args.output,
+        num_workers=args.workers,
+    )

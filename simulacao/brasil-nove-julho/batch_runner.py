@@ -127,6 +127,9 @@ def run_batch(
         "regPedFaults",
         "eldPedFaults",
         "mbaPedFaults",
+        "regPedTotal",
+        "eldPedTotal",
+        "mbaPedTotal",
         "contActiv",
     ]
 
@@ -216,7 +219,13 @@ def get_options():
         help="List of seeds to run (default: 42 123 456)",
     )
 
-    parser.add_argument("--ttls", type=int, nargs="+", default=[5])
+    parser.add_argument(
+        "--ttls",
+        type=int,
+        nargs="+",
+        default=[5],
+        help="List of TTL values to test (default: 5)",
+    )
 
     # Controller options
     parser.add_argument(

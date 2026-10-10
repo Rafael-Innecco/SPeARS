@@ -1,7 +1,7 @@
 <additional>
   <!-- See attribute description at: https://sumo.dlr.de/docs/Specification/Persons.html#repeated_persons_personflows --> 
   <!-- Normal pedestrian, declared attributes are copied from default as reference for others -->
-  <vType id="regular" maxSpeed="10.44" desiredMaxSpeed="1.39" color="0,1,0" vClass="pedestrian"/>
+  <vType id="regular" maxSpeed="10.44" desiredMaxSpeed="1.2" color="0,1,0" vClass="pedestrian"/>
   <vType id="elderly" maxSpeed="6.01" desiredMaxSpeed="0.8" color="1,1,0" vClass="pedestrian" impatience="off"/>
   <vType id="mobility_aid" maxSpeed="3.68" desiredMaxSpeed="0.43" color="1,0,0" vClass="pedestrian" impatience="off"/>
 </additional>

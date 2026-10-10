@@ -1,8 +1,9 @@
-from dataclasses import dataclass, asdict
+import os
+from dataclasses import dataclass, fields, asdict
 
-from numpy import number
 import pandas as pd
 import argparse
+import matplotlib.pyplot as plt
 
 
 def get_options():
@@ -11,7 +12,19 @@ def get_options():
     optParser.add_argument(
         "--file",
         type=str,
+        required=True,
         help="csv results file",
+    )
+    optParser.add_argument(
+        "--output-dir",
+        type=str,
+        default="plots",
+        help="directory to save generated graphs",
+    )
+    optParser.add_argument(
+        "--no-plots",
+        action="store_true",
+        help="disable graph generation",
     )
     args = optParser.parse_args()
     return args
@@ -66,16 +79,56 @@ def print_grouped_metrics(grouped_metrics: dict[str, dict]) -> None:
         print()
 
 
+def plot_metrics(grouped_metrics: dict[str, dict[str, Metrics]], output_dir: str) -> None:
+    """generate and save graphs for each column and metric analyzed"""
+    os.makedirs(output_dir, exist_ok=True)
+    metric_fields = [f.name for f in fields(Metrics)]
+
+    for var, results in grouped_metrics.items():
+        # Sort keys/x-values if possible for cleaner plots
+        try:
+            x_vals = sorted(results.keys(), key=lambda k: float(k))
+        except (ValueError, TypeError):
+            x_vals = list(results.keys())
+
+        x_labels = [str(x) for x in x_vals]
+
+        for metric in metric_fields:
+            y_vals = [getattr(results[x], metric) for x in x_vals]
+
+            plt.figure(figsize=(8, 5))
+            plt.plot(x_labels, y_vals, marker="o", linestyle="-")
+
+            metric_title = metric.replace("_", " ").title()
+            plt.title(f"{metric_title} vs {var}")
+            plt.xlabel(var)
+            plt.ylabel(metric_title)
+            plt.grid(True)
+            plt.tight_layout()
+
+            filename = f"{var}_{metric}.png"
+            filepath = os.path.join(output_dir, filename)
+            plt.savefig(filepath)
+            plt.close()
+
+    print(f"Graphs successfully saved to directory: {output_dir}")
+
+
 if __name__ == "__main__":
     args = get_options()
 
     data = pd.read_csv(args.file)
 
-    variables = ["decFAR", "decFRR", "clsFAR", "clsFRR"]
+    variables = ["decFAR", "decFRR", "clsFAR", "clsFRR", "ttl"]
 
     grouped_metrics = {}
     for var in variables:
-        result = get_average_metrics(data, var)
-        grouped_metrics[var] = result
+        if var in data.columns:
+            result = get_average_metrics(data, var)
+            grouped_metrics[var] = result
 
     print_grouped_metrics(grouped_metrics)
+
+    if not args.no_plots:
+        plot_metrics(grouped_metrics, args.output_dir)
+

@@ -116,6 +116,7 @@ class SumoControllerBridge:
 
     def step(self) -> None:
         current = traci.trafficlight.getPhase(self.tls_id)
+        self._step_count += 1
 
         # apply a pending override the instant we land on that phase
         if current != self._last_phase and current in self._overrides:

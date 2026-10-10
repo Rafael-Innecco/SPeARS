@@ -126,3 +126,5 @@ Thumbs.db
 .env.*.local
 secrets.yaml
 *.pem
+
+*worker*/

@@ -79,7 +79,9 @@ def print_grouped_metrics(grouped_metrics: dict[str, dict]) -> None:
         print()
 
 
-def plot_metrics(grouped_metrics: dict[str, dict[str, Metrics]], output_dir: str) -> None:
+def plot_metrics(
+    grouped_metrics: dict[str, dict[str, Metrics]], output_dir: str
+) -> None:
     """generate and save graphs for each column and metric analyzed"""
     os.makedirs(output_dir, exist_ok=True)
     metric_fields = [f.name for f in fields(Metrics)]
@@ -119,7 +121,8 @@ if __name__ == "__main__":
 
     data = pd.read_csv(args.file)
 
-    variables = ["decFAR", "decFRR", "clsFAR", "clsFRR", "ttl"]
+    # variables = ["decFAR", "decFRR", "clsFAR", "clsFRR", "ttl"]
+    variables = ["ttl"]
 
     grouped_metrics = {}
     for var in variables:
@@ -131,4 +134,3 @@ if __name__ == "__main__":
 
     if not args.no_plots:
         plot_metrics(grouped_metrics, args.output_dir)
-

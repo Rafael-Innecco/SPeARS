@@ -92,7 +92,14 @@ class BaseTrafficController(ABC):
         ...
 
     def get_error_rates(self) -> dict:
-        return {"decFAR": 0, "decFRR": 0, "clsFAR": 0, "clsFRR": 0}
+        return {
+            "dropProbGivenPerson": 0,
+            "detectMobilityAidProbGivenPerson": 0,
+            "dropProbGivenMobilityAid": 0,
+            "detectMobilityAidProbGivenMobilityAid": 0,
+            "clsFAR": 0,
+            "clsFRR": 0,
+        }
 
 
 # Never changes the duration of the phases
@@ -129,7 +136,18 @@ class AlwaysTrafficController(BaseTrafficController):
 
 
 @dataclass
-class ModelFailRate:
+class DetectionModelFailRate:
+    # If 0 <= roll < dropProbGivenLabel -> drop
+    # If dropProbGivenLabel <= roll < dropMobilityAidProbGivenLabel + dropProbGivenLabel -> mobilityAid
+    # If dropMobilityAidProbGivenLabel + dropProbGivenLabel <= roll -> person
+    dropProbGivenPerson: float
+    detectMobilityAidProbGivenPerson: float
+    dropProbGivenMobilityAid: float
+    detectMobilityAidProbGivenMobilityAid: float
+
+
+@dataclass
+class ClassificationModelFailRate:
     far: float
     frr: float
 
@@ -141,8 +159,8 @@ class IncreaseNextController(BaseTrafficController):
     def __init__(
         self,
         topology: IntersectionTopology,
-        detectionProb: ModelFailRate,
-        classificationProb: ModelFailRate,
+        detectionProb: DetectionModelFailRate,
+        classificationProb: ClassificationModelFailRate,
         seed: int,
     ) -> None:
         self.detectionProb = detectionProb
@@ -155,10 +173,19 @@ class IncreaseNextController(BaseTrafficController):
     def from_config(
         cls, topology: IntersectionTopology, seed: int, config: dict
     ) -> "IncreaseNextController":
-        detection_prob = ModelFailRate(
-            far=config.get("detection_far", 0.5), frr=config.get("detection_frr", 0.5)
+        detection_prob = DetectionModelFailRate(
+            dropProbGivenPerson=config.get("detection_drop_prob_given_person", 0.5),
+            detectMobilityAidProbGivenPerson=config.get(
+                "detection_mobility_aid_prob_given_person", 0.5
+            ),
+            dropProbGivenMobilityAid=config.get(
+                "detection_drop_prob_given_mobility_aid", 0.5
+            ),
+            detectMobilityAidProbGivenMobilityAid=config.get(
+                "detection_mobility_aid_prob_given_mobility_aid", 0.5
+            ),
         )
-        classification_prob = ModelFailRate(
+        classification_prob = ClassificationModelFailRate(
             far=config.get("classification_far", 0.5),
             frr=config.get("classification_frr", 0.5),
         )
@@ -167,11 +194,20 @@ class IncreaseNextController(BaseTrafficController):
     def _warp_demand(self, demand: dict[str, int]):
         adjusted_demand = {"regular": 0, "elderly": 0, "mobility_aid": 0}
 
-        # do this correctly
+        # [0_________detection___________]
 
         for i in range(demand["regular"]):
             detection_roll = self.detectionRng.random()
-            if detection_roll < self.detectionProb.far:
+
+            if detection_roll < self.detectionProb.dropProbGivenPerson:
+                # drop
+                continue
+
+            if (
+                detection_roll
+                < self.detectionProb.dropProbGivenPerson
+                + self.detectionProb.detectMobilityAidProbGivenPerson
+            ):
                 adjusted_demand["mobility_aid"] += 1
                 continue
 
@@ -184,7 +220,16 @@ class IncreaseNextController(BaseTrafficController):
 
         for i in range(demand["elderly"]):
             detection_roll = self.detectionRng.random()
-            if detection_roll < self.detectionProb.far:
+
+            if detection_roll < self.detectionProb.dropProbGivenPerson:
+                # drop
+                continue
+
+            if (
+                detection_roll
+                < self.detectionProb.dropProbGivenMobilityAid
+                + self.detectionProb.detectMobilityAidProbGivenPerson
+            ):
                 adjusted_demand["mobility_aid"] += 1
                 continue
 
@@ -197,12 +242,21 @@ class IncreaseNextController(BaseTrafficController):
 
         for i in range(demand["mobility_aid"]):
             detection_roll = self.detectionRng.random()
-            if detection_roll > self.detectionProb.frr:
+
+            if detection_roll < self.detectionProb.dropProbGivenMobilityAid:
+                # drop
+                continue
+
+            if (
+                detection_roll
+                < self.detectionProb.dropProbGivenPerson
+                + self.detectionProb.detectMobilityAidProbGivenMobilityAid
+            ):
                 adjusted_demand["mobility_aid"] += 1
                 continue
 
             classification_roll = self.classificationRng.random()
-            if classification_roll < self.classificationProb.far:
+            if classification_roll < 0.5:
                 adjusted_demand["elderly"] += 1
                 continue
 
@@ -249,8 +303,10 @@ class IncreaseNextController(BaseTrafficController):
 
     def get_error_rates(self) -> dict:
         return {
-            "decFAR": self.detectionProb.far,
-            "decFRR": self.detectionProb.frr,
+            "dropProbGivenPerson": self.detectionProb.dropProbGivenPerson,
+            "detectMobilityAidProbGivenPerson": self.detectionProb.detectMobilityAidProbGivenPerson,
+            "dropProbGivenMobilityAid": self.detectionProb.dropProbGivenMobilityAid,
+            "detectMobilityAidProbGivenMobilityAid": self.detectionProb.detectMobilityAidProbGivenMobilityAid,
             "clsFAR": self.classificationProb.far,
             "clsFRR": self.classificationProb.frr,
         }

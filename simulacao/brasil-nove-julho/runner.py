@@ -261,9 +261,9 @@ def run():
 
     vehicle_wait, ped_wait = monitor.get_waiting_times()
 
-    # Reports: controllerType,seed,ttl,decFAR,decFRR,clsFAR,clsFRR,vehicleWait,pedestrianWait,vehicleThroughput,pedestrianThroughput,regPedFaults,eldPedFaults,mbaPedFaults,regPedTotal,eldPedTotal,mbaPedTotal,contActiv
+    # Reports: controllerType,seed,ttl,dropProbGivenPerson,detectMobilityAidProbGivenPerson,dropProbGivenMobilityAid,detectMobilityAidProbGivenMobilityAid,clsFAR,clsFRR,vehicleWait,pedestrianWait,vehicleThroughput,pedestrianThroughput,regPedFaults,eldPedFaults,mbaPedFaults,regPedTotal,eldPedTotal,mbaPedTotal,contActiv
     print(
-        f"{controller_type},{args.seed},{args.ttl},{error_rates["decFAR"]},{error_rates["decFRR"]},{error_rates["clsFAR"]},{error_rates["clsFRR"]},{vehicle_wait},{ped_wait},{vehicle_tpt},{ped_tpt},{regPedFaults[1]},{eldPedFaults[1]},{mbaPedFaults[1]},{regPedFaults[0]},{eldPedFaults[0]},{mbaPedFaults[0]},{controller_bridge.counter}"
+        f"{controller_type},{args.seed},{args.ttl},{error_rates["dropProbGivenPerson"]},{error_rates["detectMobilityAidProbGivenPerson"]},{error_rates["dropProbGivenMobilityAid"]},{error_rates["detectMobilityAidProbGivenMobilityAid"]},{error_rates["clsFAR"]},{error_rates["clsFRR"]},{vehicle_wait},{ped_wait},{vehicle_tpt},{ped_tpt},{regPedFaults[1]},{eldPedFaults[1]},{mbaPedFaults[1]},{regPedFaults[0]},{eldPedFaults[0]},{mbaPedFaults[0]},{controller_bridge.counter}"
     )
 
     sys.stdout.flush()

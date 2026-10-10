@@ -20,20 +20,24 @@ THISDIR = os.path.dirname(os.path.abspath(__file__))
 
 def create_controller_config(
     controller_type: str,
-    detection_far: float,
-    detection_frr: float,
+    drop_prob_person: float,
+    detect_mobility_aid_person: float,
+    drop_prob_mobility_aid: float,
+    detect_mobility_aid_mobility_aid: float,
     classification_far: float,
     classification_frr: float,
     config_path: str = "controller_batch.yaml",
 ) -> str:
     """
-    Create a controller configuration YAML file with the given error rates.
+    Create a controller configuration YAML file with the given error rates and probabilities.
     Returns the path to the created config file.
     """
     config = {
         "type": controller_type,
-        "detection_far": detection_far,
-        "detection_frr": detection_frr,
+        "detection_drop_prob_given_person": drop_prob_person,
+        "detection_mobility_aid_prob_given_person": detect_mobility_aid_person,
+        "detection_drop_prob_given_mobility_aid": drop_prob_mobility_aid,
+        "detection_mobility_aid_prob_given_mobility_aid": detect_mobility_aid_mobility_aid,
         "classification_far": classification_far,
         "classification_frr": classification_frr,
     }
@@ -99,8 +103,10 @@ def run_batch(
     seeds: list[int],
     ttls: list[int],
     controller_types: list[str],
-    detection_far_values: list[float],
-    detection_frr_values: list[float],
+    drop_prob_person_values: list[float],
+    detect_mobility_aid_person_values: list[float],
+    drop_prob_mobility_aid_values: list[float],
+    detect_mobility_aid_mobility_aid_values: list[float],
     classification_far_values: list[float],
     classification_frr_values: list[float],
     output_csv: str = "simulation_results.csv",
@@ -116,8 +122,10 @@ def run_batch(
         "controllerType",
         "seed",
         "ttl",
-        "decFAR",
-        "decFRR",
+        "dropProbGivenPerson",
+        "detectMobilityAidProbGivenPerson",
+        "dropProbGivenMobilityAid",
+        "detectMobilityAidProbGivenMobilityAid",
         "clsFAR",
         "clsFRR",
         "vehicleWait",
@@ -137,8 +145,10 @@ def run_batch(
         len(seeds)
         * len(ttls)
         * len(controller_types)
-        * len(detection_far_values)
-        * len(detection_frr_values)
+        * len(drop_prob_person_values)
+        * len(detect_mobility_aid_person_values)
+        * len(drop_prob_mobility_aid_values)
+        * len(detect_mobility_aid_mobility_aid_values)
         * len(classification_far_values)
         * len(classification_frr_values)
     )
@@ -156,8 +166,10 @@ def run_batch(
         # Generate all parameter combinations
         param_combinations = product(
             controller_types,
-            detection_far_values,
-            detection_frr_values,
+            drop_prob_person_values,
+            detect_mobility_aid_person_values,
+            drop_prob_mobility_aid_values,
+            detect_mobility_aid_mobility_aid_values,
             classification_far_values,
             classification_frr_values,
             seeds,
@@ -166,8 +178,10 @@ def run_batch(
 
         for (
             controller_type,
-            det_far,
-            det_frr,
+            drop_person,
+            mobility_person,
+            drop_mobility,
+            mobility_mobility,
             cls_far,
             cls_frr,
             seed,
@@ -176,7 +190,9 @@ def run_batch(
             run_count += 1
             print(
                 f"[{run_count}/{total_runs}] Running: {controller_type} "
-                f"(det_far={det_far}, det_frr={det_frr}, cls_far={cls_far}, cls_frr={cls_frr}) "
+                f"det_person(drop={drop_person}, mob={mobility_person}) "
+                f"det_mob(drop={drop_mobility}, mob={mobility_mobility}) "
+                f"cls({cls_far:.2f},{cls_frr:.2f}) "
                 f"seed={seed} ttl={ttl}...",
                 end=" ",
                 flush=True,
@@ -184,7 +200,13 @@ def run_batch(
 
             # Create config for this run
             config_path = create_controller_config(
-                controller_type, det_far, det_frr, cls_far, cls_frr
+                controller_type,
+                drop_person,
+                mobility_person,
+                drop_mobility,
+                mobility_mobility,
+                cls_far,
+                cls_frr,
             )
 
             # Run simulation
@@ -233,24 +255,38 @@ def get_options():
         type=str,
         nargs="+",
         default=["dummy"],
-        choices=["dummy", "increase_next"],
+        choices=["dummy", "increase_next", "always"],
         help="Controller types to test (default: dummy)",
     )
 
-    # Detection error rates
+    # Detection probabilities
     parser.add_argument(
-        "--detection-far",
+        "--detection-drop-person",
         type=float,
         nargs="+",
         default=[0.0],
-        help="Detection False Alarm Rate values (default: 0.0)",
+        help="Detection drop probability given person (default: 0.0)",
     )
     parser.add_argument(
-        "--detection-frr",
+        "--detection-mobility-aid-person",
         type=float,
         nargs="+",
         default=[0.0],
-        help="Detection False Rejection Rate values (default: 0.0)",
+        help="Detection mobility aid probability given person (default: 0.0)",
+    )
+    parser.add_argument(
+        "--detection-drop-mobility-aid",
+        type=float,
+        nargs="+",
+        default=[0.0],
+        help="Detection drop probability given mobility aid (default: 0.0)",
+    )
+    parser.add_argument(
+        "--detection-mobility-aid-mobility-aid",
+        type=float,
+        nargs="+",
+        default=[0.0],
+        help="Detection mobility aid probability given mobility aid (default: 0.0)",
     )
 
     # Classification error rates
@@ -287,8 +323,10 @@ if __name__ == "__main__":
         seeds=args.seeds,
         ttls=args.ttls,
         controller_types=args.controller_types,
-        detection_far_values=args.detection_far,
-        detection_frr_values=args.detection_frr,
+        drop_prob_person_values=args.detection_drop_person,
+        detect_mobility_aid_person_values=args.detection_mobility_aid_person,
+        drop_prob_mobility_aid_values=args.detection_drop_mobility_aid,
+        detect_mobility_aid_mobility_aid_values=args.detection_mobility_aid_mobility_aid,
         classification_far_values=args.classification_far,
         classification_frr_values=args.classification_frr,
         output_csv=args.output,

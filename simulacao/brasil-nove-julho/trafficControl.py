@@ -227,7 +227,7 @@ class IncreaseNextController(BaseTrafficController):
 
             if (
                 detection_roll
-                < self.detectionProb.dropProbGivenMobilityAid
+                < self.detectionProb.dropProbGivenPerson
                 + self.detectionProb.detectMobilityAidProbGivenPerson
             ):
                 adjusted_demand["mobility_aid"] += 1
@@ -249,7 +249,7 @@ class IncreaseNextController(BaseTrafficController):
 
             if (
                 detection_roll
-                < self.detectionProb.dropProbGivenPerson
+                < self.detectionProb.dropProbGivenMobilityAid
                 + self.detectionProb.detectMobilityAidProbGivenMobilityAid
             ):
                 adjusted_demand["mobility_aid"] += 1

@@ -79,8 +79,6 @@ class SumoControllerBridge:
             # intersection (i.e. The junctions walking area). This captures people waiting to cross, passing thorugh, or just starting to cross
             pedestrian_ids = traci.edge.getLastStepPersonIDs(edge)
 
-            lane_len = traci.lane.getLength(movement.from_lane)
-
             wait = traci.lane.getWaitingTime(movement.from_lane)
 
             ped_counts = {}

@@ -57,7 +57,7 @@ from metricsMontior import MetricsMonitor
 
 TLSID = "cluster_1550389888_1550389890_28800609_28800741"
 
-DURATION = 7200
+DURATION = 18000
 
 # 31340 viagens / dia => periodo = (24*60*60) / 31340 ≃ 2.757
 BASE_PERIOD = 2.757
@@ -336,6 +336,7 @@ def generate_trips(type, file, prefix, period, seed=42):
 
 def generate_car_trips(file, seed=42):
     # generate the pedestrians for this simulation
+    print(f"Generating car trips with period {CAR_PERIOD}")
     randomTrips.main(
         randomTrips.get_options(
             [

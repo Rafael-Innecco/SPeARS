@@ -43,8 +43,6 @@ class Metrics:
 
 
 def get_average_metrics(df: pd.DataFrame, column: str) -> dict[str, Metrics]:
-    print(f"================= {column} =====================")
-
     unique_values = df[column].unique()
     metrics = {}
 
@@ -121,8 +119,8 @@ if __name__ == "__main__":
 
     data = pd.read_csv(args.file)
 
-    # variables = ["decFAR", "decFRR", "clsFAR", "clsFRR", "ttl"]
-    variables = ["ttl"]
+    variables = ["decFAR", "decFRR", "clsFAR", "clsFRR", "ttl", "seed"]
+    # variables = ["ttl"]
 
     grouped_metrics = {}
     for var in variables:

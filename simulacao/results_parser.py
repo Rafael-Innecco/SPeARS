@@ -70,9 +70,9 @@ def get_average_metrics(df: pd.DataFrame, column: str) -> dict[str, Metrics]:
             regular_pedestrian_faults=regular_pedestrian_faults,
             elderly_pedestrian_faults=elderly_pedestrian_faults,
             mobility_aid_pedestrian_faults=mobility_aid_pedestrian_faults,
-            regular_pedestrian_total=regular_pedestrian_faults,
-            elderly_pedestrian_total=elderly_pedestrian_faults,
-            mobility_aid_pedestrian_total=mobility_aid_pedestrian_faults,
+            regular_pedestrian_total=regular_pedestrian_total,
+            elderly_pedestrian_total=elderly_pedestrian_total,
+            mobility_aid_pedestrian_total=mobility_aid_pedestrian_total,
             regular_pedestrian_fault_pct=(
                 regular_pedestrian_faults / regular_pedestrian_total
             ),

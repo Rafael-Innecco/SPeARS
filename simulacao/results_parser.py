@@ -39,6 +39,12 @@ class Metrics:
     regular_pedestrian_faults: float
     elderly_pedestrian_faults: float
     mobility_aid_pedestrian_faults: float
+    regular_pedestrian_total: float
+    elderly_pedestrian_total: float
+    mobility_aid_pedestrian_total: float
+    regular_pedestrian_fault_pct: float
+    elderly_pedestrian_fault_pct: float
+    mobility_aid_pedestrian_pct: float
     controller_activations: float
 
 
@@ -49,14 +55,33 @@ def get_average_metrics(df: pd.DataFrame, column: str) -> dict[str, Metrics]:
     for value in unique_values:
         select = df.loc[df[column] == value]
 
+        regular_pedestrian_faults = select["regPedFaults"].mean()
+        elderly_pedestrian_faults = select["eldPedFaults"].mean()
+        mobility_aid_pedestrian_faults = select["mbaPedFaults"].mean()
+        regular_pedestrian_total = select["regPedTotal"].mean()
+        elderly_pedestrian_total = select["eldPedTotal"].mean()
+        mobility_aid_pedestrian_total = select["mbaPedTotal"].mean()
+
         metric = Metrics(
             vehicle_wait=select["vehicleWait"].mean(),
             pedestrian_wait=select["pedestrianWait"].mean(),
             vehicle_througput=select["vehicleThroughput"].mean(),
             pedestrian_througput=select["pedestrianThroughput"].mean(),
-            regular_pedestrian_faults=select["regPedFaults"].mean(),
-            elderly_pedestrian_faults=select["eldPedFaults"].mean(),
-            mobility_aid_pedestrian_faults=select["mbaPedFaults"].mean(),
+            regular_pedestrian_faults=regular_pedestrian_faults,
+            elderly_pedestrian_faults=elderly_pedestrian_faults,
+            mobility_aid_pedestrian_faults=mobility_aid_pedestrian_faults,
+            regular_pedestrian_total=regular_pedestrian_faults,
+            elderly_pedestrian_total=elderly_pedestrian_faults,
+            mobility_aid_pedestrian_total=mobility_aid_pedestrian_faults,
+            regular_pedestrian_fault_pct=(
+                regular_pedestrian_faults / regular_pedestrian_total
+            ),
+            elderly_pedestrian_fault_pct=(
+                elderly_pedestrian_faults / elderly_pedestrian_total
+            ),
+            mobility_aid_pedestrian_pct=(
+                mobility_aid_pedestrian_faults / mobility_aid_pedestrian_total
+            ),
             controller_activations=select["contActiv"].mean(),
         )
 
@@ -119,8 +144,9 @@ if __name__ == "__main__":
 
     data = pd.read_csv(args.file)
 
-    variables = ["decFAR", "decFRR", "clsFAR", "clsFRR", "ttl", "seed"]
+    # variables = ["clsFAR", "clsFRR", "ttl"]
     # variables = ["ttl"]
+    variables = ["controllerType"]
 
     grouped_metrics = {}
     for var in variables:

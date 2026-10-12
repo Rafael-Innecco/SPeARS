@@ -1,4 +1,4 @@
-name: "V3"
+name: "V4"
 model: "yolo11n.pt"
 data: "dataset-tiled.yaml" 
 epochs: 50

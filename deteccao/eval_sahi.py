@@ -9,10 +9,13 @@ Examples:
     python eval_sahi.py
     python eval_sahi.py --source pmma --split test
     python eval_sahi.py --no-sahi --weights ../runs/detect/train-30/weights/best.pt
+    python eval_sahi.py --confusion-matrix figs
+    python eval_sahi.py --confusion-matrix figs --merge-aids
 """
 
 import argparse
 import os
+import shutil
 import tempfile
 from pathlib import Path
 
@@ -24,12 +27,15 @@ import yaml
 from sahi import AutoDetectionModel
 from sahi.predict import get_sliced_prediction
 from tabulate import SEPARATING_LINE, tabulate
-from ultralytics.utils.metrics import ap_per_class, box_iou
+from ultralytics.utils.metrics import ConfusionMatrix, ap_per_class, box_iou
 
 IMG_EXTS = (".jpg", ".jpeg", ".png", ".webp", ".bmp")
 
 HEADERS = ["Class", "Images", "Instances", "Box-P", "Box-R", "Box-F1",
            "AP50", "AP75", "mAP50-95"]
+
+PERSON = "person"
+MOBILITY_AID = "mobility aid"
 
 
 def find_latest_weights(runs_dir):
@@ -148,8 +154,10 @@ def evaluate_sahi(weights, images, names, args):
         image_size=args.slice,
         device=args.device,
     )
+    model.model.overrides["iou"] = args.nms_iou
     iouv = np.linspace(0.5, 0.95, 10)
     tp, conf, pred_cls, target_cls, target_img = [], [], [], [], []
+    confusion = ConfusionMatrix(names=names) if args.confusion_matrix else None
 
     for i, image in enumerate(images, 1):
         (w, h), boxes, classes, scores = predict(image, model, args)
@@ -160,6 +168,14 @@ def evaluate_sahi(weights, images, names, args):
         pred_cls.append(classes)
         target_cls.append(gt_cls)
         target_img.append(np.unique(gt_cls))
+        if confusion:
+            confusion.process_batch(
+                {"cls": torch.from_numpy(classes), "conf": torch.from_numpy(scores),
+                 "bboxes": torch.from_numpy(boxes)},
+                {"cls": torch.from_numpy(gt_cls), "bboxes": torch.from_numpy(gt_boxes)},
+                conf=args.cm_conf,
+                iou_thres=args.cm_iou,
+            )
         if i % 100 == 0 or i == len(images):
             print(f"  {i}/{len(images)} images", flush=True)
 
@@ -171,9 +187,10 @@ def evaluate_sahi(weights, images, names, args):
     _, _, p, r, f1, ap_, unique_classes, *_ = ap_per_class(
         tp, np.concatenate(conf), np.concatenate(pred_cls), target_cls, names=names)
     nc = max(names) + 1
-    return (p, r, f1, ap_, unique_classes,
-            np.bincount(target_cls, minlength=nc),
-            np.bincount(np.concatenate(target_img), minlength=nc))
+    stats = (p, r, f1, ap_, unique_classes,
+             np.bincount(target_cls, minlength=nc),
+             np.bincount(np.concatenate(target_img), minlength=nc))
+    return stats, confusion
 
 
 def evaluate_ultralytics(weights, args):
@@ -189,16 +206,42 @@ def evaluate_ultralytics(weights, args):
         imgsz=args.imgsz,
         batch=args.batch,
         conf=args.conf,
+        iou=args.nms_iou,
         device=args.device,
         workers=args.workers,
-        plots=False,
+        plots=bool(args.confusion_matrix),
         verbose=False,
     )
     if tmp:
         tmp.cleanup()
     box = metrics.box
-    return (box.p, box.r, box.f1, box.all_ap, metrics.ap_class_index,
-            metrics.nt_per_class, metrics.nt_per_image)
+    stats = (box.p, box.r, box.f1, box.all_ap, metrics.ap_class_index,
+             metrics.nt_per_class, metrics.nt_per_image)
+    return stats, metrics.confusion_matrix if args.confusion_matrix else None
+
+
+def merge_mobility_aids(confusion):
+    person = [i for i, name in confusion.names.items() if name == PERSON]
+    aids = [i for i, name in confusion.names.items() if name != PERSON]
+    groups = [person, aids, [confusion.nc]]
+    merged = ConfusionMatrix(names={0: PERSON, 1: MOBILITY_AID})
+    merged.matrix = np.array([[confusion.matrix[np.ix_(rows, cols)].sum() for cols in groups]
+                              for rows in groups])
+    return merged
+
+
+def save_confusion_matrix(confusion, save_dir, suffix=""):
+    save_dir = Path(save_dir)
+    save_dir.mkdir(parents=True, exist_ok=True)
+    saved = []
+    with tempfile.TemporaryDirectory() as tmp:
+        for normalize in (True, False):
+            confusion.plot(normalize=normalize, save_dir=tmp)
+        for plot in sorted(Path(tmp).glob("*.png")):
+            dest = save_dir / f"{plot.stem}{suffix}.png"
+            shutil.move(plot, dest)
+            saved.append(dest)
+    return saved
 
 
 def build_rows(stats, names):
@@ -237,16 +280,32 @@ def main():
     ap.add_argument("--slice", type=int, default=1280)
     ap.add_argument("--overlap", type=float, default=0.2)
     ap.add_argument("--conf", type=float, default=0.001)
+    ap.add_argument("--nms-iou", type=float, default=0.7,
+                    help="IoU threshold of the detector's own NMS (per slice with SAHI); "
+                         "merging across slices is set by --match-threshold")
     ap.add_argument("--device", default=None)
     ap.add_argument("--postprocess-type", default="NMS")
     ap.add_argument("--match-metric", default="IOU")
     ap.add_argument("--match-threshold", type=float, default=0.5)
     ap.add_argument("--no-standard-pred", action="store_true")
     ap.add_argument("--limit", type=int, default=None, help="evaluate an evenly spaced subset")
+    ap.add_argument("--confusion-matrix", nargs="?", const=".", default=None, metavar="DIR",
+                    help="save class-vs-background confusion matrix plots (raw and "
+                         "normalized) to DIR; default: current directory")
+    ap.add_argument("--cm-conf", type=float, default=0.25,
+                    help="confidence threshold for the confusion matrix; with --no-sahi "
+                         "Ultralytics uses --conf instead (0.25 when --conf is 0.001)")
+    ap.add_argument("--cm-iou", type=float, default=0.45,
+                    help="IoU threshold for the confusion matrix; fixed at 0.45 with --no-sahi")
+    ap.add_argument("--merge-aids", action="store_true",
+                    help="with --confusion-matrix: collapse every non-person class into one "
+                         "'mobility aid' class (person / mobility aid / background)")
     args = ap.parse_args()
 
     if args.no_sahi and args.limit:
         raise SystemExit("--limit is not supported with --no-sahi")
+    if args.merge_aids and not args.confusion_matrix:
+        raise SystemExit("--merge-aids requires --confusion-matrix")
 
     weights = Path(args.weights) if args.weights else find_latest_weights(args.runs_dir)
     dirs, names = load_split_dirs(args.data, args.split, args.source)
@@ -258,17 +317,18 @@ def main():
         if args.imgsz is None:
             args.imgsz = run_arg(weights, "imgsz", 640)
         print(f"         ultralytics val  imgsz={args.imgsz}  batch={args.batch}"
-              f"  conf={args.conf}")
-        stats = evaluate_ultralytics(weights, args)
+              f"  conf={args.conf}  nms_iou={args.nms_iou}")
+        stats, confusion = evaluate_ultralytics(weights, args)
     else:
         images = list_images(dirs)
         if args.limit and args.limit < len(images):
             images = images[:: len(images) // args.limit][: args.limit]
         print(f"         {len(images)} images in {', '.join(str(d) for d in dirs)}")
         print(f"         slice={args.slice}  overlap={args.overlap}  conf={args.conf}"
+              f"  nms_iou={args.nms_iou}"
               f"  {args.postprocess_type}/{args.match_metric}@{args.match_threshold}"
               f"  standard_pred={not args.no_standard_pred}")
-        stats = evaluate_sahi(weights, images, names, args)
+        stats, confusion = evaluate_sahi(weights, images, names, args)
 
     ap_ = stats[3]
     print()
@@ -276,6 +336,13 @@ def main():
                    missingval="-", colalign=("left",) + ("right",) * 8))
     print(f"\nmAP50-95: {ap_.mean():.4f}    mAP50: {ap_[:, 0].mean():.4f}"
           f"    mAP75: {ap_[:, 5].mean():.4f}")
+
+    if confusion:
+        suffix = ""
+        if args.merge_aids:
+            confusion, suffix = merge_mobility_aids(confusion), "_merged"
+        for path in save_confusion_matrix(confusion, args.confusion_matrix, suffix):
+            print(f"saved {path}")
 
 
 if __name__ == "__main__":

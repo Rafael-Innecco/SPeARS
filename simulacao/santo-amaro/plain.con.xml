@@ -1,0 +1,437 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-10-15T18:20:00.347899-03:00 by Eclipse SUMO netconvert v1_27_1+0664-a8633c4e618
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="osm.net.xml"/>
+    </input>
+
+    <output>
+        <plain-output-prefix value="plain"/>
+        <output.street-names value="true"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <pedestrian>
+        <walkingareas value="1"/>
+    </pedestrian>
+
+</netconvertConfiguration>
+-->
+
+<connections version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/connections_file.xsd">
+    <connection from="-111636314" to="671311712" fromLane="0" toLane="0"/>
+    <connection from="-111636314" to="111636314" fromLane="0" toLane="0"/>
+
+    <connection from="-112413213#0" to="-112413214#1" fromLane="0" toLane="0"/>
+    <connection from="-112413213#0" to="112413222#0" fromLane="0" toLane="0"/>
+    <connection from="-112413213#0" to="112413214#2" fromLane="0" toLane="0"/>
+
+    <connection from="-112413213#1" to="112413218" fromLane="0" toLane="0"/>
+    <connection from="-112413213#1" to="-112413213#0" fromLane="0" toLane="0"/>
+    <connection from="-112413213#1" to="112413213#1" fromLane="0" toLane="0"/>
+
+    <connection from="-112413213#2" to="-112413213#1" fromLane="0" toLane="0"/>
+    <connection from="-112413213#2" to="-112413222#1" fromLane="0" toLane="0"/>
+    <connection from="-112413213#2" to="112413213#2" fromLane="0" toLane="0"/>
+
+    <connection from="-112413214#0" to="-780184924#3" fromLane="0" toLane="0"/>
+    <connection from="-112413214#0" to="780184921#0" fromLane="0" toLane="0"/>
+    <connection from="-112413214#0" to="780184924#4" fromLane="0" toLane="0"/>
+
+    <connection from="-112413214#1" to="-112413214#0" fromLane="0" toLane="0"/>
+    <connection from="-112413214#1" to="-780184923#3" fromLane="0" toLane="0"/>
+    <connection from="-112413214#1" to="112413214#1" fromLane="0" toLane="0"/>
+
+    <connection from="-112413218" to="-112413213#0" fromLane="0" toLane="0"/>
+    <connection from="-112413218" to="112413213#1" fromLane="0" toLane="0"/>
+    <connection from="-112413218" to="112413218" fromLane="0" toLane="0"/>
+
+    <connection from="-112413222#1" to="112413214#2" fromLane="0" toLane="0"/>
+    <connection from="-112413222#1" to="-112413214#1" fromLane="0" toLane="0"/>
+    <connection from="-112413222#1" to="112413222#0" fromLane="0" toLane="0"/>
+
+    <connection from="-1377392136" to="96482032#2" fromLane="1" toLane="1"/>
+    <connection from="-1377392136" to="1377392136" fromLane="1" toLane="1"/>
+
+    <connection from="-1377393664" to="4560525#4" fromLane="0" toLane="1"/>
+    <connection from="-1377393664" to="1377393664" fromLane="0" toLane="0"/>
+
+    <connection from="-255792525" to="939439509" fromLane="1" toLane="1"/>
+
+    <connection from="-27534276#0" to="527655724#0" fromLane="1" toLane="1"/>
+    <connection from="-27534276#0" to="527655724#0" fromLane="1" toLane="2"/>
+    <connection from="-27534276#0" to="27534276#0" fromLane="1" toLane="1"/>
+
+    <connection from="-27534276#2" to="523070540#0" fromLane="1" toLane="1"/>
+    <connection from="-27534276#2" to="-27534276#0" fromLane="1" toLane="1"/>
+    <connection from="-27534276#2" to="523071730" fromLane="1" toLane="1"/>
+    <connection from="-27534276#2" to="27534276#2" fromLane="1" toLane="1"/>
+
+    <connection from="-27534276#3" to="-27534276#2" fromLane="1" toLane="1"/>
+    <connection from="-27534276#3" to="27534279" fromLane="1" toLane="0"/>
+
+    <connection from="-27534277#0" to="-27534276#3" fromLane="1" toLane="1"/>
+
+    <connection from="-27534277#1" to="-27534277#0" fromLane="1" toLane="1"/>
+    <connection from="-27534277#1" to="-27534279" fromLane="1" toLane="0"/>
+
+    <connection from="-27534279" to="27534276#3" fromLane="0" toLane="1"/>
+    <connection from="-27534279" to="-27534276#2" fromLane="0" toLane="1"/>
+    <connection from="-27534279" to="27534279" fromLane="0" toLane="0"/>
+
+    <connection from="-27534281#0" to="27534281#0" fromLane="1" toLane="1"/>
+
+    <connection from="-27534281#2" to="-523070538" fromLane="1" toLane="1"/>
+    <connection from="-27534281#2" to="-27534281#0" fromLane="1" toLane="1"/>
+    <connection from="-27534281#2" to="27534287#0" fromLane="1" toLane="1"/>
+    <connection from="-27534281#2" to="27534281#2" fromLane="1" toLane="1"/>
+
+    <connection from="-27534281#3" to="968055991" fromLane="1" toLane="1"/>
+    <connection from="-27534281#3" to="-27534281#2" fromLane="1" toLane="1"/>
+
+    <connection from="-27534287#0" to="27534281#2" fromLane="1" toLane="1"/>
+    <connection from="-27534287#0" to="-523070538" fromLane="1" toLane="1"/>
+    <connection from="-27534287#0" to="-27534281#0" fromLane="1" toLane="1"/>
+    <connection from="-27534287#0" to="27534287#0" fromLane="1" toLane="1"/>
+
+    <connection from="-27534287#1" to="-671311712" fromLane="1" toLane="0"/>
+    <connection from="-27534287#1" to="-27534287#0" fromLane="1" toLane="1"/>
+
+    <connection from="-523070538" to="-523070540#0" fromLane="1" toLane="1"/>
+    <connection from="-523070538" to="523070540#1" fromLane="1" toLane="1"/>
+    <connection from="-523070538" to="523070538" fromLane="1" toLane="1"/>
+
+    <connection from="-523070540#0" to="-27534276#0" fromLane="1" toLane="1"/>
+    <connection from="-523070540#0" to="523071730" fromLane="1" toLane="1"/>
+    <connection from="-523070540#0" to="27534276#2" fromLane="1" toLane="1"/>
+    <connection from="-523070540#0" to="523070540#0" fromLane="1" toLane="1"/>
+
+    <connection from="-523070540#1" to="523070538" fromLane="1" toLane="1"/>
+    <connection from="-523070540#1" to="-523070540#0" fromLane="1" toLane="1"/>
+    <connection from="-523070540#1" to="523070540#1" fromLane="1" toLane="1"/>
+
+    <connection from="-523071730" to="27534276#2" fromLane="1" toLane="1"/>
+    <connection from="-523071730" to="523070540#0" fromLane="1" toLane="1"/>
+    <connection from="-523071730" to="-27534276#0" fromLane="1" toLane="1"/>
+    <connection from="-523071730" to="523071730" fromLane="1" toLane="1"/>
+
+    <connection from="-671311712" to="111636314" fromLane="0" toLane="0"/>
+    <connection from="-671311712" to="671311712" fromLane="0" toLane="0"/>
+
+    <connection from="-780184919#0" to="780184924#2" fromLane="0" toLane="0"/>
+    <connection from="-780184919#0" to="-780184924#1" fromLane="0" toLane="0"/>
+    <connection from="-780184919#0" to="780184919#0" fromLane="0" toLane="0"/>
+
+    <connection from="-780184919#1" to="780184923#1" fromLane="0" toLane="0"/>
+    <connection from="-780184919#1" to="-780184919#0" fromLane="0" toLane="0"/>
+    <connection from="-780184919#1" to="-780184923#0" fromLane="0" toLane="0"/>
+    <connection from="-780184919#1" to="780184919#1" fromLane="0" toLane="0"/>
+
+    <connection from="-780184920#0" to="780184924#3" fromLane="0" toLane="0"/>
+    <connection from="-780184920#0" to="-780184924#2" fromLane="0" toLane="0"/>
+    <connection from="-780184920#0" to="780184920#0" fromLane="0" toLane="0"/>
+
+    <connection from="-780184920#1" to="780184923#2" fromLane="0" toLane="0"/>
+    <connection from="-780184920#1" to="-780184920#0" fromLane="0" toLane="0"/>
+    <connection from="-780184920#1" to="-780184923#1" fromLane="0" toLane="0"/>
+    <connection from="-780184920#1" to="780184920#1" fromLane="0" toLane="0"/>
+
+    <connection from="-780184921#0" to="780184924#4" fromLane="0" toLane="0"/>
+    <connection from="-780184921#0" to="-780184924#3" fromLane="0" toLane="0"/>
+    <connection from="-780184921#0" to="780184921#0" fromLane="0" toLane="0"/>
+
+    <connection from="-780184921#1" to="780184923#3" fromLane="0" toLane="0"/>
+    <connection from="-780184921#1" to="-780184921#0" fromLane="0" toLane="0"/>
+    <connection from="-780184921#1" to="-780184923#2" fromLane="0" toLane="0"/>
+    <connection from="-780184921#1" to="780184921#1" fromLane="0" toLane="0"/>
+
+    <connection from="-780184923#0" to="780184924#1" fromLane="0" toLane="0"/>
+    <connection from="-780184923#0" to="-780184924#0" fromLane="0" toLane="0"/>
+    <connection from="-780184923#0" to="780184923#0" fromLane="0" toLane="0"/>
+
+    <connection from="-780184923#1" to="-780184919#0" fromLane="0" toLane="0"/>
+    <connection from="-780184923#1" to="-780184923#0" fromLane="0" toLane="0"/>
+    <connection from="-780184923#1" to="780184919#1" fromLane="0" toLane="0"/>
+    <connection from="-780184923#1" to="780184923#1" fromLane="0" toLane="0"/>
+
+    <connection from="-780184923#2" to="-780184920#0" fromLane="0" toLane="0"/>
+    <connection from="-780184923#2" to="-780184923#1" fromLane="0" toLane="0"/>
+    <connection from="-780184923#2" to="780184920#1" fromLane="0" toLane="0"/>
+    <connection from="-780184923#2" to="780184923#2" fromLane="0" toLane="0"/>
+
+    <connection from="-780184923#3" to="-780184921#0" fromLane="0" toLane="0"/>
+    <connection from="-780184923#3" to="-780184923#2" fromLane="0" toLane="0"/>
+    <connection from="-780184923#3" to="780184921#1" fromLane="0" toLane="0"/>
+    <connection from="-780184923#3" to="780184923#3" fromLane="0" toLane="0"/>
+
+    <connection from="-780184924#0" to="780184924#0" fromLane="0" toLane="0"/>
+
+    <connection from="-780184924#1" to="-780184924#0" fromLane="0" toLane="0"/>
+    <connection from="-780184924#1" to="780184923#0" fromLane="0" toLane="0"/>
+    <connection from="-780184924#1" to="780184924#1" fromLane="0" toLane="0"/>
+
+    <connection from="-780184924#2" to="-780184924#1" fromLane="0" toLane="0"/>
+    <connection from="-780184924#2" to="780184919#0" fromLane="0" toLane="0"/>
+    <connection from="-780184924#2" to="780184924#2" fromLane="0" toLane="0"/>
+
+    <connection from="-780184924#3" to="-780184924#2" fromLane="0" toLane="0"/>
+    <connection from="-780184924#3" to="780184920#0" fromLane="0" toLane="0"/>
+    <connection from="-780184924#3" to="780184924#3" fromLane="0" toLane="0"/>
+
+    <connection from="-968055991" to="-27534281#2" fromLane="1" toLane="1"/>
+    <connection from="-968055991" to="27534281#3" fromLane="1" toLane="1"/>
+    <connection from="-968055991" to="968055991" fromLane="1" toLane="1"/>
+
+    <connection from="111636314" to="-111636314" fromLane="0" toLane="0"/>
+
+    <connection from="111636332" to="111636314" fromLane="1" toLane="0"/>
+    <connection from="111636332" to="671311712" fromLane="1" toLane="0"/>
+
+    <connection from="112413213#1" to="-112413222#1" fromLane="0" toLane="0"/>
+    <connection from="112413213#1" to="112413213#2" fromLane="0" toLane="0"/>
+    <connection from="112413213#1" to="-112413213#1" fromLane="0" toLane="0"/>
+
+    <connection from="112413213#2" to="-112413213#2" fromLane="0" toLane="0"/>
+
+    <connection from="112413214#1" to="112413222#0" fromLane="0" toLane="0"/>
+    <connection from="112413214#1" to="112413214#2" fromLane="0" toLane="0"/>
+    <connection from="112413214#1" to="-112413214#1" fromLane="0" toLane="0"/>
+
+    <connection from="112413214#2" to="112413213#1" fromLane="0" toLane="0"/>
+    <connection from="112413214#2" to="112413218" fromLane="0" toLane="0"/>
+    <connection from="112413214#2" to="-112413213#0" fromLane="0" toLane="0"/>
+
+    <connection from="112413218" to="-112413218" fromLane="0" toLane="0"/>
+
+    <connection from="112413222#0" to="112413213#2" fromLane="0" toLane="0"/>
+    <connection from="112413222#0" to="-112413213#1" fromLane="0" toLane="0"/>
+    <connection from="112413222#0" to="-112413222#1" fromLane="0" toLane="0"/>
+
+    <connection from="1377392136" to="27496529#1" fromLane="1" toLane="1"/>
+    <connection from="1377392136" to="-1377392136" fromLane="1" toLane="1"/>
+
+    <connection from="1377393664" to="-1377393664" fromLane="0" toLane="0"/>
+
+    <connection from="258405450#0" to="-27534277#1" fromLane="1" toLane="1"/>
+    <connection from="258405450#0" to="258405450#2" fromLane="1" toLane="1"/>
+    <connection from="258405450#0" to="258405450#2" fromLane="2" toLane="2"/>
+    <connection from="258405450#0" to="258405450#2" fromLane="3" toLane="3"/>
+
+    <connection from="258405450#2" to="258405450#3" fromLane="1" toLane="1"/>
+    <connection from="258405450#2" to="258405450#3" fromLane="2" toLane="2"/>
+    <connection from="258405450#2" to="258405450#3" fromLane="3" toLane="3"/>
+
+    <connection from="258405450#3" to="27534276#0" fromLane="1" toLane="1"/>
+    <connection from="258405450#3" to="527655724#0" fromLane="1" toLane="2"/>
+    <connection from="258405450#3" to="527655724#0" fromLane="2" toLane="3"/>
+    <connection from="258405450#3" to="527655724#0" fromLane="3" toLane="4"/>
+
+    <connection from="27496523" to="96482032#0" fromLane="1" toLane="1"/>
+    <connection from="27496523" to="96482032#0" fromLane="2" toLane="2"/>
+    <connection from="27496523" to="96482032#0" fromLane="2" toLane="3"/>
+
+    <connection from="27496528" to="27496523" fromLane="1" toLane="1"/>
+    <connection from="27496528" to="27496523" fromLane="1" toLane="2"/>
+
+    <connection from="27496529#0" to="27496529#1" fromLane="1" toLane="1"/>
+    <connection from="27496529#0" to="-1377392136" fromLane="1" toLane="1"/>
+
+    <connection from="27496529#1" to="4560525#3" fromLane="1" toLane="1"/>
+
+    <connection from="27534276#0" to="523071730" fromLane="1" toLane="1"/>
+    <connection from="27534276#0" to="27534276#2" fromLane="1" toLane="1"/>
+    <connection from="27534276#0" to="523070540#0" fromLane="1" toLane="1"/>
+    <connection from="27534276#0" to="-27534276#0" fromLane="1" toLane="1"/>
+
+    <connection from="27534276#2" to="27534279" fromLane="1" toLane="0"/>
+    <connection from="27534276#2" to="27534276#3" fromLane="1" toLane="1"/>
+
+    <connection from="27534276#3" to="27534277#0" fromLane="1" toLane="1"/>
+
+    <connection from="27534277#0" to="-27534279" fromLane="1" toLane="0"/>
+    <connection from="27534277#0" to="27534277#1" fromLane="1" toLane="1"/>
+
+    <connection from="27534277#1" to="258405450#2" fromLane="1" toLane="1"/>
+    <connection from="27534277#1" to="-27534277#1" fromLane="1" toLane="1"/>
+
+    <connection from="27534279" to="27534277#1" fromLane="0" toLane="1"/>
+    <connection from="27534279" to="-27534277#0" fromLane="0" toLane="1"/>
+    <connection from="27534279" to="-27534279" fromLane="0" toLane="0"/>
+
+    <connection from="27534281#0" to="27534287#0" fromLane="1" toLane="1"/>
+    <connection from="27534281#0" to="27534281#2" fromLane="1" toLane="1"/>
+    <connection from="27534281#0" to="-523070538" fromLane="1" toLane="1"/>
+    <connection from="27534281#0" to="-27534281#0" fromLane="1" toLane="1"/>
+
+    <connection from="27534281#2" to="27534281#3" fromLane="1" toLane="1"/>
+    <connection from="27534281#2" to="968055991" fromLane="1" toLane="1"/>
+
+    <connection from="27534281#3" to="527655725#0" fromLane="1" toLane="1"/>
+    <connection from="27534281#3" to="-27534281#3" fromLane="1" toLane="1"/>
+
+    <connection from="27534287#0" to="27534287#1" fromLane="1" toLane="1"/>
+    <connection from="27534287#0" to="-671311712" fromLane="1" toLane="0"/>
+
+    <connection from="27534287#1" to="-27534287#1" fromLane="1" toLane="1"/>
+
+    <connection from="324535437" to="4560525#0" fromLane="1" toLane="1"/>
+    <connection from="324535437" to="4560525#0" fromLane="2" toLane="2"/>
+    <connection from="324535437" to="4560525#0" fromLane="2" toLane="3"/>
+
+    <connection from="4560525#0" to="4560525#2" fromLane="1" toLane="1"/>
+    <connection from="4560525#0" to="4560525#2" fromLane="2" toLane="2"/>
+    <connection from="4560525#0" to="4560525#2" fromLane="3" toLane="3"/>
+
+    <connection from="4560525#2" to="4560525#3" fromLane="1" toLane="1"/>
+    <connection from="4560525#2" to="4560525#3" fromLane="2" toLane="2"/>
+    <connection from="4560525#2" to="4560525#3" fromLane="3" toLane="3"/>
+
+    <connection from="4560525#3" to="1377393664" fromLane="1" toLane="0"/>
+    <connection from="4560525#3" to="4560525#4" fromLane="1" toLane="1"/>
+    <connection from="4560525#3" to="4560525#4" fromLane="2" toLane="2"/>
+    <connection from="4560525#3" to="4560525#4" fromLane="3" toLane="3"/>
+
+    <connection from="4560525#4" to="4560525#5" fromLane="1" toLane="1"/>
+    <connection from="4560525#4" to="4560525#5" fromLane="2" toLane="2"/>
+    <connection from="4560525#4" to="4560525#5" fromLane="3" toLane="3"/>
+
+    <connection from="4560525#5" to="27496528" fromLane="1" toLane="1"/>
+    <connection from="4560525#5" to="4560525#6" fromLane="1" toLane="1"/>
+    <connection from="4560525#5" to="4560525#6" fromLane="2" toLane="2"/>
+    <connection from="4560525#5" to="4560525#6" fromLane="3" toLane="3"/>
+
+    <connection from="457987586" to="14523436#0" fromLane="1" toLane="1"/>
+    <connection from="457987586" to="14523436#0" fromLane="2" toLane="2"/>
+    <connection from="457987586" to="14523436#0" fromLane="2" toLane="3"/>
+
+    <connection from="523070538" to="-27534281#0" fromLane="1" toLane="1"/>
+    <connection from="523070538" to="27534287#0" fromLane="1" toLane="1"/>
+    <connection from="523070538" to="27534281#2" fromLane="1" toLane="1"/>
+    <connection from="523070538" to="-523070538" fromLane="1" toLane="1"/>
+
+    <connection from="523070540#0" to="523070540#1" fromLane="1" toLane="1"/>
+    <connection from="523070540#0" to="523070538" fromLane="1" toLane="1"/>
+    <connection from="523070540#0" to="-523070540#0" fromLane="1" toLane="1"/>
+
+    <connection from="523070540#1" to="-523070540#1" fromLane="1" toLane="1"/>
+
+    <connection from="523071730" to="-523071730" fromLane="1" toLane="1"/>
+
+    <connection from="527655724#0" to="-27534281#3" fromLane="1" toLane="1"/>
+    <connection from="527655724#0" to="527655725#0" fromLane="2" toLane="1"/>
+    <connection from="527655724#0" to="527655725#0" fromLane="3" toLane="2"/>
+    <connection from="527655724#0" to="527655725#0" fromLane="4" toLane="3"/>
+
+    <connection from="527655725#0" to="-255792525" fromLane="1" toLane="1"/>
+    <connection from="527655725#0" to="527655725#1" fromLane="1" toLane="1"/>
+    <connection from="527655725#0" to="527655725#1" fromLane="2" toLane="2"/>
+    <connection from="527655725#0" to="527655725#1" fromLane="3" toLane="3"/>
+
+    <connection from="527655725#1" to="111636332" fromLane="1" toLane="1"/>
+    <connection from="527655725#1" to="527655725#3" fromLane="1" toLane="1"/>
+    <connection from="527655725#1" to="527655725#3" fromLane="2" toLane="2"/>
+    <connection from="527655725#1" to="527655725#3" fromLane="3" toLane="3"/>
+
+    <connection from="527655725#3"/>
+
+    <connection from="671311712" to="-27534287#0" fromLane="0" toLane="1"/>
+    <connection from="671311712" to="27534287#1" fromLane="0" toLane="1"/>
+    <connection from="671311712" to="-671311712" fromLane="0" toLane="0"/>
+
+    <connection from="780184919#0" to="-780184923#0" fromLane="0" toLane="0"/>
+    <connection from="780184919#0" to="780184919#1" fromLane="0" toLane="0"/>
+    <connection from="780184919#0" to="780184923#1" fromLane="0" toLane="0"/>
+    <connection from="780184919#0" to="-780184919#0" fromLane="0" toLane="0"/>
+
+    <connection from="780184919#1" to="-780184919#1" fromLane="0" toLane="0"/>
+
+    <connection from="780184920#0" to="-780184923#1" fromLane="0" toLane="0"/>
+    <connection from="780184920#0" to="780184920#1" fromLane="0" toLane="0"/>
+    <connection from="780184920#0" to="780184923#2" fromLane="0" toLane="0"/>
+    <connection from="780184920#0" to="-780184920#0" fromLane="0" toLane="0"/>
+
+    <connection from="780184920#1" to="-780184920#1" fromLane="0" toLane="0"/>
+
+    <connection from="780184921#0" to="-780184923#2" fromLane="0" toLane="0"/>
+    <connection from="780184921#0" to="780184921#1" fromLane="0" toLane="0"/>
+    <connection from="780184921#0" to="780184923#3" fromLane="0" toLane="0"/>
+    <connection from="780184921#0" to="-780184921#0" fromLane="0" toLane="0"/>
+
+    <connection from="780184921#1" to="-780184921#1" fromLane="0" toLane="0"/>
+
+    <connection from="780184923#0" to="780184919#1" fromLane="0" toLane="0"/>
+    <connection from="780184923#0" to="780184923#1" fromLane="0" toLane="0"/>
+    <connection from="780184923#0" to="-780184919#0" fromLane="0" toLane="0"/>
+    <connection from="780184923#0" to="-780184923#0" fromLane="0" toLane="0"/>
+
+    <connection from="780184923#1" to="780184920#1" fromLane="0" toLane="0"/>
+    <connection from="780184923#1" to="780184923#2" fromLane="0" toLane="0"/>
+    <connection from="780184923#1" to="-780184920#0" fromLane="0" toLane="0"/>
+    <connection from="780184923#1" to="-780184923#1" fromLane="0" toLane="0"/>
+
+    <connection from="780184923#2" to="780184921#1" fromLane="0" toLane="0"/>
+    <connection from="780184923#2" to="780184923#3" fromLane="0" toLane="0"/>
+    <connection from="780184923#2" to="-780184921#0" fromLane="0" toLane="0"/>
+    <connection from="780184923#2" to="-780184923#2" fromLane="0" toLane="0"/>
+
+    <connection from="780184923#3" to="112413214#1" fromLane="0" toLane="0"/>
+    <connection from="780184923#3" to="-112413214#0" fromLane="0" toLane="0"/>
+    <connection from="780184923#3" to="-780184923#3" fromLane="0" toLane="0"/>
+
+    <connection from="780184924#0" to="780184923#0" fromLane="0" toLane="0"/>
+    <connection from="780184924#0" to="780184924#1" fromLane="0" toLane="0"/>
+    <connection from="780184924#0" to="-780184924#0" fromLane="0" toLane="0"/>
+
+    <connection from="780184924#1" to="780184919#0" fromLane="0" toLane="0"/>
+    <connection from="780184924#1" to="780184924#2" fromLane="0" toLane="0"/>
+    <connection from="780184924#1" to="-780184924#1" fromLane="0" toLane="0"/>
+
+    <connection from="780184924#2" to="780184920#0" fromLane="0" toLane="0"/>
+    <connection from="780184924#2" to="780184924#3" fromLane="0" toLane="0"/>
+    <connection from="780184924#2" to="-780184924#2" fromLane="0" toLane="0"/>
+
+    <connection from="780184924#3" to="780184921#0" fromLane="0" toLane="0"/>
+    <connection from="780184924#3" to="780184924#4" fromLane="0" toLane="0"/>
+    <connection from="780184924#3" to="-780184924#3" fromLane="0" toLane="0"/>
+
+    <connection from="780184924#4" to="-780184923#3" fromLane="0" toLane="0"/>
+    <connection from="780184924#4" to="112413214#1" fromLane="0" toLane="0"/>
+    <connection from="780184924#4" to="-112413214#0" fromLane="0" toLane="0"/>
+
+    <connection from="939439509" to="527655725#1" fromLane="1" toLane="1"/>
+    <connection from="939439509" to="-255792525" fromLane="1" toLane="1"/>
+
+    <connection from="96482032#0" to="27496529#0" fromLane="1" toLane="1"/>
+    <connection from="96482032#0" to="96482032#1" fromLane="1" toLane="1"/>
+    <connection from="96482032#0" to="96482032#1" fromLane="2" toLane="2"/>
+    <connection from="96482032#0" to="96482032#1" fromLane="3" toLane="3"/>
+
+    <connection from="96482032#1" to="1377392136" fromLane="1" toLane="1"/>
+    <connection from="96482032#1" to="96482032#2" fromLane="1" toLane="1"/>
+    <connection from="96482032#1" to="96482032#2" fromLane="2" toLane="2"/>
+    <connection from="96482032#1" to="96482032#2" fromLane="3" toLane="3"/>
+
+    <connection from="96482032#2" to="324535437" fromLane="2" toLane="1"/>
+    <connection from="96482032#2" to="324535437" fromLane="3" toLane="2"/>
+
+    <connection from="968055991" to="-968055991" fromLane="1" toLane="1"/>
+
+    <crossing node="301868079" edges="457987586" priority="1" width="4.00" linkIndex="3" outlineShape="710.58,336.33 715.66,332.44 717.09,334.20 718.25,335.41 718.09,335.61 713.01,339.50 710.53,336.41 708.96,338.70 709.81,340.51 711.22,340.07"/>
+    <crossing node="302731512" edges="96482032#0" priority="1" width="4.00" linkIndex="4" outlineShape="710.19,341.91 703.10,348.38 703.03,348.44 703.10,348.38 701.75,347.12 700.31,346.18 699.80,345.98 707.54,338.92 708.63,340.17"/>
+    <crossing node="302731512" edges="96482032#1" priority="1" width="4.00" linkIndex="5" outlineShape="695.64,339.20 703.28,333.38 706.17,336.21 703.29,333.39 705.70,336.57 698.07,342.38 695.07,341.67 695.72,341.12 696.04,340.53 696.01,339.89"/>
+    <crossing node="302731512" edges="27496529#0" priority="1" width="4.00" linkIndex="6" outlineShape="693.59,345.70 692.72,342.62 694.07,342.17 695.07,341.67 695.72,341.12 696.04,340.53 696.01,339.89 695.90,339.67 696.57,341.53 697.44,344.61 697.66,345.38 697.15,345.29 695.42,345.33"/>
+    <crossing node="2577302689" edges="258405450#2" priority="1" width="4"/>
+    <crossing node="2577302690" edges="4560525#4" priority="1" width="4"/>
+</connections>

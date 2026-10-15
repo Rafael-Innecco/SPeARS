@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-10-15 17:10:59.906338 by Eclipse SUMO osmWebWizard.py v1.27.1.post664
+<configuration>
+    <net-file value="/home/rinnecco/Sumo/2026-10-15-17-07-07/osm.net.xml.gz"/>
+    <output-trip-file value="/home/rinnecco/Sumo/2026-10-15-17-07-07/osm.pedestrian.trips.xml"/>
+    <route-file value="/home/rinnecco/Sumo/2026-10-15-17-07-07/osm.pedestrian.rou.xml"/>
+    <persons value="True"/>
+    <prefix value="ped"/>
+    <vehicle-class value="pedestrian"/>
+    <fringe-factor value="1"/>
+    <seed value="43"/>
+    <max-distance value="2000.0"/>
+    <insertion-density value="10.0"/>
+</configuration>
+-->
+
+<!-- generated on 2026-10-15T17:10:59.884990-03:00 by Eclipse SUMO duarouter v1_27_1+0664-a8633c4e618
+<duarouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/duarouterConfiguration.xsd">
+
+    <input>
+        <net-file value="/home/rinnecco/Sumo/2026-10-15-17-07-07/osm.net.xml.gz"/>
+        <route-files value="/home/rinnecco/Sumo/2026-10-15-17-07-07/osm.pedestrian.trips.xml"/>
+    </input>
+
+    <output>
+        <output-file value="/home/rinnecco/Sumo/2026-10-15-17-07-07/osm.pedestrian.rou.xml"/>
+        <alternatives-output value="NUL"/>
+    </output>
+
+    <processing>
+        <routing-threads value="4"/>
+    </processing>
+
+    <report>
+        <no-warnings value="true"/>
+        <ignore-errors value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</duarouterConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="ped_pedestrian" vClass="pedestrian"/>
+    <person id="ped0" type="ped_pedestrian" depart="0.00">
+        <walk edges="-112413213#1 112413222#0 -112413214#1 -780184923#3 -780184923#2 -780184923#1 780184919#0"/>
+    </person>
+    <person id="ped1" type="ped_pedestrian" depart="76.71">
+        <walk edges="-780184924#1 780184924#0"/>
+    </person>
+    <person id="ped2" type="ped_pedestrian" depart="153.41">
+        <walk edges="112413222#0 -112413214#1 -780184923#3 780184921#0"/>
+    </person>
+    <person id="ped3" type="ped_pedestrian" depart="230.12">
+        <walk edges="780184924#0 -780184923#0 -780184923#1 780184923#2"/>
+    </person>
+    <person id="ped4" type="ped_pedestrian" depart="306.82">
+        <walk edges="-780184924#1 -780184924#2 -780184924#3 780184924#4 -112413214#1 112413222#0 -112413213#1 -112413218"/>
+    </person>
+    <person id="ped5" type="ped_pedestrian" depart="383.53">
+        <walk edges="112413214#2 112413214#1"/>
+    </person>
+    <person id="ped6" type="ped_pedestrian" depart="460.23">
+        <walk edges="-780184924#1 -780184924#2 -780184924#3 780184924#4 -112413214#1 112413222#0 -112413213#2"/>
+    </person>
+    <person id="ped7" type="ped_pedestrian" depart="536.94">
+        <walk edges="780184923#3 -780184923#2 -780184923#1 -780184923#0"/>
+    </person>
+    <person id="ped8" type="ped_pedestrian" depart="613.64">
+        <walk edges="780184924#2 -780184924#3 780184924#4 -112413214#1 112413214#2"/>
+    </person>
+    <person id="ped9" type="ped_pedestrian" depart="690.35">
+        <walk edges="-112413218 -112413213#1 112413222#0 -112413214#1 -780184923#3 -780184923#2 -780184923#1 -780184923#0 780184924#0"/>
+    </person>
+    <person id="ped10" type="ped_pedestrian" depart="767.05">
+        <walk edges="780184924#3 -780184920#0 -780184923#2"/>
+    </person>
+    <person id="ped11" type="ped_pedestrian" depart="843.76">
+        <walk edges="112413218 -112413213#1 112413222#0 -112413214#1 -780184923#3 -780184923#2 -780184923#1 780184919#0"/>
+    </person>
+    <person id="ped12" type="ped_pedestrian" depart="920.47">
+        <walk edges="780184921#1 -780184923#3 -112413214#1 112413222#0 -112413213#2"/>
+    </person>
+    <person id="ped13" type="ped_pedestrian" depart="997.17">
+        <walk edges="-112413222#1 112413214#1"/>
+    </person>
+    <person id="ped14" type="ped_pedestrian" depart="1073.88">
+        <walk edges="780184919#1 -780184923#1 -780184923#2 -780184923#3 -112413214#1 112413222#0 -112413213#1"/>
+    </person>
+    <person id="ped15" type="ped_pedestrian" depart="1150.58">
+        <walk edges="-112413222#1 -112413213#1 112413218"/>
+    </person>
+    <person id="ped16" type="ped_pedestrian" depart="1227.29">
+        <walk edges="96482032#2 -1377392136"/>
+    </person>
+    <person id="ped17" type="ped_pedestrian" depart="1303.99">
+        <walk edges="780184924#3 780184924#2"/>
+    </person>
+    <person id="ped18" type="ped_pedestrian" depart="1380.70">
+        <walk edges="-780184923#2 -780184923#1 780184919#1"/>
+    </person>
+    <person id="ped19" type="ped_pedestrian" depart="1457.40">
+        <walk edges="780184919#0 -780184923#1 -780184923#2 780184923#3"/>
+    </person>
+    <person id="ped20" type="ped_pedestrian" depart="1534.11">
+        <walk edges="780184924#0 780184924#1 -780184924#2"/>
+    </person>
+    <person id="ped21" type="ped_pedestrian" depart="1610.81">
+        <walk edges="780184919#1 -780184923#1 -780184923#2 -780184923#3 -112413214#1 112413222#0 -112413213#1 -112413218"/>
+    </person>
+    <person id="ped22" type="ped_pedestrian" depart="1687.52">
+        <walk edges="-780184923#2 -780184923#3"/>
+    </person>
+    <person id="ped23" type="ped_pedestrian" depart="1764.22">
+        <walk edges="780184923#2 -780184923#1 780184919#0"/>
+    </person>
+    <person id="ped24" type="ped_pedestrian" depart="1840.93">
+        <walk edges="-112413213#2 112413213#2 -112413213#1 -112413213#0"/>
+    </person>
+    <person id="ped25" type="ped_pedestrian" depart="1917.64">
+        <walk edges="112413214#2 -112413214#1 780184924#4"/>
+    </person>
+    <person id="ped26" type="ped_pedestrian" depart="1994.34">
+        <walk edges="-780184924#1 -780184924#2 -780184920#0 -780184923#2"/>
+    </person>
+    <person id="ped27" type="ped_pedestrian" depart="2071.05">
+        <walk edges="-780184921#0 -780184923#2 -780184923#1 780184919#0"/>
+    </person>
+    <person id="ped28" type="ped_pedestrian" depart="2147.75">
+        <walk edges="-112413214#0 -780184923#3 -780184923#2 -780184923#1 780184919#0"/>
+    </person>
+    <person id="ped29" type="ped_pedestrian" depart="2224.46">
+        <walk edges="780184920#0 -780184924#3 780184924#4 -112413214#1 112413222#0 112413213#1"/>
+    </person>
+    <person id="ped30" type="ped_pedestrian" depart="2301.16">
+        <walk edges="780184924#4 -780184924#3 -780184920#0 780184920#1"/>
+    </person>
+    <person id="ped31" type="ped_pedestrian" depart="2377.87">
+        <walk edges="112413222#0 -112413214#1 780184923#3"/>
+    </person>
+    <person id="ped32" type="ped_pedestrian" depart="2454.57">
+        <walk edges="-112413222#1 -112413214#1 780184924#4 -780184924#3 780184924#2"/>
+    </person>
+    <person id="ped33" type="ped_pedestrian" depart="2531.28">
+        <walk edges="780184919#0 -780184924#2 780184924#3"/>
+    </person>
+    <person id="ped34" type="ped_pedestrian" depart="2607.98">
+        <walk edges="780184924#3 -780184920#0"/>
+    </person>
+    <person id="ped35" type="ped_pedestrian" depart="2684.69">
+        <walk edges="780184920#0 -780184924#3 780184924#4 -112413214#1 112413214#2"/>
+    </person>
+    <person id="ped36" type="ped_pedestrian" depart="2761.40">
+        <walk edges="-780184920#1 -780184923#2 -780184923#3 -112413214#1 112413222#0 112413213#2"/>
+    </person>
+    <person id="ped37" type="ped_pedestrian" depart="2838.10">
+        <walk edges="112413213#1 112413222#0 -112413214#1 -780184923#3 -780184923#2 -780184923#1 -780184923#0"/>
+    </person>
+    <person id="ped38" type="ped_pedestrian" depart="2914.81">
+        <walk edges="780184923#1 -780184923#0 -780184924#0"/>
+    </person>
+    <person id="ped39" type="ped_pedestrian" depart="2991.51">
+        <walk edges="-780184924#0 -780184923#0 -780184923#1 -780184923#2 780184921#1"/>
+    </person>
+    <person id="ped40" type="ped_pedestrian" depart="3068.22">
+        <walk edges="-780184923#1 780184923#0"/>
+    </person>
+    <person id="ped41" type="ped_pedestrian" depart="3144.92">
+        <walk edges="-780184920#0 -780184923#2 -780184923#3 -112413214#1 112413222#0 112413213#1"/>
+    </person>
+    <person id="ped42" type="ped_pedestrian" depart="3221.63">
+        <walk edges="112413218 -112413213#1 -112413213#2"/>
+    </person>
+    <person id="ped43" type="ped_pedestrian" depart="3298.33">
+        <walk edges="780184923#0 -780184919#0"/>
+    </person>
+    <person id="ped44" type="ped_pedestrian" depart="3375.04">
+        <walk edges="780184924#3 -780184920#0 -780184920#1"/>
+    </person>
+    <person id="ped45" type="ped_pedestrian" depart="3451.74">
+        <walk edges="112413214#1 780184924#4"/>
+    </person>
+    <person id="ped46" type="ped_pedestrian" depart="3528.45">
+        <walk edges="780184924#2 -780184924#3 -780184921#0 780184923#3"/>
+    </person>
+</routes>

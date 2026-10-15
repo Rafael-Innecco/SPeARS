@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-10-15T18:20:00.351988-03:00 by Eclipse SUMO netconvert v1_27_1+0664-a8633c4e618
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="osm.net.xml"/>
+    </input>
+
+    <output>
+        <plain-output-prefix value="plain"/>
+        <output.street-names value="true"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <pedestrian>
+        <walkingareas value="1"/>
+    </pedestrian>
+
+</netconvertConfiguration>
+-->
+
+<tlLogics version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tllogic_file.xsd">
+    <tlLogic id="2577302689" type="actuated" programID="0" offset="0">
+        <phase duration="82" state="GGG" minDur="5" maxDur="50"/>
+        <phase duration="3"  state="yyy"/>
+        <phase duration="5"  state="rrr"/>
+    </tlLogic>
+    <tlLogic id="2577302690" type="actuated" programID="0" offset="0">
+        <phase duration="82" state="GGG" minDur="5" maxDur="50"/>
+        <phase duration="3"  state="yyy"/>
+        <phase duration="5"  state="rrr"/>
+    </tlLogic>
+    <tlLogic id="2577302695" type="actuated" programID="0" offset="0">
+        <phase duration="82" state="GGG" minDur="5" maxDur="50"/>
+        <phase duration="3"  state="yyy"/>
+        <phase duration="5"  state="rrr"/>
+    </tlLogic>
+    <tlLogic id="301868079" type="actuated" programID="0" offset="0">
+        <phase duration="77" state="GGGr" minDur="5" maxDur="50" next="0 1"/>
+        <phase duration="3"  state="yyyr"/>
+        <phase duration="5"  state="rrrG"/>
+        <phase duration="5"  state="rrrr"/>
+    </tlLogic>
+    <tlLogic id="302731512" type="actuated" programID="0" offset="0">
+        <phase duration="72" state="gGGGrrG" minDur="5" maxDur="50"/>
+        <phase duration="5"  state="gGGGrrr"/>
+        <phase duration="3"  state="yyyyrrr"/>
+        <phase duration="5"  state="rrrrGGG"/>
+        <phase duration="5"  state="rrrrrrr"/>
+    </tlLogic>
+    <tlLogic id="cluster_2577302693_302284789" type="actuated" programID="0" offset="0">
+        <phase duration="42" state="GGGGrr" minDur="5" maxDur="50"/>
+        <phase duration="3"  state="Gyyyrr"/>
+        <phase duration="42" state="GrrrGg" minDur="5" maxDur="50"/>
+        <phase duration="3"  state="Grrryy"/>
+    </tlLogic>
+    <tlLogic id="cluster_302284684_3312393279" type="actuated" programID="0" offset="0">
+        <phase duration="82" state="GGG" minDur="5" maxDur="50"/>
+        <phase duration="3"  state="yyy"/>
+        <phase duration="5"  state="rrr"/>
+    </tlLogic>
+
+    <connection from="258405450#2" to="258405450#3" fromLane="1" toLane="1" tl="2577302689" linkIndex="0"/>
+    <connection from="258405450#2" to="258405450#3" fromLane="2" toLane="2" tl="2577302689" linkIndex="1"/>
+    <connection from="258405450#2" to="258405450#3" fromLane="3" toLane="3" tl="2577302689" linkIndex="2"/>
+    <connection from="27534281#3" to="527655725#0" fromLane="1" toLane="1" tl="cluster_2577302693_302284789" linkIndex="4"/>
+    <connection from="27534281#3" to="-27534281#3" fromLane="1" toLane="1" tl="cluster_2577302693_302284789" linkIndex="5"/>
+    <connection from="324535437" to="4560525#0" fromLane="1" toLane="1" tl="cluster_302284684_3312393279" linkIndex="0"/>
+    <connection from="324535437" to="4560525#0" fromLane="2" toLane="2" tl="cluster_302284684_3312393279" linkIndex="1"/>
+    <connection from="324535437" to="4560525#0" fromLane="2" toLane="3" tl="cluster_302284684_3312393279" linkIndex="2"/>
+    <connection from="4560525#0" to="4560525#2" fromLane="1" toLane="1" tl="2577302695" linkIndex="0"/>
+    <connection from="4560525#0" to="4560525#2" fromLane="2" toLane="2" tl="2577302695" linkIndex="1"/>
+    <connection from="4560525#0" to="4560525#2" fromLane="3" toLane="3" tl="2577302695" linkIndex="2"/>
+    <connection from="4560525#4" to="4560525#5" fromLane="1" toLane="1" tl="2577302690" linkIndex="0"/>
+    <connection from="4560525#4" to="4560525#5" fromLane="2" toLane="2" tl="2577302690" linkIndex="1"/>
+    <connection from="4560525#4" to="4560525#5" fromLane="3" toLane="3" tl="2577302690" linkIndex="2"/>
+    <connection from="457987586" to="14523436#0" fromLane="1" toLane="1" tl="301868079" linkIndex="0"/>
+    <connection from="457987586" to="14523436#0" fromLane="2" toLane="2" tl="301868079" linkIndex="1"/>
+    <connection from="457987586" to="14523436#0" fromLane="2" toLane="3" tl="301868079" linkIndex="2"/>
+    <connection from="527655724#0" to="-27534281#3" fromLane="1" toLane="1" tl="cluster_2577302693_302284789" linkIndex="0"/>
+    <connection from="527655724#0" to="527655725#0" fromLane="2" toLane="1" tl="cluster_2577302693_302284789" linkIndex="1"/>
+    <connection from="527655724#0" to="527655725#0" fromLane="3" toLane="2" tl="cluster_2577302693_302284789" linkIndex="2"/>
+    <connection from="527655724#0" to="527655725#0" fromLane="4" toLane="3" tl="cluster_2577302693_302284789" linkIndex="3"/>
+    <connection from="96482032#0" to="27496529#0" fromLane="1" toLane="1" tl="302731512" linkIndex="0"/>
+    <connection from="96482032#0" to="96482032#1" fromLane="1" toLane="1" tl="302731512" linkIndex="1"/>
+    <connection from="96482032#0" to="96482032#1" fromLane="2" toLane="2" tl="302731512" linkIndex="2"/>
+    <connection from="96482032#0" to="96482032#1" fromLane="3" toLane="3" tl="302731512" linkIndex="3"/>
+</tlLogics>

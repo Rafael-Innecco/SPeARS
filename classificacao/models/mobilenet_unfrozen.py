@@ -4,7 +4,7 @@ import torch.nn as nn
 
 from models.mobilenet import MobileNet
 
-UNFROZEN_BLOCKS = 4
+UNFROZEN_BLOCKS = 2
 
 
 class MobileNetUnfrozen(MobileNet):

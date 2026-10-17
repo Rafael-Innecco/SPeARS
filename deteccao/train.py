@@ -16,6 +16,8 @@ def main():
         cfg = yaml.safe_load(f)   
 
     arch = cfg.pop('model')
+    cfg.setdefault('name', os.path.splitext(os.path.basename(cfg_path))[0])
+    cfg['project'] = os.path.abspath('runs')
 
     model = YOLO(arch)
     model.train(**cfg)

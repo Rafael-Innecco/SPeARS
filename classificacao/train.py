@@ -181,7 +181,7 @@ def parse_args():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--model", default="models.mobilenet.MobileNet")
     p.add_argument("--data-root", default="pa100k/")
-    p.add_argument("--epochs", type=int, default=100)
+    p.add_argument("--epochs", type=int, default=50)
     p.add_argument("--batch-size", type=int, default=64)
     p.add_argument("--lr", type=float, default=1e-3)
     p.add_argument(
@@ -219,7 +219,7 @@ def parse_args():
     p.add_argument(
         "--patience",
         type=int,
-        default=10,
+        default=25,
         help="Number of epochs without improvement before stopping training",
     )
     return p.parse_args()

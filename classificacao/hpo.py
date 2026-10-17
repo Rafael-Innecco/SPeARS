@@ -23,7 +23,7 @@ def parse_args():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--model", default="models.mobilenet.MobileNet")
     p.add_argument("--data-root", default="pa100k/")
-    p.add_argument("--epochs", type=int, default=10)
+    p.add_argument("--epochs", type=int, default=25)
     p.add_argument("--batch-size", type=int, default=64)
     p.add_argument("--num-workers", type=int, default=6)
     p.add_argument("--num-classes", type=int, default=2)
@@ -31,7 +31,7 @@ def parse_args():
     p.add_argument("--device", default=None,
                    choices=[None, "cuda", "mps", "cpu"],
                    help="Force a device. Default: cuda > mps > cpu, auto-detected.")
-    p.add_argument("--max-evals", type=int, default=75)
+    p.add_argument("--max-evals", type=int, default=100)
     p.add_argument("--trials-path", default="hyperopt_trials.p")
     return p.parse_args()
 

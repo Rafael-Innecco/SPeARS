@@ -3,7 +3,7 @@ import numpy as np
 import onnxruntime as rt
 
 
-IMG_SZ=1280 
+IMG_SZ=960
 PADDING_COLOR=114
 
 

@@ -1,0 +1,16 @@
+names:
+  0: person
+  1: wheelchair
+  2: rollator
+  3: crutch
+  4: cane
+
+train:
+  - PMMA/yolo/images/train
+  - graz/images/train
+val:
+  - PMMA/yolo/images/val
+  - graz/images/val
+test:
+  - PMMA/yolo/images/test
+  - graz/images/test

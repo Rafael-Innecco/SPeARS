@@ -59,7 +59,7 @@ def nearest_existing(target, lo, hi, images_dir):
     for d in range(hi - lo + 1):
         for cand in (target + d, target - d):
             if lo <= cand <= hi and os.path.exists(
-                    os.path.join(images_dir, f"{cand:06d}.png")):
+                    os.path.join(images_dir, f"{cand:06d}{config.IMAGE_EXT}")):
                 return cand
     return None
 
@@ -96,7 +96,7 @@ def main():
             continue
 
         from PIL import Image
-        img = Image.open(os.path.join(args.images_dir, f"{gid:06d}.png"))
+        img = Image.open(os.path.join(args.images_dir, f"{gid:06d}{config.IMAGE_EXT}"))
         boxes = anns_by_image.get(gid, [])
         ax.imshow(img)
         for a in boxes:
@@ -107,9 +107,10 @@ def main():
             ax.text(x, y - 3, categories.get(a["category_id"], str(a["category_id"])),
                     color="black", fontsize=6, fontweight="bold",
                     bbox=dict(facecolor=color, edgecolor="none", pad=0.5))
-        ax.set_title(f"{name} | {gid:06d}.png | {len(boxes)} boxes", fontsize=10)
+        ax.set_title(f"{name} | {gid:06d}{config.IMAGE_EXT} | {len(boxes)} boxes",
+                     fontsize=10)
         ax.axis("off")
-        print(f"{name:>6}: {gid:06d}.png  ({len(boxes)} boxes)")
+        print(f"{name:>6}: {gid:06d}{config.IMAGE_EXT}  ({len(boxes)} boxes)")
 
     fig.suptitle(f"video {args.key}  ({label})  ids {g_lo:06d}-{g_hi:06d}", fontsize=13)
     plt.tight_layout(rect=(0, 0, 1, 0.95))

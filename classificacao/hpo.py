@@ -25,6 +25,8 @@ def parse_args():
     p.add_argument("--data-root", default="pa100k/")
     p.add_argument("--epochs", type=int, default=25)
     p.add_argument("--batch-size", type=int, default=64)
+    p.add_argument("--label-smoothing", type=float, default=0.0,
+                   help="Label smoothing for the training loss, in [0, 1).")
     p.add_argument("--num-workers", type=int, default=6)
     p.add_argument("--num-classes", type=int, default=2)
     p.add_argument("--seed", type=int, default=42)
@@ -130,7 +132,7 @@ def main():
     preprocess = model_cls.preprocess
 
     train_df, val_df, test_df = make_splits(args.data_root)
-    criterion = nn.CrossEntropyLoss()
+    criterion = nn.CrossEntropyLoss(label_smoothing=args.label_smoothing)
 
     # lr and wd span orders of magnitude, so sample them on a log scale.
     # b1 stays strictly below 1.0 (1.0 is invalid for Adam).

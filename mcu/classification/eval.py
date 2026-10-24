@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 from tqdm import tqdm
 
-from model import Model, preprocess, warmup
+from model import Model
 
 
 MODEL = 'mobilevit_unfrozen.onnx'
@@ -39,13 +39,11 @@ if __name__ == '__main__':
     images = df['image'].values
     labels = df[LABEL].values
 
-    warmup(model)
-
     tp = tn = fp = fn = 0
 
     for image, label in tqdm(zip(images, labels)):
         img = cv2.imdecode(np.frombuffer(image['bytes'], np.uint8), cv2.IMREAD_COLOR)
-        pred = model(preprocess(img))
+        pred = model(img)
 
         tp += pred == 1 and label == 1
         fp += pred == 1 and label == 0

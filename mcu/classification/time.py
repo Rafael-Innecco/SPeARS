@@ -2,7 +2,7 @@ from time import perf_counter
 
 import numpy as np
 
-from model import Model, preprocess, warmup
+from model import Model, _preprocess, IMG_W, IMG_H
 
 
 MODEL = 'mobilevit_unfrozen.onnx'
@@ -12,6 +12,11 @@ RUNS = 100
 
 def random_img():
     return np.random.randint(0, 256, (SRC_SHAPE[1], SRC_SHAPE[0], 3), dtype=np.uint8)
+
+
+def warmup(model: Model, runs=5):
+    for _ in range(runs):
+        model(np.random.rand(1, 3, IMG_H, IMG_W).astype(np.float32))
 
 
 if __name__ == '__main__':
@@ -24,7 +29,7 @@ if __name__ == '__main__':
         img = random_img()
 
         t0 = perf_counter()
-        x = preprocess(img)
+        x = _preprocess(img)
         t1 = perf_counter()
         model(x)
         t2 = perf_counter()

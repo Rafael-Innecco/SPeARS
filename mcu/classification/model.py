@@ -6,20 +6,7 @@ import onnxruntime as rt
 IMG_H = 256
 IMG_W = 110
 
-
-class Model:
-    def __init__(self, weights_path: str, threshold: float = 0.5):
-        self.sess = rt.InferenceSession(weights_path, providers=rt.get_available_providers())
-        self.input_name = self.sess.get_inputs()[0].name
-        self.threshold = threshold
-
-    def __call__(self, img: np.ndarray) -> int:
-        logits = self.sess.run(None, {self.input_name: img})[0][0]
-        prob = np.exp(logits[1]) / (np.exp(logits[1]) + np.exp(logits[0]))
-        return prob > self.threshold
-
-
-def letterbox(img: np.ndarray):
+def _letterbox(img: np.ndarray):
     """Pad an (H, W, C) image with black to the height:width aspect ratio, then
     resize it to height x width."""
     h, w = img.shape[:2]
@@ -38,13 +25,21 @@ def letterbox(img: np.ndarray):
     return cv2.resize(img, (IMG_W, IMG_H), interpolation=cv2.INTER_AREA)
 
 
-def preprocess(img: np.ndarray):
+def _preprocess(img: np.ndarray):
     """Letterbox a BGR (H, W, C) uint8 image into a (1, C, H, W) float tensor in
     [0, 1], kept in BGR order like the Apple MobileViT checkpoints expect."""
-    img = letterbox(img).astype(np.float32) / 255.0
+    img = _letterbox(img).astype(np.float32) / 255.0
     return np.transpose(img, (2, 0, 1))[None]
 
 
-def warmup(model: Model, runs=5):
-    for _ in range(runs):
-        model(np.random.rand(1, 3, IMG_H, IMG_W).astype(np.float32))
+class Model:
+    def __init__(self, weights_path: str, threshold: float = 0.5):
+        self.sess = rt.InferenceSession(weights_path, providers=rt.get_available_providers())
+        self.input_name = self.sess.get_inputs()[0].name
+        self.threshold = threshold
+
+    def __call__(self, img: np.ndarray) -> int:
+        img = _preprocess(img)
+        logits = self.sess.run(None, {self.input_name: img})[0][0]
+        prob = np.exp(logits[1]) / (np.exp(logits[1]) + np.exp(logits[0]))
+        return prob > self.threshold

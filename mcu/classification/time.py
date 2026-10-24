@@ -5,7 +5,7 @@ import numpy as np
 from model import Model, preprocess, warmup
 
 
-MODEL = 'mobilenetv3_model_v2.onnx'
+MODEL = 'mobilevit_unfrozen.onnx'
 SRC_SHAPE = (74, 197)  # (w, h), median PA-100K crop
 RUNS = 100
 

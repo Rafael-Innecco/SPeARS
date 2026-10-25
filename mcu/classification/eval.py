@@ -31,7 +31,7 @@ def load_pa100k(data_folder):
 
 
 if __name__ == '__main__':
-    model = Model(MODEL, threshold=THRESHOLD)
+    model = Model(MODEL)
 
     df = load_pa100k(DATA_ROOT)["test"]
     print(f"eval with {len(df)} images")
@@ -43,7 +43,7 @@ if __name__ == '__main__':
 
     for image, label in tqdm(zip(images, labels)):
         img = cv2.imdecode(np.frombuffer(image['bytes'], np.uint8), cv2.IMREAD_COLOR)
-        pred = model(img)
+        pred = model(img, threshold=THRESHOLD)
 
         tp += pred == 1 and label == 1
         fp += pred == 1 and label == 0

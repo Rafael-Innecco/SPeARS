@@ -33,13 +33,12 @@ def _preprocess(img: np.ndarray):
 
 
 class Model:
-    def __init__(self, weights_path: str, threshold: float = 0.5):
+    def __init__(self, weights_path: str):
         self.sess = rt.InferenceSession(weights_path, providers=rt.get_available_providers())
         self.input_name = self.sess.get_inputs()[0].name
-        self.threshold = threshold
 
-    def __call__(self, img: np.ndarray) -> int:
+    def __call__(self, img: np.ndarray, threshold: float = 0.5) -> int:
         img = _preprocess(img)
         logits = self.sess.run(None, {self.input_name: img})[0][0]
         prob = np.exp(logits[1]) / (np.exp(logits[1]) + np.exp(logits[0]))
-        return prob > self.threshold
+        return prob > threshold

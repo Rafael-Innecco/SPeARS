@@ -46,19 +46,14 @@ def _preprocess(img):
     return img
 
 
-def _postprocess(out, orig_shape):
+def _postprocess(out, orig_shape, conf):
+    """filter boxes by min confidence and change coordinates from letterboxed
+       image back to original image"""
     p = _get_letterboxing_params(orig_shape)
-    x0, y0, r = p['left'], p['top'], p['r']
-    new_rows = []
-
-    for (x1, y1, x2, y2, score, class_id) in out:
-        x1 = (x1 - x0) / r
-        y1 = (y1 - y0) / r
-        x2 = (x2 - x0) / r
-        y2 = (y2 - y0) / r
-        new_rows.append(np.array([x1, y1, x2, y2, score, class_id]))
-
-    return np.vstack(new_rows)
+    out = out[out[:, 4] > conf].copy()
+    out[:, [0, 2]] = (out[:, [0, 2]] - p['left']) / p['r']
+    out[:, [1, 3]] = (out[:, [1, 3]] - p['top']) / p['r']
+    return out
 
 
 class Model:
@@ -76,7 +71,7 @@ class Model:
 
         self.reset_time_stats()
 
-    def __call__(self, img: np.ndarray) -> np.ndarray:
+    def __call__(self, img: np.ndarray, conf: float = 0.25) -> np.ndarray:
         # original h, w
         original_shape = img.shape[:2]
 
@@ -89,7 +84,7 @@ class Model:
         t_inf = perf_counter() - t_inf
 
         t_post = perf_counter()
-        out = _postprocess(pred.reshape(-1, 6), original_shape)
+        out = _postprocess(pred.reshape(-1, 6), original_shape, conf)
         t_post = perf_counter() - t_post
 
         self.times['pre'].append(t_pre)

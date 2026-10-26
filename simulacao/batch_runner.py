@@ -17,6 +17,9 @@ from itertools import product
 # Get the directory where this script resides
 THISDIR = os.path.dirname(os.path.abspath(__file__))
 
+DEFAULT_FOLDER = "brasil-nove-julho"
+DEFAULT_TLS_ID = "cluster_1550389888_1550389890_28800609_28800741"
+
 
 def create_controller_config(
     controller_type: str,
@@ -42,31 +45,42 @@ def create_controller_config(
         "classification_frr": classification_frr,
     }
 
-    config_file = os.path.join(THISDIR, config_path)
+    config_file = os.path.abspath(os.path.join(THISDIR, config_path))
     with open(config_file, "w") as f:
         yaml.dump(config, f, default_flow_style=False)
 
     return config_file
 
 
-def run_simulation(seed: int, ttl: int, config_path: str) -> str:
+def run_simulation(
+    seed: int,
+    ttl: int,
+    config_path: str,
+    folder: str = DEFAULT_FOLDER,
+    tls_id: str = DEFAULT_TLS_ID,
+) -> str:
     """
     Run a single simulation with the given seed and controller config.
     Returns the output line from runner.py (CSV formatted).
     """
     try:
+        cmd = [
+            sys.executable,
+            os.path.join(THISDIR, "runner.py"),
+            "--nogui",
+            "--folder",
+            folder,
+            "--tls-id",
+            tls_id,
+            "--controller-config",
+            config_path,
+            "--seed",
+            str(seed),
+            "--ttl",
+            str(ttl),
+        ]
         result = subprocess.run(
-            [
-                sys.executable,
-                os.path.join(THISDIR, "runner.py"),
-                "--nogui",
-                "--controller-config",
-                config_path,
-                "--seed",
-                str(seed),
-                "--ttl",
-                str(ttl),
-            ],
+            cmd,
             capture_output=True,
             text=True,
             timeout=300,  # 5 minute timeout per simulation
@@ -110,11 +124,19 @@ def run_batch(
     classification_far_values: list[float],
     classification_frr_values: list[float],
     output_csv: str = "simulation_results.csv",
+    folder: str = DEFAULT_FOLDER,
+    tls_id: str = DEFAULT_TLS_ID,
 ) -> None:
     """
     Run a batch of simulations with all combinations of parameters.
     Results are written to a CSV file.
     """
+    if not os.path.isabs(folder):
+        if os.path.isdir(folder):
+            folder = os.path.abspath(folder)
+        else:
+            folder = os.path.abspath(os.path.join(THISDIR, folder))
+
     output_path = os.path.join(THISDIR, output_csv)
 
     # CSV header (matches the output from runner.py)
@@ -154,6 +176,8 @@ def run_batch(
     )
 
     print(f"Starting batch run: {total_runs} total simulations")
+    print(f"Simulation folder: {folder}")
+    print(f"TLS ID: {tls_id}")
     print(f"Results will be written to: {output_path}")
 
     with open(output_path, "w", newline="") as csvfile:
@@ -210,7 +234,7 @@ def run_batch(
             )
 
             # Run simulation
-            output_line = run_simulation(seed, ttl, config_path)
+            output_line = run_simulation(seed, ttl, config_path, folder=folder, tls_id=tls_id)
 
             if output_line:
                 # Parse the output and write to CSV
@@ -313,6 +337,20 @@ def get_options():
         help="Output CSV filename (default: simulation_results.csv)",
     )
 
+    # Scenario options
+    parser.add_argument(
+        "--folder",
+        type=str,
+        default=DEFAULT_FOLDER,
+        help=f"Folder containing simulation files (default: {DEFAULT_FOLDER})",
+    )
+    parser.add_argument(
+        "--tls-id",
+        type=str,
+        default=DEFAULT_TLS_ID,
+        help=f"Traffic light system ID (default: {DEFAULT_TLS_ID})",
+    )
+
     return parser.parse_args()
 
 
@@ -330,4 +368,6 @@ if __name__ == "__main__":
         classification_far_values=args.classification_far,
         classification_frr_values=args.classification_frr,
         output_csv=args.output,
+        folder=args.folder,
+        tls_id=args.tls_id,
     )

@@ -20,13 +20,16 @@ from threading import Lock
 # Get the directory where this script resides
 THISDIR = os.path.dirname(os.path.abspath(__file__))
 
+DEFAULT_FOLDER = "brasil-nove-julho"
+DEFAULT_TLS_ID = "cluster_1550389888_1550389890_28800609_28800741"
+
 # Lock for CSV writes to prevent corruption
 csv_lock = Lock()
 
 
-def setup_worker_directory(worker_id: int) -> str:
+def setup_worker_directory(worker_id: int, source_folder: str = DEFAULT_FOLDER) -> str:
     """
-    Set up a worker's own subdirectory with copies of all necessary files.
+    Set up a worker's own subdirectory with copies of all necessary simulation files.
     Returns the path to the worker directory.
     """
     worker_dir = os.path.join(THISDIR, f".worker_{worker_id}")
@@ -34,9 +37,9 @@ def setup_worker_directory(worker_id: int) -> str:
     # Create worker directory
     os.makedirs(worker_dir, exist_ok=True)
 
-    # Copy all necessary files from THISDIR to worker_dir
-    for filename in os.listdir(THISDIR):
-        src = os.path.join(THISDIR, filename)
+    # Copy all necessary simulation files from source_folder to worker_dir
+    for filename in os.listdir(source_folder):
+        src = os.path.join(source_folder, filename)
         dst = os.path.join(worker_dir, filename)
 
         # Skip directories and already-copied files
@@ -46,11 +49,24 @@ def setup_worker_directory(worker_id: int) -> str:
             continue
 
         # Copy simulation files
-        if filename.endswith((".xml", ".py", ".sumocfg", ".net")):
+        if filename.endswith((".xml", ".sumocfg", ".net", ".yaml", ".gz")):
             try:
                 shutil.copy2(src, dst)
             except Exception as e:
                 print(f"Warning: Could not copy {filename}: {e}", file=sys.stderr)
+
+    # If custom_types.xml is not in worker_dir, check THISDIR or DEFAULT_FOLDER
+    if not os.path.exists(os.path.join(worker_dir, "custom_types.xml")):
+        for candidate in [
+            os.path.join(THISDIR, "custom_types.xml"),
+            os.path.join(THISDIR, DEFAULT_FOLDER, "custom_types.xml"),
+        ]:
+            if os.path.exists(candidate):
+                try:
+                    shutil.copy2(candidate, os.path.join(worker_dir, "custom_types.xml"))
+                    break
+                except Exception as e:
+                    pass
 
     return worker_dir
 
@@ -104,24 +120,30 @@ def run_simulation_in_worker(
     seed: int,
     ttl: int,
     config_path: str,
+    tls_id: str = DEFAULT_TLS_ID,
 ) -> tuple[int, str | None, str]:
     """
     Run a single simulation in the worker's directory.
     Returns: (seed,  output_line, status_message)
     """
     try:
+        cmd = [
+            sys.executable,
+            os.path.join(THISDIR, "runner.py"),
+            "--nogui",
+            "--folder",
+            work_dir,
+            "--tls-id",
+            tls_id,
+            "--controller-config",
+            config_path,
+            "--seed",
+            str(seed),
+            "--ttl",
+            str(ttl),
+        ]
         result = subprocess.run(
-            [
-                sys.executable,
-                os.path.join(work_dir, "runner.py"),
-                "--nogui",
-                "--controller-config",
-                config_path,
-                "--seed",
-                str(seed),
-                "--ttl",
-                str(ttl),
-            ],
+            cmd,
             capture_output=True,
             text=True,
             timeout=600,  # 10 minute timeout
@@ -150,6 +172,8 @@ def worker_process(
     task_queue: list[tuple],
     output_csv: str,
     total_runs: int,
+    folder: str = DEFAULT_FOLDER,
+    tls_id: str = DEFAULT_TLS_ID,
 ) -> int:
     """
     Main worker process. Each worker:
@@ -160,7 +184,7 @@ def worker_process(
     Returns number of successful simulations.
     """
     # Set up worker directory once
-    work_dir = setup_worker_directory(worker_id)
+    work_dir = setup_worker_directory(worker_id, folder)
 
     success_count = 0
     run_count = 0
@@ -199,7 +223,7 @@ def worker_process(
 
             # Run simulation
             seed_result, output_line, status_msg = run_simulation_in_worker(
-                work_dir, seed, ttl, config_path
+                work_dir, seed, ttl, config_path, tls_id
             )
 
             # Write result to CSV (thread-safe)
@@ -267,11 +291,19 @@ def run_batch(
     classification_frr_values: list[float],
     output_csv: str = "simulation_results.csv",
     num_workers: int = 4,
+    folder: str = DEFAULT_FOLDER,
+    tls_id: str = DEFAULT_TLS_ID,
 ) -> None:
     """
     Run a batch of simulations with all combinations of parameters.
     Distributes work to workers, each with their own directory.
     """
+    if not os.path.isabs(folder):
+        if os.path.isdir(folder):
+            folder = os.path.abspath(folder)
+        else:
+            folder = os.path.abspath(os.path.join(THISDIR, folder))
+
     output_path = os.path.join(THISDIR, output_csv)
 
     # CSV header
@@ -312,6 +344,8 @@ def run_batch(
     )
 
     print(f"Starting batch run: {total_runs} total simulations")
+    print(f"Simulation folder: {folder}")
+    print(f"TLS ID: {tls_id}")
     print(f"Using {num_workers} parallel workers")
     print(f"Results will be written to: {output_path}")
     print()
@@ -355,6 +389,8 @@ def run_batch(
                 task_lists[worker_id],
                 output_path,
                 total_runs,
+                folder,
+                tls_id,
             )
             for worker_id in range(num_workers)
         ]
@@ -462,6 +498,20 @@ def get_options():
         help="Number of parallel workers (default: 4)",
     )
 
+    # Scenario options
+    parser.add_argument(
+        "--folder",
+        type=str,
+        default=DEFAULT_FOLDER,
+        help=f"Folder containing simulation files (default: {DEFAULT_FOLDER})",
+    )
+    parser.add_argument(
+        "--tls-id",
+        type=str,
+        default=DEFAULT_TLS_ID,
+        help=f"Traffic light system ID (default: {DEFAULT_TLS_ID})",
+    )
+
     return parser.parse_args()
 
 
@@ -480,4 +530,6 @@ if __name__ == "__main__":
         classification_frr_values=args.classification_frr,
         output_csv=args.output,
         num_workers=args.workers,
+        folder=args.folder,
+        tls_id=args.tls_id,
     )

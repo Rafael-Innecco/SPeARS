@@ -34,7 +34,9 @@ import subprocess
 import xml.etree.ElementTree as ET
 
 # the directory in which this script resides
-THISDIR = os.path.dirname(__file__)
+THISDIR = os.path.dirname(os.path.abspath(__file__))
+if THISDIR not in sys.path:
+    sys.path.append(THISDIR)
 
 
 # we need to import python modules from the $SUMO_HOME/tools directory
@@ -55,7 +57,9 @@ from trafficControl import *
 from sumoBridge import SumoControllerBridge
 from metricsMontior import MetricsMonitor
 
-TLSID = "cluster_1550389888_1550389890_28800609_28800741"
+DEFAULT_FOLDER = "brasil-nove-julho"
+DEFAULT_TLS_ID = "cluster_1550389888_1550389890_28800609_28800741"
+TLSID = DEFAULT_TLS_ID
 
 DURATION = 18000
 
@@ -218,7 +222,7 @@ def read_sumo_stats(filepath):
     }
 
 
-def run():
+def run(tls_id: str = DEFAULT_TLS_ID):
     random.seed(args.seed)
     """execute the TraCI control loop"""
     # track the duration for which the green phase of the vehicles has been
@@ -229,12 +233,12 @@ def run():
     activeRequest = False
 
     controller, controller_type = build_traffic_controller(
-        TLSID, args.controller_config
+        tls_id, args.controller_config
     )
     controller_bridge = SumoControllerBridge(
-        TLSID, controller, [key for key in PEDESTRIAN_TYPES_INFO], args.ttl
+        tls_id, controller, [key for key in PEDESTRIAN_TYPES_INFO], args.ttl
     )
-    monitor = MetricsMonitor(TLSID, controller.topology.movements)
+    monitor = MetricsMonitor(tls_id, controller.topology.movements)
 
     # main loop. do something every simulation step until no more vehicles are
     # loaded or running
@@ -276,6 +280,18 @@ def get_options():
         "--nogui",
         action="store_true",
         help="run the commandline version of sumo",
+    )
+    optParser.add_argument(
+        "--folder",
+        type=str,
+        default=None,
+        help=f"simulation folder (default: current directory if osm.sumocfg exists, else {DEFAULT_FOLDER})",
+    )
+    optParser.add_argument(
+        "--tls-id",
+        type=str,
+        default=None,
+        help=f"traffic light system ID (default: {DEFAULT_TLS_ID})",
     )
     optParser.add_argument(
         "--controller-config",
@@ -369,6 +385,42 @@ if __name__ == "__main__":
     # load whether to run with or without GUI
     args = get_options()
 
+    tls_id = args.tls_id if args.tls_id else DEFAULT_TLS_ID
+
+    if args.folder:
+        sim_folder = args.folder
+        if not os.path.isabs(sim_folder):
+            if os.path.isdir(sim_folder):
+                sim_folder = os.path.abspath(sim_folder)
+            else:
+                sim_folder = os.path.abspath(os.path.join(THISDIR, sim_folder))
+    elif os.path.exists("osm.sumocfg"):
+        sim_folder = os.getcwd()
+    else:
+        sim_folder = os.path.abspath(os.path.join(THISDIR, DEFAULT_FOLDER))
+
+    if not os.path.isabs(args.controller_config):
+        for candidate in [
+            args.controller_config,
+            os.path.join(sim_folder, args.controller_config),
+            os.path.join(THISDIR, args.controller_config),
+            os.path.join(THISDIR, DEFAULT_FOLDER, args.controller_config),
+        ]:
+            if os.path.exists(candidate):
+                args.controller_config = os.path.abspath(candidate)
+                break
+
+    os.chdir(sim_folder)
+
+    if not os.path.exists(PEDESTRIAN_TYPES_FILE):
+        for candidate in [
+            os.path.join(THISDIR, "custom_types.xml"),
+            os.path.join(THISDIR, DEFAULT_FOLDER, "custom_types.xml"),
+        ]:
+            if os.path.exists(candidate):
+                PEDESTRIAN_TYPES_FILE = os.path.abspath(candidate)
+                break
+
     # this script has been called from the command line. It will start sumo as a
     # server, then connect and run
     if args.nogui:
@@ -389,7 +441,7 @@ if __name__ == "__main__":
     # this is the normal way of using traci. sumo is started as a
     # subprocess and then the python script connects and runs
     traci.start(
-        [sumoBinary, "-c", os.path.join(XML_FOLDER, "osm.sumocfg")],
+        [sumoBinary, "-c", "osm.sumocfg"],
         stdout=subprocess.PIPE,
     )
-    run()
+    run(tls_id)

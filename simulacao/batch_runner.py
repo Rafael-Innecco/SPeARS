@@ -234,7 +234,9 @@ def run_batch(
             )
 
             # Run simulation
-            output_line = run_simulation(seed, ttl, config_path, folder=folder, tls_id=tls_id)
+            output_line = run_simulation(
+                seed, ttl, config_path, folder=folder, tls_id=tls_id
+            )
 
             if output_line:
                 # Parse the output and write to CSV

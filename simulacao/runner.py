@@ -31,6 +31,7 @@ from os.path import isfile
 import sys
 import argparse
 import subprocess
+from typing import Literal
 import xml.etree.ElementTree as ET
 
 # the directory in which this script resides
@@ -61,39 +62,80 @@ DEFAULT_FOLDER = "brasil-nove-julho"
 DEFAULT_TLS_ID = "cluster_1550389888_1550389890_28800609_28800741"
 TLSID = DEFAULT_TLS_ID
 
-DURATION = 18000
-
-# 31340 viagens / dia => periodo = (24*60*60) / 31340 ≃ 2.757
-BASE_PERIOD = 2.757
-
-TOTAL_BY_AGE = 9249
-TOTAL_OVER_60 = 2601
-
-TOTAL_INDIVIDUAL_MOTORIZED = 27369
-TOTAL_PEDESTRIAN = 3062
+DURATION = 3 * 60 * 60
 
 
-# Indicates the proportion of trips that should by taken by cars
-CAR_MULTIPLIER = TOTAL_INDIVIDUAL_MOTORIZED / (
-    TOTAL_PEDESTRIAN + TOTAL_INDIVIDUAL_MOTORIZED
-)
+@dataclass
+class EstatisticasTransito:
+    automoveis: list[int]
+    pedestres: list[int]
+    total_idade: int
+    total_idoso: int
+    prob_mobilidade: float
 
-PEDESTRIAN_MULTIPLIER = TOTAL_PEDESTRIAN / (
-    TOTAL_PEDESTRIAN + TOTAL_INDIVIDUAL_MOTORIZED
-)
+
+CONTAGEM_CET: dict[str, dict[str, EstatisticasTransito]] = {
+    "brasil-nove-julho": {
+        "manha": EstatisticasTransito(
+            automoveis=[2933, 2614, 1478],
+            pedestres=[146, 199, 105],
+            total_idade=9249,
+            total_idoso=2601,
+            prob_mobilidade=0.063,
+        ),
+        "tarde": EstatisticasTransito(
+            automoveis=[2557, 2492, 2452],
+            pedestres=[116, 209, 80],
+            total_idade=9249,
+            total_idoso=2601,
+            prob_mobilidade=0.063,
+        ),
+    },
+    "santo-amaro": {
+        "manha": EstatisticasTransito(
+            automoveis=[1409 + 1270, 1375 + 1303, 1296 + 1192],
+            pedestres=[605 + 255, 776 + 253, 523 + 171],
+            total_idade=31301,
+            total_idoso=8379,
+            prob_mobilidade=0.063,
+        ),
+        "tarde": EstatisticasTransito(
+            automoveis=[1285 + 1155, 1160 + 1314, 920 + 1373],
+            pedestres=[411 + 212, 599 + 267, 546 + 276],
+            total_idade=31301,
+            total_idoso=8379,
+            prob_mobilidade=0.063,
+        ),
+    },
+}
+
+
+def generate_car_periods(place: str, time_of_day: str) -> str:
+    stats = CONTAGEM_CET[place][time_of_day]
+    periods = [(60 * 60) / num for num in stats.automoveis]
+    return f"{periods[0]},{periods[1]},{periods[2]}"
+
+
+def generate_pedestrian_periods(place: str, time_of_day: str, ped_type: str):
+    stats = CONTAGEM_CET[place][time_of_day]
+
+    multiplier = 1
+    if ped_type == "elderly":
+        multiplier = (1 - stats.prob_mobilidade) * (
+            stats.total_idoso / stats.total_idade
+        )
+    elif ped_type == "mobility_aid":
+        multiplier = stats.prob_mobilidade
+    else:
+        multiplier = (1 - stats.prob_mobilidade) * (
+            1 - stats.total_idoso / stats.total_idade
+        )
+
+    periods = [(60 * 60) / (num * multiplier) for num in stats.pedestres]
+    return f"{periods[0]},{periods[1]},{periods[2]}"
+
 
 # Data for São Paulo, taken from https://www.ibge.gov.br/estatisticas/sociais/populacao/34889-pessoas-com-deficiencia-e-as-desigualdades-sociais-no-brasil.html
-MOBILITY_AID_MULTIPLIER = 0.063
-
-ELDERLY_MULTIPLIER = (1 - MOBILITY_AID_MULTIPLIER) * (TOTAL_OVER_60 / TOTAL_BY_AGE)
-REGULAR_MULTIPLIER = (1 - MOBILITY_AID_MULTIPLIER) * (1 - TOTAL_OVER_60 / TOTAL_BY_AGE)
-
-# Since smaller period = more trips, divide the base period by the multipliers
-REG_PED_PERIOD = BASE_PERIOD / (REGULAR_MULTIPLIER * PEDESTRIAN_MULTIPLIER)
-ELD_PED_PERIOD = BASE_PERIOD / (ELDERLY_MULTIPLIER * PEDESTRIAN_MULTIPLIER)
-MBA_PED_PERIOD = BASE_PERIOD / (MOBILITY_AID_MULTIPLIER * PEDESTRIAN_MULTIPLIER)
-CAR_PERIOD = BASE_PERIOD / CAR_MULTIPLIER
-# CAR_PERIOD = BASE_PERIOD
 
 XML_FOLDER = ""
 PEDESTRIAN_TYPES_FILE = "custom_types.xml"
@@ -101,18 +143,14 @@ PEDESTRIAN_TYPES_INFO = {
     "regular": {
         "routes-file": "regular.pedestrians.trip.xml",
         "prefix": "ped",
-        "period": REG_PED_PERIOD,
-        # "period": BASE_PERIOD,
     },
     "elderly": {
         "routes-file": "elderly.pedestrians.trip.xml",
         "prefix": "ePed",
-        "period": ELD_PED_PERIOD,
     },
     "mobility_aid": {
         "routes-file": "mobility_aid.pedestrians.trip.xml",
         "prefix": "mPed",
-        "period": MBA_PED_PERIOD,
     },
 }
 
@@ -284,7 +322,7 @@ def get_options():
     optParser.add_argument(
         "--folder",
         type=str,
-        default=None,
+        default=DEFAULT_FOLDER,
         help=f"simulation folder (default: current directory if osm.sumocfg exists, else {DEFAULT_FOLDER})",
     )
     optParser.add_argument(
@@ -310,6 +348,15 @@ def get_options():
         type=int,
         default=0,
         help="steps before a override is discarded",
+    )
+    optParser.add_argument(
+        "--tod", type=str, default="manha", help="Time of day for demand generation"
+    )
+    optParser.add_argument(
+        "--scenario",
+        type=str,
+        default="brasil-nove-julho",
+        help="statistics to use for demand generation",
     )
     args = optParser.parse_args()
     return args
@@ -341,18 +388,22 @@ def generate_trips(type, file, prefix, period, seed=42):
                 PEDESTRIAN_TYPES_FILE,
                 "--binomial",
                 "4",
-                "--period",
-                period,
+                f"--period={period}",
                 "--fringe-factor",
                 "max",
+                "-L",
+                "-l",
             ]
         )
     )
 
 
-def generate_car_trips(file, seed=42):
+EDGE_WEIGHTS_PREFIX = "edge_weights"
+
+
+def generate_car_trips(file, period, seed=42):
     # generate the pedestrians for this simulation
-    print(f"Generating car trips with period {CAR_PERIOD}")
+    print(f"Generating car trips with period {period}")
     randomTrips.main(
         randomTrips.get_options(
             [
@@ -371,10 +422,13 @@ def generate_car_trips(file, seed=42):
                 f'departPos="random" arrivalPos="random" ',
                 "--binomial",
                 "4",
-                "--period",
-                CAR_PERIOD,
+                f"--period={period}",
                 "--fringe-factor",
                 "max",
+                "-L",
+                "-l",
+                "--weights-prefix",
+                EDGE_WEIGHTS_PREFIX,
             ]
         )
     )
@@ -433,10 +487,12 @@ if __name__ == "__main__":
     for ped_type, info in PEDESTRIAN_TYPES_INFO.items():
         out_file = info["routes-file"]
         prefix = info["prefix"]
-        period = info["period"]
+        period = generate_pedestrian_periods(args.scenario, args.tod, ped_type)
         generate_trips(ped_type, out_file, prefix, period, args.seed)
 
-    generate_car_trips(PASSENGER_TRIPS_FILE, args.seed)
+    generate_car_trips(
+        PASSENGER_TRIPS_FILE, generate_car_periods(args.scenario, args.tod), args.seed
+    )
 
     # this is the normal way of using traci. sumo is started as a
     # subprocess and then the python script connects and runs

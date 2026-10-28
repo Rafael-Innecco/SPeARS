@@ -63,7 +63,9 @@ def setup_worker_directory(worker_id: int, source_folder: str = DEFAULT_FOLDER) 
         ]:
             if os.path.exists(candidate):
                 try:
-                    shutil.copy2(candidate, os.path.join(worker_dir, "custom_types.xml"))
+                    shutil.copy2(
+                        candidate, os.path.join(worker_dir, "custom_types.xml")
+                    )
                     break
                 except Exception as e:
                     pass
@@ -121,6 +123,8 @@ def run_simulation_in_worker(
     ttl: int,
     config_path: str,
     tls_id: str = DEFAULT_TLS_ID,
+    tod: str = "manha",
+    scenario: str = DEFAULT_FOLDER
 ) -> tuple[int, str | None, str]:
     """
     Run a single simulation in the worker's directory.
@@ -135,6 +139,10 @@ def run_simulation_in_worker(
             work_dir,
             "--tls-id",
             tls_id,
+            "--tod",
+            tod,
+            "--scenario",
+            scenario,
             "--controller-config",
             config_path,
             "--seed",
@@ -174,6 +182,8 @@ def worker_process(
     total_runs: int,
     folder: str = DEFAULT_FOLDER,
     tls_id: str = DEFAULT_TLS_ID,
+    tod: str = "manha",
+    scenario: str = DEFAULT_FOLDER
 ) -> int:
     """
     Main worker process. Each worker:
@@ -223,7 +233,7 @@ def worker_process(
 
             # Run simulation
             seed_result, output_line, status_msg = run_simulation_in_worker(
-                work_dir, seed, ttl, config_path, tls_id
+                work_dir, seed, ttl, config_path, tls_id, tod, scenario
             )
 
             # Write result to CSV (thread-safe)
@@ -293,6 +303,8 @@ def run_batch(
     num_workers: int = 4,
     folder: str = DEFAULT_FOLDER,
     tls_id: str = DEFAULT_TLS_ID,
+    tod: str = "manha",
+    scenario: str = DEFAULT_FOLDER
 ) -> None:
     """
     Run a batch of simulations with all combinations of parameters.
@@ -346,6 +358,8 @@ def run_batch(
     print(f"Starting batch run: {total_runs} total simulations")
     print(f"Simulation folder: {folder}")
     print(f"TLS ID: {tls_id}")
+    print(f"TOD: {tod}")
+    print(f"Scenario: {scenario}")
     print(f"Using {num_workers} parallel workers")
     print(f"Results will be written to: {output_path}")
     print()
@@ -391,6 +405,8 @@ def run_batch(
                 total_runs,
                 folder,
                 tls_id,
+                tod,
+                scenario
             )
             for worker_id in range(num_workers)
         ]
@@ -511,6 +527,12 @@ def get_options():
         default=DEFAULT_TLS_ID,
         help=f"Traffic light system ID (default: {DEFAULT_TLS_ID})",
     )
+    parser.add_argument(
+        "--tod", type=str, default="manha", help="Time of day for demand generation"
+    )
+    parser.add_argument(
+        "--scenario", type=str, default="manha", help="scenario for demand generation"
+    )
 
     return parser.parse_args()
 
@@ -532,4 +554,6 @@ if __name__ == "__main__":
         num_workers=args.workers,
         folder=args.folder,
         tls_id=args.tls_id,
+        tod=args.tod,
+        scenario=args.scenario
     )

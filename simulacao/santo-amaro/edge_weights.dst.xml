@@ -1,0 +1,12 @@
+<edgedata>
+    <interval id="dst" begin="0" end="10800.0" totalWeight="2350.00">
+        <edge id="E1" value="1000.00"/>
+        <edge id="4560525#6" value="1000.00"/>
+        <edge id="14523436#0" value="100.00"/>
+        <edge id="523071730" value="50.00"/>
+        <edge id="523070540#1" value="50.00"/>
+        <edge id="27534287#1" value="50.00"/>
+        <edge id="-27534281#0" value="50.00"/>
+        <edge id="-255792525" value="50.00"/>
+    </interval>
+</edgedata>

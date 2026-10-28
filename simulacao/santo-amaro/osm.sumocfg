@@ -7,8 +7,8 @@
 
     <input>
         <net-file value="osm.net.xml"/>
-        <route-files value="osm.passenger.trips.xml,osm.pedestrian.rou.xml"/>
-        <additional-files value="osm.poly.xml.gz,output.add.xml"/>
+        <route-files value="passenger.trips.xml,elderly.pedestrians.trip.xml,regular.pedestrians.trip.xml,mobility_aid.pedestrians.trip.xml"/>
+        <additional-files value="osm.poly.xml.gz,output.add.xml,custom_types.xml"/>
     </input>
 
     <output>

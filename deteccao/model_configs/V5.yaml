@@ -1,0 +1,9 @@
+name: "V5"
+model: "yolo26n.pt"
+data: "dataset-tiled.yaml" 
+epochs: 50
+batch: 8
+imgsz: 960
+patience: 15
+save_period: 1
+seed: 42069

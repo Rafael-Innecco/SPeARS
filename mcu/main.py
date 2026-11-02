@@ -50,6 +50,7 @@ def main():
     parser.add_argument("--host", default="localhost")
     parser.add_argument("--port", type=int, default=5000)
     parser.add_argument("--region", type=int, nargs=4, metavar=("X1", "Y1", "X2", "Y2"))
+    parser.add_argument("--classif-thresh", type=float, default=CLASSIFICATION_THRESHOLD)
     args = parser.parse_args()
 
     camera = NetworkCamera(args.host, args.port)
@@ -57,7 +58,7 @@ def main():
     detector = Detector(frame.shape[1::-1], args.region)
 
     while frame is not None:
-        detections = detector(frame, DETECTION_THRESHOLD, CLASSIFICATION_THRESHOLD)
+        detections = detector(frame, DETECTION_THRESHOLD, args.classif_thresh)
         camera.send(detections)
         print(detections)
         frame = camera.read()

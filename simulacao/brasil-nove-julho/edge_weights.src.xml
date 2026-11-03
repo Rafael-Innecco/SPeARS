@@ -1,11 +1,11 @@
 <edgedata>
-    <interval id="src" begin="0" end="10800.0" totalWeight="825.00">
-        <edge id="992815316#0" value="100.00"/>
+    <interval id="src" begin="0" end="10800.0" totalWeight="4425.00">
+        <edge id="992815316#0" value="1000.00"/>
         <edge id="944859331" value="100.00"/>
-        <edge id="8149120#0" value="100.00"/>
+        <edge id="8149120#0" value="1000.00"/>
         <edge id="407755669#0" value="100.00"/>
-        <edge id="255845158#0" value="100.00"/>
-        <edge id="231350475#0" value="100.00"/>
+        <edge id="255845158#0" value="1000.00"/>
+        <edge id="231350475#0" value="1000.00"/>
         <edge id="426605965#0" value="75.00"/>
         <edge id="427018761#0" value="50.00"/>
         <edge id="255905293#0" value="50.00"/>

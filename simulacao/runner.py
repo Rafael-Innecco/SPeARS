@@ -77,7 +77,7 @@ class EstatisticasTransito:
 CONTAGEM_CET: dict[str, dict[str, EstatisticasTransito]] = {
     "brasil-nove-julho": {
         "manha": EstatisticasTransito(
-            automoveis=[2933, 2614, 1478],
+            automoveis=[2933, 2614, 2478],
             pedestres=[146, 199, 105],
             total_idade=9249,
             total_idoso=2601,
@@ -391,8 +391,6 @@ def generate_trips(type, file, prefix, period, seed=42):
                 f"--period={period}",
                 "--fringe-factor",
                 "max",
-                "-L",
-                "-l",
             ]
         )
     )

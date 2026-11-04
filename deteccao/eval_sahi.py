@@ -11,9 +11,11 @@ Examples:
     python eval_sahi.py --no-sahi --weights ../runs/detect/train-30/weights/best.pt
     python eval_sahi.py --confusion-matrix figs
     python eval_sahi.py --confusion-matrix figs --merge-aids
+    python eval_sahi.py --weights runs/V5/weights/best_int8.onnx
 """
 
 import argparse
+import ast
 import os
 import shutil
 import tempfile
@@ -27,6 +29,7 @@ import yaml
 from sahi import AutoDetectionModel
 from sahi.predict import get_sliced_prediction
 from tabulate import SEPARATING_LINE, tabulate
+from tqdm import tqdm
 from ultralytics.utils.metrics import ConfusionMatrix, ap_per_class, box_iou
 
 IMG_EXTS = (".jpg", ".jpeg", ".png", ".webp", ".bmp")
@@ -43,6 +46,13 @@ def find_latest_weights(runs_dir):
     if not weights:
         raise SystemExit(f"no */weights/best.pt under {runs_dir}")
     return weights[-1]
+
+
+def onnx_imgsz(weights):
+    import onnxruntime
+
+    meta = onnxruntime.InferenceSession(str(weights)).get_modelmeta().custom_metadata_map
+    return max(ast.literal_eval(meta["imgsz"]))
 
 
 def run_arg(weights, key, default):
@@ -159,7 +169,7 @@ def evaluate_sahi(weights, images, names, args):
     tp, conf, pred_cls, target_cls, target_img = [], [], [], [], []
     confusion = ConfusionMatrix(names=names) if args.confusion_matrix else None
 
-    for i, image in enumerate(images, 1):
+    for image in tqdm(images, desc="SAHI eval", unit="img"):
         (w, h), boxes, classes, scores = predict(image, model, args)
         gt_cls, gt_boxes = load_labels(label_path(image), w, h)
         iou = box_iou(torch.from_numpy(gt_boxes), torch.from_numpy(boxes)).numpy()
@@ -176,8 +186,6 @@ def evaluate_sahi(weights, images, names, args):
                 conf=args.cm_conf,
                 iou_thres=args.cm_iou,
             )
-        if i % 100 == 0 or i == len(images):
-            print(f"  {i}/{len(images)} images", flush=True)
 
     tp = np.concatenate(tp).reshape(-1, len(iouv))
     target_cls = np.concatenate(target_cls)
@@ -277,7 +285,8 @@ def main():
                     help="--no-sahi only; default: imgsz from the run's args.yaml")
     ap.add_argument("--batch", type=int, default=16, help="--no-sahi only")
     ap.add_argument("--workers", type=int, default=4, help="--no-sahi only")
-    ap.add_argument("--slice", type=int, default=1280)
+    ap.add_argument("--slice", type=int, default=None,
+                    help="default: ONNX export size, else 1280")
     ap.add_argument("--overlap", type=float, default=0.2)
     ap.add_argument("--conf", type=float, default=0.001)
     ap.add_argument("--nms-iou", type=float, default=0.7,
@@ -308,6 +317,14 @@ def main():
         raise SystemExit("--merge-aids requires --confusion-matrix")
 
     weights = Path(args.weights) if args.weights else find_latest_weights(args.runs_dir)
+    if weights.suffix == ".onnx":
+        export_size = onnx_imgsz(weights)
+        for opt in ("slice", "imgsz"):
+            if getattr(args, opt) not in (None, export_size):
+                raise SystemExit(f"--{opt} must equal the ONNX export size {export_size}")
+        args.slice = args.imgsz = export_size
+        args.device = args.device or "cpu"
+    args.slice = args.slice or 1280
     dirs, names = load_split_dirs(args.data, args.split, args.source)
 
     print(f"weights: {weights}")

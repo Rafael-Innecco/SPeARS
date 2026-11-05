@@ -1,9 +1,9 @@
 name: "V6"
-model: "yolo26n.pt"
+model: "yolo11n.pt"
 data: "dataset-tiled.yaml" 
 epochs: 50
 batch: 8
-imgsz: 1280
+imgsz: 640
 patience: 15
-save_period: 1
+save_period: 5
 seed: 42069

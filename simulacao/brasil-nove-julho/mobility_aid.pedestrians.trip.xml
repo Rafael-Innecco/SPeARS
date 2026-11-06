@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-10-29 20:00:02.847710 by Eclipse SUMO runner.py v1.27.1.post664
+<!-- generated on 2026-11-05 19:55:17.700967 by Eclipse SUMO runner.py v1.27.1.post664
 <configuration>
     <net-file value="osm.net.xml"/>
     <additional-files value="custom_types.xml"/>
@@ -10,113 +10,14 @@
     <trip-attributes value="departPos=&quot;random&quot; arrivalPos=&quot;random&quot; type=&quot;mobility_aid&quot;"/>
     <fringe-factor value="max"/>
     <min-distance value="1.0"/>
-    <end value="10800.0"/>
-    <period value="391.38943248532286 287.1500358937545 544.2176870748299"/>
+    <end value="300.0"/>
+    <period value="492.61083743842363 273.41079972658923 714.2857142857143"/>
     <binomial value="4"/>
 </configuration>
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <person id="mPed0" depart="31.00" departPos="random" type="mobility_aid">
-        <walk from="-426605965#2" to="-14520983" arrivalPos="random"/>
-    </person>
-    <person id="mPed1" depart="98.00" departPos="random" type="mobility_aid">
+    <person id="mPed0" depart="98.00" departPos="random" type="mobility_aid">
         <walk from="-426605965#0" to="-427018817#2" arrivalPos="random"/>
-    </person>
-    <person id="mPed2" depart="878.00" departPos="random" type="mobility_aid">
-        <walk from="-231350472#1" to="-944859331" arrivalPos="random"/>
-    </person>
-    <person id="mPed3" depart="1023.00" departPos="random" type="mobility_aid">
-        <walk from="-27660281" to="978464928#0" arrivalPos="random"/>
-    </person>
-    <person id="mPed4" depart="1085.00" departPos="random" type="mobility_aid">
-        <walk from="426605965#0" to="427018817#2" arrivalPos="random"/>
-    </person>
-    <person id="mPed5" depart="1304.00" departPos="random" type="mobility_aid">
-        <walk from="-427018829#2" to="-427018817#1" arrivalPos="random"/>
-    </person>
-    <person id="mPed6" depart="1791.00" departPos="random" type="mobility_aid">
-        <walk from="944859331" to="-427018829#1" arrivalPos="random"/>
-    </person>
-    <person id="mPed7" depart="2073.00" departPos="random" type="mobility_aid">
-        <walk from="-426605965#2" to="913476519#0" arrivalPos="random"/>
-    </person>
-    <person id="mPed8" depart="2447.00" departPos="random" type="mobility_aid">
-        <walk from="-697192485" to="-255905293#0" arrivalPos="random"/>
-    </person>
-    <person id="mPed9" depart="2856.00" departPos="random" type="mobility_aid">
-        <walk from="255905293#0" to="-944859331" arrivalPos="random"/>
-    </person>
-    <person id="mPed10" depart="2968.00" departPos="random" type="mobility_aid">
-        <walk from="-407755669#0" to="-697192485" arrivalPos="random"/>
-    </person>
-    <person id="mPed11" depart="3261.00" departPos="random" type="mobility_aid">
-        <walk from="-14520983" to="-231350462" arrivalPos="random"/>
-    </person>
-    <person id="mPed12" depart="3262.00" departPos="random" type="mobility_aid">
-        <walk from="-427018817#2" to="27639662" arrivalPos="random"/>
-    </person>
-    <person id="mPed13" depart="3296.00" departPos="random" type="mobility_aid">
-        <walk from="407755669#0" to="-427018829#2" arrivalPos="random"/>
-    </person>
-    <person id="mPed14" depart="3415.00" departPos="random" type="mobility_aid">
-        <walk from="-427018817#2" to="27660302#1" arrivalPos="random"/>
-    </person>
-    <person id="mPed15" depart="3444.00" departPos="random" type="mobility_aid">
-        <walk from="-231350462" to="427018817#2" arrivalPos="random"/>
-    </person>
-    <person id="mPed16" depart="3609.00" departPos="random" type="mobility_aid">
-        <walk from="231350475#0" to="913476519#0" arrivalPos="random"/>
-    </person>
-    <person id="mPed17" depart="3824.00" departPos="random" type="mobility_aid">
-        <walk from="-944859331" to="231350479#3" arrivalPos="random"/>
-    </person>
-    <person id="mPed18" depart="4234.00" departPos="random" type="mobility_aid">
-        <walk from="407755669#0" to="-697192485" arrivalPos="random"/>
-    </person>
-    <person id="mPed19" depart="4423.00" departPos="random" type="mobility_aid">
-        <walk from="-27639662" to="-426605965#0" arrivalPos="random"/>
-    </person>
-    <person id="mPed20" depart="4630.00" departPos="random" type="mobility_aid">
-        <walk from="427018761#0" to="-697192485" arrivalPos="random"/>
-    </person>
-    <person id="mPed21" depart="5198.00" departPos="random" type="mobility_aid">
-        <walk from="8149120#0" to="-426605965#2" arrivalPos="random"/>
-    </person>
-    <person id="mPed22" depart="5254.00" departPos="random" type="mobility_aid">
-        <walk from="-426605965#0" to="-427018817#2" arrivalPos="random"/>
-    </person>
-    <person id="mPed23" depart="5552.00" departPos="random" type="mobility_aid">
-        <walk from="-427018817#2" to="-407755669#0" arrivalPos="random"/>
-    </person>
-    <person id="mPed24" depart="5934.00" departPos="random" type="mobility_aid">
-        <walk from="-426605965#0" to="-697192485" arrivalPos="random"/>
-    </person>
-    <person id="mPed25" depart="6672.00" departPos="random" type="mobility_aid">
-        <walk from="-427018817#1" to="-231350472#1" arrivalPos="random"/>
-    </person>
-    <person id="mPed26" depart="7034.00" departPos="random" type="mobility_aid">
-        <walk from="231350475#0" to="-231350462" arrivalPos="random"/>
-    </person>
-    <person id="mPed27" depart="7428.00" departPos="random" type="mobility_aid">
-        <walk from="427018761#0" to="-27639662" arrivalPos="random"/>
-    </person>
-    <person id="mPed28" depart="8177.00" departPos="random" type="mobility_aid">
-        <walk from="-231350462" to="-27639662" arrivalPos="random"/>
-    </person>
-    <person id="mPed29" depart="9991.00" departPos="random" type="mobility_aid">
-        <walk from="-427018829#1" to="-636342225" arrivalPos="random"/>
-    </person>
-    <person id="mPed30" depart="10375.00" departPos="random" type="mobility_aid">
-        <walk from="255845158#0" to="-427018761#2" arrivalPos="random"/>
-    </person>
-    <person id="mPed31" depart="10467.00" departPos="random" type="mobility_aid">
-        <walk from="-27660302#1" to="-427018817#1" arrivalPos="random"/>
-    </person>
-    <person id="mPed32" depart="10594.00" departPos="random" type="mobility_aid">
-        <walk from="-426605965#2" to="-27660281" arrivalPos="random"/>
-    </person>
-    <person id="mPed33" depart="10751.00" departPos="random" type="mobility_aid">
-        <walk from="-427018817#2" to="-944859331" arrivalPos="random"/>
     </person>
 </routes>

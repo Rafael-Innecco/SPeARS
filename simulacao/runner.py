@@ -276,7 +276,7 @@ def run(tls_id: str = DEFAULT_TLS_ID):
     controller_bridge = SumoControllerBridge(
         tls_id, controller, [key for key in PEDESTRIAN_TYPES_INFO], args.ttl
     )
-    monitor = MetricsMonitor(tls_id, controller.topology.movements)
+    monitor = MetricsMonitor(tls_id, controller.topology)
 
     # main loop. do something every simulation step until no more vehicles are
     # loaded or running

@@ -18,8 +18,8 @@ from trafficControl import *
 
 
 class MetricsMonitor:
-
-    def __init__(self, tls_id, movements: list[Movement]):
+    def __init__(self, tls_id, topology: IntersectionTopology):
+        movements = topology.movements
         self.tls_id = tls_id
         # crossing edge -> signal index
         self.crossings = {}
@@ -39,13 +39,11 @@ class MetricsMonitor:
             for m in movements
             if m.movement_type == MovementType.PEDESTRIAN
         }
-        self.ped_edges |= set(self.crossings)  # include time spent on the crossing
 
         self.dt = traci.simulation.getDeltaT()
         self.veh_wait = defaultdict(float)  # vid -> seconds stopped
         self.ped_wait = defaultdict(float)  # pid -> seconds stopped
-        self.ped_type = {}  # pid -> type
-        self.series = []  # (t, n_veh_waiting, n_ped_waiting)
+        self.waitped_type = {}  # pid -> type
 
         self.prev = defaultdict(set)  # edge -> pids on it last step
         self.active = {}  # (pid, edge) -> entry record
@@ -60,28 +58,25 @@ class MetricsMonitor:
         self.veh_passed = set()  # vids that have cleared the intersection
         self.ped_crossed = 0  # completed crossings (all pedestrian types)
         self.t_start = traci.simulation.getTime()
-        self.tp_series = []  # (t, cumulative_vehicles, cumulative_crossings)
+
+        self.topology: IntersectionTopology = topology
 
     def _track_waiting(self, now):
-        n_v = n_p = 0
         for lane in self.veh_lanes:
             for vid in traci.lane.getLastStepVehicleIDs(lane):
                 if traci.vehicle.getSpeed(vid) < 0.1:
                     self.veh_wait[vid] += self.dt
-                    n_v += 1
                 else:
                     self.veh_wait.setdefault(vid, 0.0)  # seen, but not waiting
 
         for edge in self.ped_edges:
             for pid in traci.edge.getLastStepPersonIDs(edge):
-                self.ped_type.setdefault(pid, traci.person.getTypeID(pid))
+                waitid = f"{pid}_{edge}"
+                self.waitped_type.setdefault(waitid, traci.person.getTypeID(pid))
                 if traci.person.getSpeed(pid) < 0.1:
-                    self.ped_wait[pid] += self.dt
-                    n_p += 1
+                    self.ped_wait[waitid] += self.dt
                 else:
-                    self.ped_wait.setdefault(pid, 0.0)
-
-        self.series.append((now, n_v, n_p))
+                    self.ped_wait.setdefault(waitid, 0.0)
 
     def _track_throughput(self, now):
         for edge in self.veh_exit_edges:
@@ -89,7 +84,6 @@ class MetricsMonitor:
                 # only count vehicles that actually came through our incoming lanes
                 if vid in self.veh_wait and vid not in self.veh_passed:
                     self.veh_passed.add(vid)
-        self.tp_series.append((now, len(self.veh_passed), self.ped_crossed))
 
     def step(self):
         now = traci.simulation.getTime()
@@ -99,6 +93,11 @@ class MetricsMonitor:
         next_switch = traci.trafficlight.getNextSwitch(self.tls_id)
 
         for edge, idx in self.crossings.items():
+            if idx != self.topology.movements[idx].index:
+                print(
+                    f"\033[31mFound discrepancy : {idx} // {self.topology.movements[idx].index}"
+                )
+
             sig = state_str[idx]
             on = set(traci.edge.getLastStepPersonIDs(edge))
 
@@ -115,7 +114,12 @@ class MetricsMonitor:
 
             for pid in on:  # still on the crossing
                 if sig in "rR":
-                    self.active[(pid, edge)]["stranded"] = True
+                    conflicts = self.topology.conflicts[idx]
+                    for conf in conflicts:
+                        csig = state_str[conf]
+                        if csig in "ygG":
+                            self.active[(pid, edge)]["stranded"] = True
+                            break
 
             for pid in self.prev[edge] - on:  # just left
                 rec = self.active.pop((pid, edge), None)
@@ -158,6 +162,7 @@ class MetricsMonitor:
             if r["signal_at_entry"] in "Gg":  # exclude entries made on red
                 by_type[r["type"]][0] += 1
                 by_type[r["type"]][1] += r["stranded"]
+
         for t, (n, s) in by_type.items():
             print(
                 f"{t:14s} crossed on green: {n:4d}  caught by red: {s:4d}  ({s/max(n,1):.1%})"
@@ -170,8 +175,8 @@ class MetricsMonitor:
         )
 
         by_type = defaultdict(list)
-        for pid, w in self.ped_wait.items():
-            by_type[self.ped_type[pid]].append(w)
+        for waitid, w in self.ped_wait.items():
+            by_type[self.waitped_type[waitid]].append(w)
         for t, ws in by_type.items():
             print(
                 f"Pedestrians {t:14s} total {sum(ws):8.1f}s  mean {sum(ws)/len(ws):.1f}s  n={len(ws)}"

@@ -1,0 +1,7 @@
+type: next_and_current
+detection_drop_prob_given_person: 0.06
+detection_mobility_aid_prob_given_person: 0.11
+detection_drop_prob_given_mobility_aid: 0.03
+detection_mobility_aid_prob_given_mobility_aid: 0.76
+classification_far: 0.1047
+classification_frr: 0.0991

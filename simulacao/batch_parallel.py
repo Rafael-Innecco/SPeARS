@@ -124,7 +124,7 @@ def run_simulation_in_worker(
     config_path: str,
     tls_id: str = DEFAULT_TLS_ID,
     tod: str = "manha",
-    scenario: str = DEFAULT_FOLDER
+    scenario: str = DEFAULT_FOLDER,
 ) -> tuple[int, str | None, str]:
     """
     Run a single simulation in the worker's directory.
@@ -183,7 +183,7 @@ def worker_process(
     folder: str = DEFAULT_FOLDER,
     tls_id: str = DEFAULT_TLS_ID,
     tod: str = "manha",
-    scenario: str = DEFAULT_FOLDER
+    scenario: str = DEFAULT_FOLDER,
 ) -> int:
     """
     Main worker process. Each worker:
@@ -304,7 +304,7 @@ def run_batch(
     folder: str = DEFAULT_FOLDER,
     tls_id: str = DEFAULT_TLS_ID,
     tod: str = "manha",
-    scenario: str = DEFAULT_FOLDER
+    scenario: str = DEFAULT_FOLDER,
 ) -> None:
     """
     Run a batch of simulations with all combinations of parameters.
@@ -406,7 +406,7 @@ def run_batch(
                 folder,
                 tls_id,
                 tod,
-                scenario
+                scenario,
             )
             for worker_id in range(num_workers)
         ]
@@ -450,7 +450,7 @@ def get_options():
         type=str,
         nargs="+",
         default=["dummy"],
-        choices=["dummy", "increase_next", "always"],
+        choices=["dummy", "increase_next", "always", "next_and_current"],
         help="Controller types to test (default: dummy)",
     )
 
@@ -555,5 +555,5 @@ if __name__ == "__main__":
         folder=args.folder,
         tls_id=args.tls_id,
         tod=args.tod,
-        scenario=args.scenario
+        scenario=args.scenario,
     )

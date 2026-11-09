@@ -3,6 +3,7 @@ from enum import Enum
 from abc import ABC, abstractmethod
 from os import wait
 import random
+from sys import _current_exceptions
 import yaml
 import math
 
@@ -71,6 +72,7 @@ class IntersectionState:
     demand: dict[int, MovementDemand]
     active_phase: int
     time_in_phase: float
+    current_phase_duration: float
     phases: list[Phase]  # so the controller can see min/max bounds
     pending_overrides: dict[int, float]  # what's already scheduled, so the controller
     # doesn't need to re-issue the same one every tick
@@ -121,12 +123,26 @@ class AlwaysTrafficController(BaseTrafficController):
         num_phases = len(state.phases)
         current_phase = state.phases[state.active_phase]
         next_phase = state.phases[(state.active_phase + 1) % num_phases]
+
         override = next_phase.default_duration * (
             REGULAR_PEDESTRIAN_SPEED / MOBILITY_AID_PEDESTRIAN_SPEED
         )
         next_override = {next_phase.index: override}
 
         return ControllerDecision(False, None, next_override)
+
+        # for i in next_phase.movements:
+        #     if self.topology.movements[i].movement_type != MovementType.PEDESTRIAN:
+        #         continue
+        #
+        #     override = next_phase.default_duration * (
+        #         REGULAR_PEDESTRIAN_SPEED / MOBILITY_AID_PEDESTRIAN_SPEED
+        #     )
+        #     next_override = {next_phase.index: override}
+        #
+        #     return ControllerDecision(False, None, next_override)
+        #
+        # return ControllerDecision(False, None, {})
 
     @classmethod
     def from_config(
@@ -271,8 +287,12 @@ class IncreaseNextController(BaseTrafficController):
 
         current_override = state.pending_overrides.get(next_phase.index, 0)
         next_override = {}
+
         for i in state.demand:
             if not (i in next_phase.movements):
+                continue
+
+            if self.topology.movements[i].movement_type != MovementType.PEDESTRIAN:
                 continue
 
             pedestrian_demand = state.demand[i].pedestrian_counts
@@ -312,11 +332,92 @@ class IncreaseNextController(BaseTrafficController):
         }
 
 
+class NextAndCurrentController(IncreaseNextController):
+    def decide(self, state: IntersectionState) -> ControllerDecision:
+        num_phases = len(state.phases)
+        current_phase = state.phases[state.active_phase]
+        next_phase = state.phases[(state.active_phase + 1) % num_phases]
+
+        current_override = state.pending_overrides.get(next_phase.index, 0)
+        next_override = {}
+
+        current_phase_override = None
+
+        time_left_in_phase = time_left_in_phase = max(
+            0.0, state.current_phase_duration - state.time_in_phase
+        )
+
+        for i in state.demand:
+            active_in_current = i in current_phase.movements
+            if not ((i in next_phase.movements) or active_in_current):
+                continue
+
+            if self.topology.movements[i].movement_type != MovementType.PEDESTRIAN:
+                continue
+
+            pedestrian_demand = state.demand[i].pedestrian_counts
+            pedestrian_demand = self._warp_demand(pedestrian_demand)
+            for ptype in pedestrian_demand:
+                if pedestrian_demand[ptype] > 0:
+                    if ptype == "regular":
+                        continue
+
+                    if ptype == "elderly":
+                        if active_in_current:
+                            elderly_override_total_length = (
+                                current_phase.default_duration
+                                * (REGULAR_PEDESTRIAN_SPEED / ELDERLY_PEDESTRIAN_SPEED)
+                            )
+                            needed_left = (
+                                elderly_override_total_length - state.time_in_phase
+                            )
+                            if needed_left > time_left_in_phase:
+                                if (
+                                    current_phase_override is None
+                                    or needed_left > current_phase_override
+                                ):
+                                    current_phase_override = current_phase_override
+
+                        current_override = max(
+                            next_phase.default_duration
+                            * (REGULAR_PEDESTRIAN_SPEED / ELDERLY_PEDESTRIAN_SPEED),
+                            current_override,
+                        )
+                        next_override = {next_phase.index: current_override}
+                        continue
+
+                    if active_in_current:
+                        mba_override_total_length = current_phase.default_duration * (
+                            REGULAR_PEDESTRIAN_SPEED / MOBILITY_AID_PEDESTRIAN_SPEED
+                        )
+                        needed_left = mba_override_total_length - state.time_in_phase
+                        if needed_left > time_left_in_phase:
+                            if (
+                                current_phase_override is None
+                                or needed_left > current_phase_override
+                            ):
+                                current_phase_override = needed_left
+
+                        continue
+
+                    current_override = next_phase.default_duration * (
+                        REGULAR_PEDESTRIAN_SPEED / MOBILITY_AID_PEDESTRIAN_SPEED
+                    )
+
+                    next_override = {next_phase.index: current_override}
+
+                    # Cannot early return due to possible activity in current phase
+                    continue
+
+        return ControllerDecision(False, current_phase_override, next_override)
+
+
 # Registry: maps config type names to controller classes
 CONTROLLER_REGISTRY: dict[str, type[BaseTrafficController]] = {
     "dummy": DummyTrafficController,
     "increase_next": IncreaseNextController,
     "always": AlwaysTrafficController,
+    "next_and_current": NextAndCurrentController,
 }
 
 

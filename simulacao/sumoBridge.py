@@ -44,6 +44,8 @@ class SumoControllerBridge:
         # counts number of times a phase duration was altered
         self.counter = 0
 
+        self._current_assigned_duration: float = 0.0
+
     def _init_phases(self):
         traci_phases = traci.trafficlight.getAllProgramLogics(self.tls_id)[
             0
@@ -99,6 +101,7 @@ class SumoControllerBridge:
 
         active_phase = current_phase
         time_in_phase = traci.trafficlight.getSpentDuration(tlsID=self.tls_id)
+        current_phase_duration = traci.trafficlight.getPhaseDuration(tlsID=self.tls_id)
 
         phases = self._phases
 
@@ -108,6 +111,7 @@ class SumoControllerBridge:
             demand=demand,
             active_phase=current_phase,
             time_in_phase=time_in_phase,
+            current_phase_duration=current_phase_duration,
             phases=phases,
             pending_overrides=pending_overrides,
         )
@@ -116,13 +120,16 @@ class SumoControllerBridge:
         current = traci.trafficlight.getPhase(self.tls_id)
         self._step_count += 1
 
-        # apply a pending override the instant we land on that phase
-        if current != self._last_phase and current in self._overrides:
-            traci.trafficlight.setPhaseDuration(
-                self.tls_id, self._overrides.pop(current)
-            )
+        if current != self._last_phase:
+            if current in self._overrides:
+                override_dur = self._overrides.pop(current)
+                traci.trafficlight.setPhaseDuration(self.tls_id, override_dur)
+                self._current_assigned_duration = override_dur
+                self.counter += 1
+            else:
+                self._current_assigned_duration = self._phases[current].default_duration
+
             self._override_stamp.pop(current, None)
-            self.counter += 1
 
         self._last_phase = current
 
@@ -142,6 +149,10 @@ class SumoControllerBridge:
         if decision.current_phase_duration is not None:
             traci.trafficlight.setPhaseDuration(
                 self.tls_id, decision.current_phase_duration
+            )
+            self.counter += 1
+            self._current_assigned_duration = (
+                state.time_in_phase + decision.current_phase_duration
             )
 
         # (re)stamp every override the controller requested this tick

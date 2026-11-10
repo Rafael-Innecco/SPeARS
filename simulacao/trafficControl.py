@@ -51,7 +51,8 @@ class MovementDemand:
 @dataclass(frozen=True)
 class Phase:
     index: int  # native id within the program's phase list
-    movements: list[int]  # green movement indices in this phase
+    movements: list[int]  # green movement indices in this phase (gGy)
+    priority_movements: list[int]  # Priority green movements(G)
     default_duration: float
     min_duration: float | None = None
     max_duration: float | None = None
@@ -376,7 +377,7 @@ class NextAndCurrentController(IncreaseNextController):
                                     current_phase_override is None
                                     or needed_left > current_phase_override
                                 ):
-                                    current_phase_override = current_phase_override
+                                    current_phase_override = needed_left
 
                         current_override = max(
                             next_phase.default_duration
@@ -412,12 +413,82 @@ class NextAndCurrentController(IncreaseNextController):
         return ControllerDecision(False, current_phase_override, next_override)
 
 
+class ExtendRedController(IncreaseNextController):
+    def decide(self, state: IntersectionState) -> ControllerDecision:
+        num_phases = len(state.phases)
+        current_phase = state.phases[state.active_phase]
+        next_phase = state.phases[(state.active_phase + 1) % num_phases]
+        next_next_phase = state.phases[(next_phase.index + 1) % num_phases]
+
+        next_phase_override = state.pending_overrides.get(next_phase.index, 0)
+        next_next_phase_override = state.pending_overrides.get(next_next_phase.index, 0)
+        override_dict = {}
+
+        for i in state.demand:
+            if self.topology.movements[i].movement_type != MovementType.PEDESTRIAN:
+                continue
+
+            active_in_current = i in current_phase.movements
+            active_in_next = i in next_phase.movements
+            if not (active_in_next or active_in_current):
+                continue
+
+            # print("Relevant pedestrian movement: ", i)
+            # At this point we now that the pedestrian phase is either active now or active in the next phase
+            # Every pedestrian phase is followed by an all-red phase, this is what we extend (next_phase or next_next_phase)
+            all_red_phase = None
+            pedestrian_green_phase = None
+            if active_in_next:
+                all_red_phase = next_next_phase
+                pedestrian_green_phase = next_phase
+            else:
+                all_red_phase = next_phase
+                pedestrian_green_phase = current_phase
+
+            has_conflict = False
+            for j in all_red_phase.priority_movements:
+                if not self.topology.compatible(j, i):
+                    has_conflict = True
+                    break
+
+            default_cross_time = (
+                all_red_phase.default_duration + pedestrian_green_phase.default_duration
+            )
+
+            pedestrian_demand = state.demand[i].pedestrian_counts
+            pedestrian_demand = self._warp_demand(pedestrian_demand)
+            for ptype, count in pedestrian_demand.items():
+                if count <= 0 or ptype == "regular":
+                    continue
+
+                speed = (
+                    ELDERLY_PEDESTRIAN_SPEED
+                    if ptype == "elderly"
+                    else MOBILITY_AID_PEDESTRIAN_SPEED
+                )
+                target_length = default_cross_time * (REGULAR_PEDESTRIAN_SPEED / speed)
+                target_all_red = target_length - pedestrian_green_phase.default_duration
+
+                if active_in_current:
+                    next_phase_override = max(next_phase_override, target_all_red)
+                    override_dict[next_phase.index] = next_phase_override
+                    continue
+                else:
+                    next_next_phase_override = max(
+                        next_next_phase_override, target_all_red
+                    )
+                    override_dict[next_next_phase.index] = next_next_phase_override
+
+        return ControllerDecision(False, None, override_dict)
+
+
 # Registry: maps config type names to controller classes
 CONTROLLER_REGISTRY: dict[str, type[BaseTrafficController]] = {
     "dummy": DummyTrafficController,
     "increase_next": IncreaseNextController,
     "always": AlwaysTrafficController,
     "next_and_current": NextAndCurrentController,
+    "extend_red": ExtendRedController,
 }
 
 

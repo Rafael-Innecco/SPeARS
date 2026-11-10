@@ -117,7 +117,7 @@ class MetricsMonitor:
                     conflicts = self.topology.conflicts[idx]
                     for conf in conflicts:
                         csig = state_str[conf]
-                        if csig in "ygG":
+                        if csig in "yG":
                             self.active[(pid, edge)]["stranded"] = True
                             break
 

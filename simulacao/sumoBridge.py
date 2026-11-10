@@ -1,5 +1,6 @@
 import os
 import sys
+from types import new_class
 
 if "SUMO_HOME" in os.environ:
     tools = os.path.join(os.environ["SUMO_HOME"], "tools")
@@ -45,6 +46,7 @@ class SumoControllerBridge:
         self.counter = 0
 
         self._current_assigned_duration: float = 0.0
+        self._current_phase_activated = False
 
     def _init_phases(self):
         traci_phases = traci.trafficlight.getAllProgramLogics(self.tls_id)[
@@ -55,7 +57,10 @@ class SumoControllerBridge:
             tphase = traci_phases[i]
 
             green_list = []
+            priority_list = []
             for j in range(len(tphase.state)):
+                if tphase.state[j] in "G":
+                    priority_list.append(j)
                 if tphase.state[j] in "Ggy":
                     green_list.append(j)
 
@@ -63,6 +68,7 @@ class SumoControllerBridge:
                 Phase(
                     index=i,
                     movements=green_list,
+                    priority_movements=priority_list,
                     default_duration=tphase.duration,
                     min_duration=tphase.minDur,
                     max_duration=tphase.maxDur,
@@ -121,6 +127,7 @@ class SumoControllerBridge:
         self._step_count += 1
 
         if current != self._last_phase:
+            self._current_phase_activated = False
             if current in self._overrides:
                 override_dur = self._overrides.pop(current)
                 traci.trafficlight.setPhaseDuration(self.tls_id, override_dur)
@@ -147,13 +154,15 @@ class SumoControllerBridge:
         decision = self.controller.decide(state)
 
         if decision.current_phase_duration is not None:
-            traci.trafficlight.setPhaseDuration(
-                self.tls_id, decision.current_phase_duration
-            )
-            self.counter += 1
-            self._current_assigned_duration = (
-                state.time_in_phase + decision.current_phase_duration
-            )
+            new_total = state.time_in_phase + decision.current_phase_duration
+            if new_total > self._current_assigned_duration:
+                traci.trafficlight.setPhaseDuration(
+                    self.tls_id, decision.current_phase_duration
+                )
+                self._current_assigned_duration = new_total
+                if not self._current_phase_activated:
+                    self.counter += 1
+                    self._current_phase_activated = True
 
         # (re)stamp every override the controller requested this tick
         for idx, dur in decision.scheduled_durations.items():

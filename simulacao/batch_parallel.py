@@ -450,7 +450,7 @@ def get_options():
         type=str,
         nargs="+",
         default=["dummy"],
-        choices=["dummy", "increase_next", "always", "next_and_current"],
+        choices=["dummy", "increase_next", "always", "next_and_current", "extend_red"],
         help="Controller types to test (default: dummy)",
     )
 

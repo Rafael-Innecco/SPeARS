@@ -53,6 +53,7 @@ class Phase:
     index: int  # native id within the program's phase list
     movements: list[int]  # green movement indices in this phase (gGy)
     priority_movements: list[int]  # Priority green movements(G)
+    yellow_movements: list[int] # Yellow movemente (y)
     default_duration: float
     min_duration: float | None = None
     max_duration: float | None = None
@@ -414,6 +415,27 @@ class NextAndCurrentController(IncreaseNextController):
 
 
 class ExtendRedController(IncreaseNextController):
+    def _compute_base_length(self, state: IntersectionState, base_phase: int) -> tuple[float, float]:
+        base_movements = state.phases[base_phase].movements
+        num_phases = len(state.phases)
+        follow = (base_phase + 1) % num_phases
+        length = state.phases[base_phase].default_duration 
+        deduction = 0.0
+
+        possible_yellows = state.phases[follow].yellow_movements
+        found_match = False
+        for m in possible_yellows:
+            if m in base_movements:
+                found_match = True
+
+        if found_match:
+            yellow_length = state.phases[follow].default_duration
+            length = length + yellow_length 
+            deduction = yellow_length
+
+
+        return (length, deduction)
+
     def decide(self, state: IntersectionState) -> ControllerDecision:
         num_phases = len(state.phases)
         current_phase = state.phases[state.active_phase]
@@ -445,15 +467,11 @@ class ExtendRedController(IncreaseNextController):
                 all_red_phase = next_phase
                 pedestrian_green_phase = current_phase
 
-            has_conflict = False
-            for j in all_red_phase.priority_movements:
-                if not self.topology.compatible(j, i):
-                    has_conflict = True
-                    break
+            # default_cross_time = (
+            #     all_red_phase.default_duration + pedestrian_green_phase.default_duration
+            # )
 
-            default_cross_time = (
-                all_red_phase.default_duration + pedestrian_green_phase.default_duration
-            )
+            default_cross_time, deduction_cross_time = self._compute_base_length(state, all_red_phase.index)
 
             pedestrian_demand = state.demand[i].pedestrian_counts
             pedestrian_demand = self._warp_demand(pedestrian_demand)
@@ -467,7 +485,7 @@ class ExtendRedController(IncreaseNextController):
                     else MOBILITY_AID_PEDESTRIAN_SPEED
                 )
                 target_length = default_cross_time * (REGULAR_PEDESTRIAN_SPEED / speed)
-                target_all_red = target_length - pedestrian_green_phase.default_duration
+                target_all_red = target_length - deduction_cross_time
 
                 if active_in_current:
                     next_phase_override = max(next_phase_override, target_all_red)

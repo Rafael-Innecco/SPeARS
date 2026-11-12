@@ -1,0 +1,7 @@
+type: extend_red
+detection_drop_prob_given_person: 0
+detection_mobility_aid_prob_given_person: 0
+detection_drop_prob_given_mobility_aid: 0
+detection_mobility_aid_prob_given_mobility_aid: 1
+classification_far: 0
+classification_frr: 0

@@ -58,9 +58,12 @@ class SumoControllerBridge:
 
             green_list = []
             priority_list = []
+            yellow_list = []
             for j in range(len(tphase.state)):
                 if tphase.state[j] in "G":
                     priority_list.append(j)
+                if tphase.state[j] in "y":
+                    yellow_list.append(j)
                 if tphase.state[j] in "Ggy":
                     green_list.append(j)
 
@@ -69,6 +72,7 @@ class SumoControllerBridge:
                     index=i,
                     movements=green_list,
                     priority_movements=priority_list,
+                    yellow_movements=yellow_list,
                     default_duration=tphase.duration,
                     min_duration=tphase.minDur,
                     max_duration=tphase.maxDur,

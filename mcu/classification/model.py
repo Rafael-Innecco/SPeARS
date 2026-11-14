@@ -39,6 +39,10 @@ class Model:
 
     def __call__(self, img: np.ndarray, threshold: float = 0.5) -> int:
         img = _preprocess(img)
+        return self.infer(img, threshold)
+
+    def infer(self, img: np.ndarray, threshold: float = 0.5) -> int:
+        """ perform inferences on already preprocessed image"""
         logits = self.sess.run(None, {self.input_name: img})[0][0]
         prob = np.exp(logits[1]) / (np.exp(logits[1]) + np.exp(logits[0]))
         return prob > threshold

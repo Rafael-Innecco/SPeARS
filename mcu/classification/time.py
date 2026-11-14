@@ -16,7 +16,7 @@ def random_img():
 
 def warmup(model: Model, runs=5):
     for _ in range(runs):
-        model(np.random.rand(1, 3, IMG_H, IMG_W).astype(np.float32))
+        model(random_img())
 
 
 if __name__ == '__main__':
@@ -31,7 +31,7 @@ if __name__ == '__main__':
         t0 = perf_counter()
         x = _preprocess(img)
         t1 = perf_counter()
-        model(x)
+        model.infer(x)
         t2 = perf_counter()
 
         t_pre.append(t1 - t0)

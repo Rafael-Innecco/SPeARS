@@ -3,11 +3,10 @@ import numpy as np
 import onnxruntime as rt
 from time import perf_counter
 
-IMG_SZ=960
 PADDING_COLOR=114
 
 
-def _get_letterboxing_params(shape, new_shape=(IMG_SZ,IMG_SZ)):
+def _get_letterboxing_params(shape, new_shape):
     # letterboxing: resize to new_shape, and pad to keep aspect ratio
     r = min(new_shape[0] / shape[0], new_shape[1] / shape[1])
 
@@ -26,11 +25,11 @@ def _get_letterboxing_params(shape, new_shape=(IMG_SZ,IMG_SZ)):
     }
 
 
-def _preprocess(img):
+def _preprocess(img, new_shape):
     # letterboxing: resize to new_shape, and pad to keep aspect ratio
     shape = img.shape[:2]  # (h, w)
 
-    p = _get_letterboxing_params(shape)
+    p = _get_letterboxing_params(shape, new_shape)
 
     if shape[::-1] != p['new_unpad']:
         img = cv2.resize(img, p['new_unpad'], interpolation=cv2.INTER_LINEAR)
@@ -46,10 +45,10 @@ def _preprocess(img):
     return img
 
 
-def _postprocess(out, orig_shape, conf):
+def _postprocess(out, orig_shape, new_shape, conf):
     """filter boxes by min confidence and change coordinates from letterboxed
        image back to original image"""
-    p = _get_letterboxing_params(orig_shape)
+    p = _get_letterboxing_params(orig_shape, new_shape)
     out = out[out[:, 4] > conf].copy()
     out[:, [0, 2]] = (out[:, [0, 2]] - p['left']) / p['r']
     out[:, [1, 3]] = (out[:, [1, 3]] - p['top']) / p['r']
@@ -67,7 +66,10 @@ class Model:
             self.sess = rt.InferenceSession(model_path, sess_options, providers=rt.get_available_providers())
 
         self.onnx_profile = onnx_profile
-        self.input_name = self.sess.get_inputs()[0].name
+        model_input = self.sess.get_inputs()[0]
+        self.input_name = model_input.name
+        # input is NCHW, e.g. [1, 3, 960, 960]
+        self.img_shape = tuple(model_input.shape[2:])  # (h, w)
 
         self.reset_time_stats()
 
@@ -76,7 +78,7 @@ class Model:
         original_shape = img.shape[:2]
 
         t_pre = perf_counter()
-        img = _preprocess(img)
+        img = _preprocess(img, self.img_shape)
         t_pre = perf_counter() - t_pre
 
         t_inf = perf_counter()
@@ -84,7 +86,7 @@ class Model:
         t_inf = perf_counter() - t_inf
 
         t_post = perf_counter()
-        out = _postprocess(pred.reshape(-1, 6), original_shape, conf)
+        out = _postprocess(pred.reshape(-1, 6), original_shape, self.img_shape, conf)
         t_post = perf_counter() - t_post
 
         self.times['pre'].append(t_pre)

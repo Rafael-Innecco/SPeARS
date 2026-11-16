@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-11-11 22:26:47.664642 by Eclipse SUMO runner.py v1.27.1.post664
+<!-- generated on 2026-11-15 11:39:48.824187 by Eclipse SUMO runner.py v1.27.1.post664
 <configuration>
     <net-file value="osm.net.xml"/>
     <weights-prefix value="edge_weights"/>
@@ -16,7 +16,7 @@
 </configuration>
 -->
 
-<!-- generated on 2026-11-11T22:26:47.277612-03:00 by Eclipse SUMO duarouter v1_27_1+0664-a8633c4e618
+<!-- generated on 2026-11-15T11:39:48.634579-03:00 by Eclipse SUMO duarouter v1_27_1+0664-a8633c4e618
 <duarouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/duarouterConfiguration.xsd">
 
     <input>

@@ -9,26 +9,21 @@ CONFIGS=(
 
 WORKERS="4"
 
-# SEEDS="649 128 907 109 879 574 551 849 108 541 185 32 302 714 413"
-SEEDS="649 128 907 109 879 574 551 849 108 541" # 185 32 302 714 413"
-CLASSIFICATION_ERROR_RATES="0.05 0.1 0.15 0.2" # 0.25"
+SEEDS="649 128 907 109 879 574 551 849 108 541 185 32 302 714 413"
+# SEEDS="649 128 907 109 879 574 551 849 108 541" # 185 32 302 714 413"
 TTLS="5"
-
-FRR_AT_FAR_01="0.2403"
-FAR_AT_FAR_01="0.1"
-
-FRR_AT_FRR_01="0.1"
-FAR_AT_FRR_01="0.203"
 
 CLASS_FRR="0.1047"
 CLASS_FAR="0.0991"
+CLASS_MNET_FRR="0.2519"
+CLASS_MNET_FAR="0.1136"
 
-DROB_PROB_PERSON="0.05"
-DETECT_MOBILITY_AID_PROB_PERSON="0.12"
+DROB_PROB_PERSON="0.06"
+DETECT_MOBILITY_AID_PROB_PERSON="0.09"
 DROB_PROB_MOBILITY_AID="0.03"
-DETECT_MOBILITY_AID_PROB_MOBILITY_AID="0.77"
+DETECT_MOBILITY_AID_PROB_MOBILITY_AID="0.76"
 
-SPEARS_TYPES="next_and_current extend_red"
+SPEARS_TYPES="extend_red"
 
 for cfg in "${CONFIGS[@]}"; do
     read -r FOLDER TLS_ID <<< "$cfg"
@@ -52,6 +47,22 @@ for cfg in "${CONFIGS[@]}"; do
             --tod $t \
             --scenario $FOLDER \
             --output results/${FOLDER}/$t/parallel_simulation_result_spears.csv
+
+        python batch_parallel.py --workers $WORKERS \
+            --controller-types $SPEARS_TYPES \
+            --classification-far $CLASS_MNET_FAR \
+            --classification-frr  $CLASS_MNET_FRR \
+            --detection-drop-person $DROB_PROB_PERSON \
+            --detection-mobility-aid-person $DETECT_MOBILITY_AID_PROB_PERSON \
+            --detection-drop-mobility-aid $DROB_PROB_MOBILITY_AID \
+            --detection-mobility-aid-mobility-aid $DETECT_MOBILITY_AID_PROB_MOBILITY_AID \
+            --seeds $SEEDS \
+            --ttls $TTLS \
+            --folder $FOLDER \
+            --tls-id $TLS_ID \
+            --tod $t \
+            --scenario $FOLDER \
+            --output results/${FOLDER}/$t/parallel_simulation_result_spears_mobilenet.csv
 
         python batch_parallel.py --workers $WORKERS \
             --controller-types $SPEARS_TYPES \

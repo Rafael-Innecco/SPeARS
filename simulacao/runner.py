@@ -202,6 +202,12 @@ def build_traffic_controller(
         if "pedestrian" in incoming_allowed:
             movement_type = MovementType.PEDESTRIAN
 
+            next_links = traci.lane.getLinks(outgoing)
+            if next_links:
+                if via == "":
+                    via = outgoing
+                outgoing = next_links[0][0]
+
         if via == "":
             via = outgoing
 

@@ -487,6 +487,7 @@ class ExtendRedController(IncreaseNextController):
                 target_length = default_cross_time * (REGULAR_PEDESTRIAN_SPEED / speed)
                 target_all_red = target_length - deduction_cross_time
 
+
                 if active_in_current:
                     next_phase_override = max(next_phase_override, target_all_red)
                     override_dict[next_phase.index] = next_phase_override

@@ -84,15 +84,21 @@ class SumoControllerBridge:
         for i in range(len(self.controller.topology.movements)):
             movement = self.controller.topology.movements[i]
             edge = traci.lane.getEdgeID(movement.from_lane)
+            to_edge = traci.lane.getEdgeID(movement.to_lane)
+            via_edge = traci.lane.getEdgeID(movement.via_lane)
 
             vehicle_count = traci.lane.getLastStepVehicleNumber(movement.from_lane)
 
             # This works for what we need because the edge is the walking area close to the
             # intersection (i.e. The junctions walking area). This captures people waiting to cross, passing thorugh, or just starting to cross
-            pedestrian_ids = traci.edge.getLastStepPersonIDs(edge)
+            if movement.movement_type == MovementType.PEDESTRIAN:
+                pedestrian_ids = set(traci.edge.getLastStepPersonIDs(edge)) | set(
+                    traci.edge.getLastStepPersonIDs(to_edge)
+                )
+            else:
+                pedestrian_ids = set()
 
             wait = traci.lane.getWaitingTime(movement.from_lane)
-
             ped_counts = {}
             for key in self._ped_types:
                 ped_counts[key] = 0
@@ -144,15 +150,15 @@ class SumoControllerBridge:
 
         self._last_phase = current
 
-        # expire overrides that haven't been re-requested within the last n steps
-        for idx in [
-            i
-            for i, t in self._override_stamp.items()
-            if self._step_count - t > self._ttl
-        ]:
-            self._overrides.pop(idx, None)
-            self._override_stamp.pop(idx)
-            self._expire_count += 1
+        # # expire overrides that haven't been re-requested within the last n steps
+        # for idx in [
+        #     i
+        #     for i, t in self._override_stamp.items()
+        #     if self._step_count - t > self._ttl
+        # ]:
+        #     self._overrides.pop(idx, None)
+        #     self._override_stamp.pop(idx)
+        #     self._expire_count += 1
 
         state = self._build_state(current)
         decision = self.controller.decide(state)

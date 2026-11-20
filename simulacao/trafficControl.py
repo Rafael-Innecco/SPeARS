@@ -53,7 +53,7 @@ class Phase:
     index: int  # native id within the program's phase list
     movements: list[int]  # green movement indices in this phase (gGy)
     priority_movements: list[int]  # Priority green movements(G)
-    yellow_movements: list[int] # Yellow movemente (y)
+    yellow_movements: list[int]  # Yellow movemente (y)
     default_duration: float
     min_duration: float | None = None
     max_duration: float | None = None
@@ -415,11 +415,26 @@ class NextAndCurrentController(IncreaseNextController):
 
 
 class ExtendRedController(IncreaseNextController):
-    def _compute_base_length(self, state: IntersectionState, base_phase: int) -> tuple[float, float]:
+    def __init__(
+        self,
+        topology: IntersectionTopology,
+        detectionProb: DetectionModelFailRate,
+        classificationProb: ClassificationModelFailRate,
+        seed: int,
+    ) -> None:
+        self._consecutive_requirement = 3
+        self._consecutive_elderly = 0
+        self._consecutive_mobility_aid = 0
+        self._last_phase = None
+        super().__init__(topology, detectionProb, classificationProb, seed)
+
+    def _compute_base_length(
+        self, state: IntersectionState, base_phase: int
+    ) -> tuple[float, float]:
         base_movements = state.phases[base_phase].movements
         num_phases = len(state.phases)
         follow = (base_phase + 1) % num_phases
-        length = state.phases[base_phase].default_duration 
+        length = state.phases[base_phase].default_duration
         deduction = 0.0
 
         possible_yellows = state.phases[follow].yellow_movements
@@ -430,9 +445,8 @@ class ExtendRedController(IncreaseNextController):
 
         if found_match:
             yellow_length = state.phases[follow].default_duration
-            length = length + yellow_length 
+            length = length + yellow_length
             deduction = yellow_length
-
 
         return (length, deduction)
 
@@ -445,6 +459,14 @@ class ExtendRedController(IncreaseNextController):
         next_phase_override = state.pending_overrides.get(next_phase.index, 0)
         next_next_phase_override = state.pending_overrides.get(next_next_phase.index, 0)
         override_dict = {}
+
+        elderly_detected_this = False
+        mba_detected_this = False
+
+        if self._last_phase != current_phase.index:
+            self._consecutive_elderly = 0
+            self._consecutive_mobility_aid = 0
+            self._last_phase = current_phase.index
 
         for i in state.demand:
             if self.topology.movements[i].movement_type != MovementType.PEDESTRIAN:
@@ -471,13 +493,30 @@ class ExtendRedController(IncreaseNextController):
             #     all_red_phase.default_duration + pedestrian_green_phase.default_duration
             # )
 
-            default_cross_time, deduction_cross_time = self._compute_base_length(state, all_red_phase.index)
+            default_cross_time, deduction_cross_time = self._compute_base_length(
+                state, all_red_phase.index
+            )
 
             pedestrian_demand = state.demand[i].pedestrian_counts
             pedestrian_demand = self._warp_demand(pedestrian_demand)
             for ptype, count in pedestrian_demand.items():
                 if count <= 0 or ptype == "regular":
                     continue
+
+                if ptype == "elderly":
+                    if not elderly_detected_this:
+                        self._consecutive_elderly += 1
+                        elderly_detected_this = True
+
+                    if self._consecutive_elderly < self._consecutive_requirement:
+                        continue
+                elif ptype == "mobility_aid":
+                    if not mba_detected_this:
+                        self._consecutive_mobility_aid += 1
+                        mba_detected_this = True
+
+                    if self._consecutive_mobility_aid < self._consecutive_requirement:
+                        continue
 
                 speed = (
                     ELDERLY_PEDESTRIAN_SPEED
@@ -486,7 +525,6 @@ class ExtendRedController(IncreaseNextController):
                 )
                 target_length = default_cross_time * (REGULAR_PEDESTRIAN_SPEED / speed)
                 target_all_red = target_length - deduction_cross_time
-
 
                 if active_in_current:
                     next_phase_override = max(next_phase_override, target_all_red)
@@ -497,6 +535,12 @@ class ExtendRedController(IncreaseNextController):
                         next_next_phase_override, target_all_red
                     )
                     override_dict[next_next_phase.index] = next_next_phase_override
+
+        if not elderly_detected_this:
+            self._consecutive_elderly = 0
+
+        if not mba_detected_this:
+            self._consecutive_mobility_aid = 0
 
         return ControllerDecision(False, None, override_dict)
 

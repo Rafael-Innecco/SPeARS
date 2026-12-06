@@ -1,4 +1,4 @@
 # Mobility Aid Detection
 
-Follow the README in `PMMA/` and `graz/` to setup the datasets individually.
-Then, run `train.py`.
+Siga os arquivos README em `PMMA/` e `graz/` para conigurar os datasets.
+Depois, execute `train.py --help` para listar as opções do treinamento.
